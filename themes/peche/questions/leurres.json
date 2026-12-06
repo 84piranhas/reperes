@@ -1,0 +1,173 @@
+[
+  {
+    "id": "leurres-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce qui fait d'une pile de pont un bon poste pour les carnassiers ?",
+    "choix": [
+      "Elle casse le courant et crée des zones calmes et de l'ombre",
+      "Les poissons y sont nourris par les passants",
+      "L'eau y est plus chaude",
+      "La pêche y est réservée aux experts"
+    ],
+    "bonnes": [0],
+    "explication": "Les carnassiers cherchent un abri et de quoi manger. Les ruptures de courant et d'ombre, comme au pied des piles, leur offrent les deux."
+  },
+  {
+    "id": "leurres-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment savoir quand votre leurre touche le fond ?",
+    "choix": [
+      "Compter les secondes après l'impact jusqu'à ce que le fil se détende",
+      "Attendre que le flotteur s'enfonce",
+      "Regarder la couleur de l'eau",
+      "Ramener le leurre le plus vite possible"
+    ],
+    "bonnes": [0],
+    "explication": "Le fil se détend quand la tête plombée se pose. Ce compte sert ensuite à régler la récupération pour rester près du fond."
+  },
+  {
+    "id": "leurres-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Sans aucune touche après une vingtaine de lancers sur un poste, que faire ?",
+    "choix": [
+      "Changer de poste",
+      "Insister le reste de la journée au même endroit",
+      "Lancer plus fort",
+      "Passer à une canne plus longue"
+    ],
+    "bonnes": [0],
+    "explication": "Le street fishing est une pêche mobile. Un poste fouillé sans résultat se quitte : les poissons actifs sont ailleurs."
+  },
+  {
+    "id": "leurres-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "En quoi consiste le montage drop shot ?",
+    "choix": [
+      "Un plomb en bas de la ligne et un petit leurre attaché au-dessus, animé sur place",
+      "Un leurre de surface ramené par saccades",
+      "Un poisson mort traîné sur le fond",
+      "Un flotteur réglé à mi-profondeur"
+    ],
+    "bonnes": [0],
+    "explication": "Le plomb tient le montage au fond, le leurre flotte au-dessus. On le fait vibrer sans le ramener, idéal le long des quais verticaux pour la perche."
+  },
+  {
+    "id": "leurres-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quel moment le sandre est-il le plus actif ?",
+    "choix": [
+      "Quand la lumière est faible : aube, crépuscule, temps couvert, eau teintée",
+      "En plein soleil de midi",
+      "Uniquement la nuit, quand la pêche est fermée",
+      "Uniquement en hiver"
+    ],
+    "bonnes": [0],
+    "explication": "L'œil du sandre est adapté à la pénombre. En plein soleil, il se réfugie sous les péniches et dans les fonds."
+  },
+  {
+    "id": "leurres-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment pêche-t-on classiquement le sandre aux leurres ?",
+    "choix": [
+      "Un shad sur tête plombée, ramené lentement près du fond",
+      "Une cuillère ramenée vite en surface",
+      "Un leurre de surface au milieu du fleuve",
+      "Un flotteur et des asticots"
+    ],
+    "bonnes": [0],
+    "explication": "Le sandre chasse près du fond. Shad de 7 à 12 cm, tête plombée qui touche le fond, récupération lente ou par petits sauts : beaucoup de touches arrivent à la retombée."
+  },
+  {
+    "id": "leurres-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel élément est indispensable pour pêcher le brochet aux leurres ?",
+    "choix": [
+      "Un bas de ligne anti-coupure",
+      "Un flotteur lumineux",
+      "Un hameçon n° 20",
+      "Un amorçage au maïs"
+    ],
+    "bonnes": [0],
+    "explication": "Les dents du brochet coupent les fils ordinaires. Acier, titane ou fluorocarbone très épais évitent de laisser le leurre dans sa gueule."
+  },
+  {
+    "id": "leurres-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pourquoi est-il nuisible de pêcher le silure avec un matériel trop léger ?",
+    "choix": [
+      "Le combat s'éternise et le poisson, épuisé, est souvent perdu",
+      "Le silure ne mord pas sur un matériel léger",
+      "La réglementation impose un matériel lourd",
+      "Le silure abîme les cannes légères en les regardant"
+    ],
+    "bonnes": [0],
+    "explication": "Un silure de plus d'un mètre tire très fort. Sous-équipé, on le fatigue pendant de longues minutes et on finit souvent par casser, ce qui l'épuise pour rien."
+  },
+  {
+    "id": "leurres-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment saisit-on un silure pour le décrocher ?",
+    "choix": [
+      "Avec un gant, par la mâchoire inférieure",
+      "Par les ouïes",
+      "Par la queue, en le soulevant",
+      "À mains nues, par les barbillons"
+    ],
+    "bonnes": [0],
+    "explication": "La bouche du silure, sans dents coupantes, permet une prise par la mâchoire inférieure, avec un gant contre ses petites dents râpeuses. Les plus gros se manipulent à deux."
+  },
+  {
+    "id": "leurres-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel carnassier chasse l'été en surface, en éclaboussant, et se pêche par longs lancers avec des leurres ramenés vite ?",
+    "choix": ["L'aspe", "Le sandre", "Le silure", "La tanche"],
+    "bonnes": [0],
+    "explication": "L'aspe, venu d'Europe de l'Est, poursuit les bancs d'ablettes en surface. Leurres métalliques et petits poissons nageurs ramenés vite sont la bonne réponse."
+  },
+  {
+    "id": "leurres-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un pêcheur pratique le street fishing sur une voie sur berge très fréquentée. Quel geste de sécurité est indispensable ?",
+    "choix": [
+      "Regarder derrière soi avant chaque lancer",
+      "Lancer uniquement vers les bateaux",
+      "Utiliser un leurre plus lourd",
+      "Pêcher en courant pour aller plus vite"
+    ],
+    "bonnes": [0],
+    "explication": "Passants, cyclistes et enfants circulent dans le dos du pêcheur. Un leurre armé lancé à pleine puissance blesse. On ne lance jamais vers un bateau non plus."
+  },
+  {
+    "id": "leurres-12",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne la pêche UL ?",
+    "choix": [
+      "La pêche ultra-légère, avec des leurres de quelques grammes",
+      "La pêche au filet",
+      "La pêche de nuit",
+      "La pêche en bateau"
+    ],
+    "bonnes": [0],
+    "explication": "UL vient de ultra light. On l'utilise surtout pour la perche, avec une canne fine, une tresse fine et de petits leurres."
+  },
+  {
+    "id": "leurres-13",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Beaucoup de touches arrivent pendant une pause dans l'animation du leurre.",
+    "bonnes": [0],
+    "explication": "Un leurre qui s'arrête ou retombe imite une proie affaiblie. Varier l'animation et marquer des pauses déclenche souvent l'attaque."
+  }
+]

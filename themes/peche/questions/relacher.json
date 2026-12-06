@@ -1,0 +1,173 @@
+[
+  {
+    "id": "relacher-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Pourquoi se mouille-t-on les mains avant de toucher un poisson ?",
+    "choix": [
+      "Pour ne pas arracher le mucus qui protège sa peau des infections",
+      "Pour qu'il glisse moins",
+      "Pour le refroidir",
+      "Pour effacer son odeur"
+    ],
+    "bonnes": [0],
+    "explication": "Le mucus est la première défense du poisson contre les infections. Une main sèche l'arrache, et le poisson peut mourir quelques jours plus tard."
+  },
+  {
+    "id": "relacher-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment sortir un poisson de l'eau depuis un quai haut ?",
+    "choix": [
+      "Avec une épuisette à manche long",
+      "En le hissant par la ligne",
+      "En le saisissant par les ouïes",
+      "En descendant dans l'eau"
+    ],
+    "bonnes": [0],
+    "explication": "Hisser un poisson par la ligne le blesse et casse souvent le fil. Une épuisette au filet caoutchouté, sans nœuds, le sort sans l'abîmer."
+  },
+  {
+    "id": "relacher-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "L'hameçon est avalé très profondément. Que faire ?",
+    "choix": [
+      "Couper le fil au plus près plutôt que de l'arracher",
+      "Tirer fort sur le fil pour le récupérer",
+      "Ouvrir les ouïes pour l'atteindre",
+      "Garder le poisson"
+    ],
+    "bonnes": [0],
+    "explication": "Arracher un hameçon avalé déchire la gorge. Laissé en place, un hameçon fin est souvent rejeté ou se dégrade."
+  },
+  {
+    "id": "relacher-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment tenir une grosse carpe pour la photographier ?",
+    "choix": [
+      "À l'horizontale, une main sous la tête et l'autre sous le ventre",
+      "À la verticale, par la mâchoire",
+      "Par la queue, tête en bas",
+      "Par les ouïes"
+    ],
+    "bonnes": [0],
+    "explication": "Tenu à la verticale, le poids d'un gros poisson pèse sur ses vertèbres et ses organes. À l'horizontale et sans serrer, il est soutenu sans dommage."
+  },
+  {
+    "id": "relacher-05",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle partie du poisson ne faut-il jamais toucher ?",
+    "choix": ["Les branchies", "La nageoire caudale", "Les flancs", "Le dos"],
+    "bonnes": [0],
+    "explication": "Les branchies, sous l'opercule, sont l'organe rouge et fragile de la respiration. Les toucher les abîme durablement."
+  },
+  {
+    "id": "relacher-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quel moment lâcher le poisson qu'on remet à l'eau ?",
+    "choix": [
+      "Quand il repart seul, d'un coup de queue",
+      "Dès qu'il touche l'eau",
+      "Après l'avoir lancé le plus loin possible",
+      "Après une minute, quoi qu'il arrive"
+    ],
+    "bonnes": [0],
+    "explication": "On le tient dans l'eau, tête face au courant, pour qu'il respire. Il repart quand il a récupéré. Depuis un quai haut, on le redescend dans l'épuisette."
+  },
+  {
+    "id": "relacher-07",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un sandre est reparti en nageant après un combat de dix minutes et cinq minutes de séance photo. Est-il hors de danger ?",
+    "choix": [
+      "Pas forcément : épuisé et longtemps hors de l'eau, il peut mourir dans les jours suivants",
+      "Oui : un poisson qui nage est sauvé",
+      "Oui, s'il a été remis à l'eau tête la première",
+      "Non : un sandre relâché meurt toujours"
+    ],
+    "bonnes": [0],
+    "explication": "La survie dépend de la durée totale : combat, sortie de l'eau, décrochage, photo. Un poisson épuisé et privé d'oxygène longtemps peut succomber plus tard."
+  },
+  {
+    "id": "relacher-08",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi un fil de pêche abandonné est-il dangereux ?",
+    "choix": [
+      "Il s'enroule autour des becs, des ailes et des pattes des oiseaux",
+      "Il pollue l'eau en se dissolvant",
+      "Il bloque les écluses",
+      "Il attire les rats"
+    ],
+    "bonnes": [0],
+    "explication": "Transparent, le fil est invisible pour les oiseaux. Il les empêche de se nourrir ou de se déplacer. On récupère chaque morceau, même de quelques centimètres."
+  },
+  {
+    "id": "relacher-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Vous trouvez un oiseau pris dans un fil de pêche. Qui contacter ?",
+    "choix": [
+      "La Ligue pour la protection des oiseaux",
+      "La fédération de pêche",
+      "La préfecture",
+      "Le magasin qui a vendu le fil"
+    ],
+    "bonnes": [0],
+    "explication": "La LPO conseille sur la prise en charge d'un oiseau blessé ou piégé."
+  },
+  {
+    "id": "relacher-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment se transmet la leptospirose, risque à connaître au bord de la Seine et des canaux ?",
+    "choix": [
+      "Par l'urine des rats, présente dans l'eau, qui pénètre par les plaies et les muqueuses",
+      "Par la piqûre des moustiques",
+      "En mangeant des poissons d'eau douce",
+      "Par les épines de la perche"
+    ],
+    "bonnes": [0],
+    "explication": "On couvre ses plaies, on se lave les mains après avoir manipulé l'eau et le poisson, et on ne les porte pas à la bouche."
+  },
+  {
+    "id": "relacher-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "En juillet, un pêcheur s'installe près du site de baignade du bras Marie. Quelle attitude adopter ?",
+    "choix": [
+      "Se tenir à l'écart des zones de baignade et des pontons",
+      "Pêcher entre les baigneurs, qui ne craignent rien",
+      "Pêcher uniquement aux leurres de surface",
+      "Demander aux baigneurs de s'écarter"
+    ],
+    "bonnes": [0],
+    "explication": "De juillet à fin août, des sites de baignade surveillés ouvrent en Seine : bras Marie, Bercy et Grenelle. Hameçons et baigneurs ne font pas bon ménage."
+  },
+  {
+    "id": "relacher-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Lesquels de ces gestes ménagent un poisson qu'on va relâcher ?",
+    "choix": [
+      "Le poser sur un tapis humide plutôt que sur la pierre",
+      "Écraser l'ardillon de l'hameçon",
+      "Préparer l'appareil photo avant de le sortir de l'eau",
+      "Le garder dans un seau le temps de finir sa session"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Tapis humide, ardillon écrasé et photo rapide réduisent stress et blessures. Le garder dans un seau l'épuise et le prive d'oxygène."
+  },
+  {
+    "id": "relacher-13",
+    "type": "vf",
+    "niveau": 1,
+    "q": "Un pêcheur dont le matériel abandonné blesse un animal peut voir sa responsabilité engagée.",
+    "bonnes": [0],
+    "explication": "La Ville de Paris le rappelle : la responsabilité du pêcheur est engagée si son matériel blesse un animal. Ramasser ses déchets fait partie de la pêche."
+  }
+]

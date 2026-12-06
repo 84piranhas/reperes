@@ -1,0 +1,64 @@
+{
+  "id": "peche",
+  "domaine": "Loisirs · Nature en ville",
+  "titre": "Pêcher à Paris",
+  "titreCourt": "Pêche à Paris",
+  "accroche": "Les poissons de la Seine, des canaux et des lacs parisiens, le matériel et les techniques pour les prendre, la carte de pêche et les règles à respecter : de quoi passer du premier lancer à la première prise, puis au relâcher.",
+  "couleur": { "clair": "#1d5f86", "sombre": "#79b9df" },
+  "chapitres": [
+    {
+      "id": "paris",
+      "titre": "Pêcher dans Paris : les eaux, les lieux, les acteurs",
+      "resume": "La Seine, les canaux et les lacs des bois, ce qui est ouvert à la pêche et ce qui ne l'est pas, qui gère quoi, et la règle qui change tout : à Paris, on ne mange pas le poisson.",
+      "minutes": 9
+    },
+    {
+      "id": "poissons",
+      "titre": "Les poissons de Paris",
+      "resume": "Une trentaine d'espèces : les carnassiers, les poissons blancs, la carpe, les indésirables et les intouchables. Savoir les reconnaître avant de savoir les prendre.",
+      "minutes": 11
+    },
+    {
+      "id": "carte",
+      "titre": "La carte de pêche : laquelle, combien, où",
+      "resume": "Pourquoi une carte, les sept formules et leurs prix à Paris, où l'acheter, la réciprocité, et ce qui se passe lors d'un contrôle.",
+      "minutes": 8
+    },
+    {
+      "id": "regles",
+      "titre": "Les règles au bord de l'eau",
+      "resume": "Horaires, fermeture du brochet, tailles minimales, quotas, lignes autorisées, zones interdites, carpe de nuit, espèces protégées et interdiction de consommer.",
+      "minutes": 11
+    },
+    {
+      "id": "materiel",
+      "titre": "Le matériel",
+      "resume": "Canne, moulinet, fils, nœuds, hameçons, flotteurs, leurres, appâts et accessoires : ce qu'il faut, ce qui sert à quoi, et comment ne pas trop dépenser.",
+      "minutes": 10
+    },
+    {
+      "id": "leurres",
+      "titre": "Le street fishing : les carnassiers aux leurres",
+      "resume": "Les postes parisiens, la méthode, puis espèce par espèce : la perche, le sandre, le brochet, le silure et l'aspe.",
+      "minutes": 11
+    },
+    {
+      "id": "coup",
+      "titre": "Pêche au coup, au feeder et à la carpe",
+      "resume": "Le flotteur et l'amorce pour les poissons blancs, le feeder pour pêcher loin et près du fond, et la pêche de la carpe, de jour comme de nuit.",
+      "minutes": 10
+    },
+    {
+      "id": "saisons",
+      "titre": "Lire l'eau, la météo et les saisons",
+      "resume": "Température, frai, crues, couleur de l'eau, passage des bateaux, orages : comprendre où sont les poissons selon le moment, mois par mois.",
+      "minutes": 9
+    },
+    {
+      "id": "relacher",
+      "titre": "Manipuler, relâcher, rester en sécurité",
+      "resume": "Décrocher et remettre un poisson à l'eau sans l'abîmer, ne rien laisser derrière soi, et éviter les dangers propres aux berges parisiennes.",
+      "minutes": 9
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "materiel-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne la puissance d'une canne à leurres, exprimée par exemple « 7-28 g » ?",
+    "choix": [
+      "La plage de poids de leurres qu'elle lance bien",
+      "Le poids de la canne elle-même",
+      "Le poids maximal de poisson qu'elle peut sortir",
+      "La résistance du fil à utiliser"
+    ],
+    "bonnes": [0],
+    "explication": "Une canne de 7 à 28 g lance bien les leurres de ce poids. C'est la plage polyvalente pour le sandre et la perche."
+  },
+  {
+    "id": "materiel-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert le frein d'un moulinet ?",
+    "choix": [
+      "À laisser filer du fil quand le poisson tire fort, pour éviter la casse",
+      "À bloquer le fil pendant le lancer",
+      "À ralentir la vitesse de récupération",
+      "À empêcher le fil de vriller"
+    ],
+    "bonnes": [0],
+    "explication": "Le frein cède avant le fil. On le règle nettement en dessous de la résistance du fil, et on l'ajuste pendant le combat."
+  },
+  {
+    "id": "materiel-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi utilise-t-on une tresse comme corps de ligne pour pêcher aux leurres ?",
+    "choix": [
+      "Elle n'a pas d'élasticité : elle transmet les touches et le ferrage",
+      "Elle est invisible dans l'eau",
+      "Elle est la moins chère des lignes",
+      "Elle résiste mieux aux frottements sur les pierres"
+    ],
+    "bonnes": [0],
+    "explication": "Sans élasticité, la tresse transmet la moindre touche. Elle est en revanche visible et craint les frottements, d'où le bas de ligne en fluorocarbone."
+  },
+  {
+    "id": "materiel-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel est l'intérêt d'un bas de ligne en fluorocarbone ?",
+    "choix": [
+      "Il est presque invisible et résiste à l'abrasion",
+      "Il est élastique et amortit le combat",
+      "Il flotte et garde le leurre en surface",
+      "Il coûte moins cher que la tresse"
+    ],
+    "bonnes": [0],
+    "explication": "Le fluorocarbone est dense, discret et résistant au contact des pierres et des quais. Il prolonge la tresse sur un à deux mètres."
+  },
+  {
+    "id": "materiel-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi faut-il un bas de ligne en acier, en titane ou en fluorocarbone très épais pour le brochet ?",
+    "choix": [
+      "Ses dents coupent les fils ordinaires",
+      "Il est trop lourd pour un fil fin",
+      "Il ne voit pas les fils fins",
+      "La réglementation l'impose"
+    ],
+    "bonnes": [0],
+    "explication": "La gueule du brochet est garnie de dents qui tranchent un fil fin. Sans bas de ligne anti-coupure, on perd le leurre et le poisson repart avec."
+  },
+  {
+    "id": "materiel-06",
+    "type": "single",
+    "niveau": 1,
+    "q": "Entre un hameçon n° 10 et un hameçon n° 20, lequel est le plus petit ?",
+    "choix": ["Le n° 20", "Le n° 10", "Ils ont la même taille", "Cela dépend de la marque"],
+    "bonnes": [0],
+    "explication": "La numérotation va à l'envers : plus le numéro est grand, plus l'hameçon est petit. Le n° 20 convient aux petits poissons blancs."
+  },
+  {
+    "id": "materiel-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi préférer des hameçons sans ardillon à Paris ?",
+    "choix": [
+      "Ils se retirent sans déchirer, ce qui facilite le relâcher",
+      "Ils sont obligatoires sur la Seine",
+      "Ils prennent plus de poissons",
+      "Ils sont moins chers"
+    ],
+    "bonnes": [0],
+    "explication": "L'ardillon empêche l'hameçon de ressortir, mais déchire en sortant. Puisque tout se relâche à Paris, un hameçon sans ardillon, ou à ardillon écrasé, ménage le poisson."
+  },
+  {
+    "id": "materiel-08",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce qu'un shad ?",
+    "choix": [
+      "Un leurre souple en forme de poisson, à queue vibrante",
+      "Un flotteur pour l'eau courante",
+      "Un nœud de raccord",
+      "Un poisson de la Seine"
+    ],
+    "bonnes": [0],
+    "explication": "Le shad, monté sur une tête plombée, est le leurre de base du street fishing, notamment pour le sandre."
+  },
+  {
+    "id": "materiel-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi mouille-t-on un nœud avant de le serrer ?",
+    "choix": [
+      "Pour éviter que le frottement ne chauffe et n'affaiblisse le fil",
+      "Pour que le nœud soit plus visible",
+      "Pour le rendre plus facile à défaire",
+      "Pour attirer les poissons"
+    ],
+    "bonnes": [0],
+    "explication": "Serré à sec, un nœud chauffe le fil par frottement, ce qui le fragilise à l'endroit même où il travaille le plus."
+  },
+  {
+    "id": "materiel-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi ne faut-il jamais lancer sous une ligne électrique ?",
+    "choix": [
+      "Les cannes en carbone conduisent l'électricité",
+      "Les lignes électriques effraient les poissons",
+      "Le fil s'emmêle dans les câbles",
+      "La réglementation interdit la pêche près des pylônes"
+    ],
+    "bonnes": [0],
+    "explication": "Le carbone est un bon conducteur. Un contact ou un arc électrique avec une ligne peut être mortel."
+  },
+  {
+    "id": "materiel-11",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que signifie la notation PE 0,6 sur une bobine de tresse ?",
+    "choix": [
+      "Une graduation japonaise du diamètre de la tresse",
+      "Le poids de la bobine",
+      "La puissance de la canne conseillée",
+      "Le prix de la tresse"
+    ],
+    "bonnes": [0],
+    "explication": "PE renvoie au polyéthylène dont la tresse est faite. La graduation japonaise PE 0,6 correspond à un diamètre d'environ 0,13 mm."
+  },
+  {
+    "id": "materiel-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels accessoires servent directement à bien relâcher un poisson ?",
+    "choix": [
+      "Une épuisette à filet caoutchouté sans nœuds",
+      "Une pince à long bec",
+      "Un tapis de réception",
+      "Un sac de conservation pour la nuit"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Épuisette sans nœuds, pince et tapis ménagent le poisson. Garder une carpe dans un sac la nuit est au contraire interdit."
+  },
+  {
+    "id": "materiel-13",
+    "type": "vf",
+    "niveau": 1,
+    "q": "Pour commencer le street fishing à Paris, un seul ensemble polyvalent suffit.",
+    "bonnes": [0],
+    "explication": "Une canne de 2,10 m pour 7 à 28 g, un moulinet de taille 2500, de la tresse et du fluorocarbone permettent de pêcher perches et sandres. On complète ensuite selon les besoins."
+  }
+]

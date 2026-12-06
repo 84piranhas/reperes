@@ -1,0 +1,164 @@
+[
+  {
+    "id": "poissons-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "À quoi reconnaît-on une perche ?",
+    "choix": [
+      "Des bandes verticales sombres et des nageoires du ventre orange",
+      "Un museau en bec de canard et une dorsale près de la queue",
+      "Une peau lisse sans écailles et six barbillons",
+      "Un corps haut, très aplati et couvert de mucus"
+    ],
+    "bonnes": [0],
+    "explication": "La perche est striée de bandes sombres et porte des nageoires ventrales orange. Le bec de canard est celui du brochet, les barbillons et la peau lisse ceux du silure, le corps aplati celui de la brème."
+  },
+  {
+    "id": "poissons-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel poisson se reconnaît à son museau en bec de canard et à sa nageoire dorsale très reculée ?",
+    "choix": ["Le brochet", "Le sandre", "La carpe", "Le chevesne"],
+    "bonnes": [0],
+    "explication": "Cette silhouette est celle d'un chasseur à l'affût : le brochet reste immobile puis jaillit sur sa proie."
+  },
+  {
+    "id": "poissons-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel carnassier, aux grandes dents pointues et à l'œil vitreux, chasse surtout quand la lumière est faible ?",
+    "choix": ["Le sandre", "L'aspe", "La perche-soleil", "Le goujon"],
+    "bonnes": [0],
+    "explication": "L'œil du sandre est adapté à la pénombre. On le pêche surtout à l'aube, au crépuscule, par temps couvert ou en eau teintée."
+  },
+  {
+    "id": "poissons-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment distinguer un rotengle d'un gardon ?",
+    "choix": [
+      "La dorsale du rotengle commence en arrière des nageoires du ventre",
+      "Le rotengle a des barbillons, pas le gardon",
+      "Le gardon a les nageoires rouge vif, pas le rotengle",
+      "Le rotengle vit uniquement en eau salée"
+    ],
+    "bonnes": [0],
+    "explication": "La position de la dorsale tranche : au-dessus des nageoires du ventre chez le gardon, en arrière chez le rotengle. Le rotengle a aussi les nageoires d'un rouge plus vif et la bouche tournée vers le haut."
+  },
+  {
+    "id": "poissons-05",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que sont les barbillons ?",
+    "choix": [
+      "Des filaments autour de la bouche, qui servent à fouiller le fond",
+      "Les épines de la nageoire dorsale",
+      "Les écailles percées de la ligne latérale",
+      "Les dents du sandre"
+    ],
+    "bonnes": [0],
+    "explication": "Les barbillons portent des organes du goût et du toucher. Carpe, barbeau, goujon, tanche, silure et poisson-chat en ont, en nombre différent."
+  },
+  {
+    "id": "poissons-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert la ligne latérale d'un poisson ?",
+    "choix": [
+      "À sentir les vibrations et les mouvements dans l'eau",
+      "À respirer hors de l'eau",
+      "À stocker les réserves de graisse",
+      "À changer de couleur"
+    ],
+    "bonnes": [0],
+    "explication": "Cette rangée d'écailles percées le long du flanc capte les vibrations. C'est elle qu'un leurre vibrant cherche à exciter, même en eau trouble."
+  },
+  {
+    "id": "poissons-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Vous prenez une perche-soleil dans un lac parisien. Que faire ?",
+    "choix": [
+      "Ne pas la remettre à l'eau",
+      "La relâcher immédiatement, c'est une espèce protégée",
+      "La déplacer dans un autre plan d'eau",
+      "La garder comme appât vivant pour le brochet"
+    ],
+    "bonnes": [0],
+    "explication": "La perche-soleil et le poisson-chat prolifèrent au détriment des espèces locales. Selon la Ville de Paris, les pêcheurs ont interdiction de les remettre à l'eau, et il est interdit de les introduire ailleurs."
+  },
+  {
+    "id": "poissons-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un petit poisson de fond à grosse tête est au bout de votre ligne. Ses nageoires du ventre sont séparées, non soudées. De quoi s'agit-il probablement ?",
+    "choix": [
+      "D'un chabot, espèce protégée à relâcher",
+      "D'un gobie à taches noires",
+      "D'un poisson-chat",
+      "D'un jeune silure"
+    ],
+    "bonnes": [0],
+    "explication": "Le gobie a les nageoires pelviennes soudées en ventouse, le chabot les a séparées. Le chabot est protégé : on le relâche."
+  },
+  {
+    "id": "poissons-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que dit la réglementation parisienne au sujet des gobies ?",
+    "choix": [
+      "On n'est pas obligé de les tuer, mais on ne peut ni s'en servir comme appât ni les déplacer",
+      "Il faut obligatoirement les tuer",
+      "Ce sont des espèces protégées",
+      "Ils font d'excellents vifs pour le sandre"
+    ],
+    "bonnes": [0],
+    "explication": "Les gobies ne sont pas classés espèces exotiques envahissantes à Paris, mais leur capacité de colonisation est très forte. Ne pas les déplacer limite leur expansion."
+  },
+  {
+    "id": "poissons-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Depuis novembre 2026, que dit la loi sur la pêche de loisir de l'anguille en eau douce ?",
+    "choix": [
+      "Elle est interdite à tous les stades",
+      "Elle est autorisée de février à juillet",
+      "Elle est autorisée avec un carnet de captures",
+      "Elle est autorisée la nuit seulement"
+    ],
+    "bonnes": [0],
+    "explication": "Un décret du 12 novembre 2026 a instauré un moratoire national sur la pêche de loisir de l'anguille, espèce en danger critique. Les calendriers et carnets antérieurs ne s'appliquent plus."
+  },
+  {
+    "id": "poissons-11",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Lesquelles de ces espèces sont interdites à la pêche toute l'année en Île-de-France ?",
+    "choix": ["Les aloses", "Le saumon", "La truite de mer", "Le gardon"],
+    "bonnes": [0, 1, 2],
+    "explication": "Aloses, saumon et truite de mer sont de grands migrateurs protégés. Le gardon, poisson blanc commun, se pêche toute l'année."
+  },
+  {
+    "id": "poissons-12",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel est le plus grand poisson d'eau douce d'Europe, présent dans toute la Seine ?",
+    "choix": ["Le silure", "Le brochet", "La carpe", "Le sandre"],
+    "bonnes": [0],
+    "explication": "Le silure dépasse couramment le mètre et peut atteindre plus de deux mètres. Il se reconnaît à sa tête plate, sa peau lisse et ses six barbillons."
+  },
+  {
+    "id": "poissons-13",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qui distingue une carpe miroir d'une carpe commune ?",
+    "choix": [
+      "La carpe miroir ne porte que quelques grandes écailles irrégulières",
+      "La carpe miroir n'a pas de barbillons",
+      "La carpe miroir vit uniquement en eau salée",
+      "La carpe miroir est une espèce protégée"
+    ],
+    "bonnes": [0],
+    "explication": "C'est la même espèce. La carpe commune est entièrement couverte d'écailles, la carpe miroir n'en porte que quelques-unes, grandes et irrégulières."
+  }
+]

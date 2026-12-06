@@ -1,0 +1,172 @@
+[
+  {
+    "id": "regles-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "À quelles heures la pêche est-elle permise, hors carpe de nuit ?",
+    "choix": [
+      "D'une demi-heure avant le lever du soleil à une demi-heure après son coucher",
+      "De 6 h à 22 h, toute l'année",
+      "Du lever au coucher du soleil exactement",
+      "À toute heure du jour et de la nuit"
+    ],
+    "bonnes": [0],
+    "explication": "C'est la règle nationale. La nuit, seule la carpe se pêche, et seulement dans les secteurs désignés par arrêté."
+  },
+  {
+    "id": "regles-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle espèce parisienne a une période de fermeture propre ?",
+    "choix": ["Le brochet", "La perche", "La carpe", "Le gardon"],
+    "bonnes": [0],
+    "explication": "Le brochet est fermé de début février à fin avril, pendant son frai. Les autres espèces courantes se pêchent toute l'année en deuxième catégorie."
+  },
+  {
+    "id": "regles-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "En mars, peut-on pêcher la perche aux leurres sur les quais de la Seine ?",
+    "choix": [
+      "Non : pendant la fermeture du brochet, les leurres susceptibles de le prendre sont interdits",
+      "Oui : la perche n'a pas de fermeture",
+      "Oui, à condition de relâcher les perches",
+      "Oui, avec une carte interfédérale"
+    ],
+    "bonnes": [0],
+    "explication": "La perche n'a pas de fermeture propre, mais pendant celle du brochet, vif, poisson mort et leurres sont interdits pour tous. Le ver manié reste permis."
+  },
+  {
+    "id": "regles-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle technique reste autorisée pendant la fermeture du brochet ?",
+    "choix": ["Le ver manié", "Le poisson mort manié", "Le vif", "Le shad sur tête plombée"],
+    "bonnes": [0],
+    "explication": "L'article R436-33 interdit vif, poisson mort et leurres pendant la fermeture du brochet. La pêche au ver manié est explicitement autorisée, tout comme la pêche au coup et à la carpe."
+  },
+  {
+    "id": "regles-05",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle est la taille minimale de capture du sandre à Paris ?",
+    "choix": ["50 cm", "30 cm", "60 cm", "Aucune"],
+    "bonnes": [0],
+    "explication": "50 cm pour le sandre, 60 cm pour le brochet, 40 cm pour le black-bass. En dessous, le poisson doit être remis à l'eau."
+  },
+  {
+    "id": "regles-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Comment mesure-t-on un poisson pour vérifier sa taille légale ?",
+    "choix": [
+      "Du bout du museau à l'extrémité de la queue déployée",
+      "De l'œil à la base de la queue",
+      "Du museau au début de la nageoire dorsale",
+      "En le pesant"
+    ],
+    "bonnes": [0],
+    "explication": "On mesure la longueur totale, queue déployée. Un poisson à la limite se remet à l'eau : le moindre doute profite au poisson."
+  },
+  {
+    "id": "regles-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Combien de carnassiers un pêcheur peut-il garder par jour en deuxième catégorie ?",
+    "choix": [
+      "Trois, sandres, brochets et black-bass confondus, dont deux brochets au plus",
+      "Dix, toutes espèces confondues",
+      "Un seul brochet et un seul sandre",
+      "Aucune limite"
+    ],
+    "bonnes": [0],
+    "explication": "Le quota est de trois carnassiers par pêcheur et par jour, dont deux brochets au maximum."
+  },
+  {
+    "id": "regles-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Qu'est-ce qu'une fenêtre de capture, envisagée à Paris pour le brochet et le sandre ?",
+    "choix": [
+      "Une taille minimale et une taille maximale : on ne garde que les poissons compris entre les deux",
+      "Une période de l'année où la pêche est ouverte",
+      "Un nombre maximal de poissons par semaine",
+      "Une zone de la Seine réservée à la pêche"
+    ],
+    "bonnes": [0],
+    "explication": "En plus des petits, elle protège les plus gros, qui sont les meilleurs reproducteurs. Le projet d'arrêté soumis au public fin 2026 prévoit de l'expérimenter à Paris et dans le Val-de-Marne."
+  },
+  {
+    "id": "regles-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Combien de lignes un adulte titulaire d'une carte personne majeure peut-il utiliser ?",
+    "choix": ["Quatre au plus", "Une seule", "Deux au plus", "Autant qu'il veut"],
+    "bonnes": [0],
+    "explication": "Quatre lignes au plus, montées sur cannes, avec deux hameçons au plus chacune. Les cartes découverte n'autorisent qu'une ligne."
+  },
+  {
+    "id": "regles-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Où est autorisée la pêche de la carpe de nuit dans Paris ?",
+    "choix": [
+      "Sur les rives de l'île Saint-Louis, de l'île de la Cité et de l'île aux Cygnes",
+      "Sur tous les quais de la Seine",
+      "Dans le bassin de l'Arsenal",
+      "Sur le canal Saint-Martin"
+    ],
+    "bonnes": [0],
+    "explication": "Ce sont les seuls secteurs désignés à Paris. Ailleurs, la pêche s'arrête une demi-heure après le coucher du soleil."
+  },
+  {
+    "id": "regles-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "La nuit, sur un secteur autorisé, vous prenez une belle carpe. Pouvez-vous la garder dans un sac de conservation jusqu'au matin pour la photographier ?",
+    "choix": [
+      "Non : aucune carpe ne peut être gardée ni transportée la nuit",
+      "Oui, si elle fait moins de 60 cm",
+      "Oui, si le sac est adapté",
+      "Oui, avec une carte interfédérale"
+    ],
+    "bonnes": [0],
+    "explication": "Entre une demi-heure après le coucher du soleil et une demi-heure avant son lever, aucune carpe ne peut être maintenue en captivité ni transportée. On la photographie vite et on la relâche."
+  },
+  {
+    "id": "regles-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels modes de pêche sont interdits en tout temps ?",
+    "choix": [
+      "La pêche à la main",
+      "Les lignes de fond",
+      "Les filets",
+      "La pêche au flotteur"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Main, œufs de poisson, civelles ou anguilles comme appât, lignes de fond, filets et engins sont interdits. Le flotteur est un mode de pêche ordinaire."
+  },
+  {
+    "id": "regles-13",
+    "type": "single",
+    "niveau": 2,
+    "q": "Le bassin de l'Arsenal, entre la Seine et le canal Saint-Martin, est-il ouvert à la pêche ?",
+    "choix": [
+      "Non : c'est une réserve de pêche",
+      "Oui, toute l'année",
+      "Oui, mais seulement pour la carpe de nuit",
+      "Oui, mais seulement le week-end"
+    ],
+    "bonnes": [0],
+    "explication": "Le bassin de l'Arsenal est une réserve où toute pêche est interdite, comme les parties couvertes des canaux près des écluses et les zones techniques."
+  },
+  {
+    "id": "regles-14",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Il est permis de donner à manger à son chat un poisson pris dans le canal de l'Ourcq.",
+    "bonnes": [1],
+    "explication": "L'arrêté de 2010 interdit la consommation humaine comme animale, et la commercialisation, des poissons de la Seine, de la Marne, de l'Yerres et des canaux parisiens."
+  }
+]

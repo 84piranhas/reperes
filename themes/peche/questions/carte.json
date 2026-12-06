@@ -1,0 +1,163 @@
+[
+  {
+    "id": "carte-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Faut-il une carte de pêche pour pêcher une heure au bord du canal Saint-Martin ?",
+    "choix": [
+      "Oui, toujours, même pour une heure",
+      "Non, seulement au-delà d'une journée",
+      "Non, si l'on relâche les poissons",
+      "Non, si l'on pêche avec une seule ligne"
+    ],
+    "bonnes": [0],
+    "explication": "Toute personne en action de pêche en eau douce doit avoir une carte en cours de validité, adaptée à son âge. La carte journalière existe précisément pour ce cas."
+  },
+  {
+    "id": "carte-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce qu'une AAPPMA ?",
+    "choix": [
+      "Une association agréée de pêche, qui détient des droits de pêche sur des eaux précises",
+      "Une administration de l'État qui délivre les permis",
+      "Une assurance obligatoire pour les pêcheurs",
+      "Une marque de matériel de pêche"
+    ],
+    "bonnes": [0],
+    "explication": "Association agréée de pêche et de protection du milieu aquatique. Acheter sa carte, c'est y adhérer."
+  },
+  {
+    "id": "carte-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que représente la CPMA dans le prix d'une carte ?",
+    "choix": [
+      "Une cotisation nationale, identique dans tous les départements",
+      "La part qui revient au magasin qui vend la carte",
+      "Une assurance responsabilité civile",
+      "Une taxe facultative"
+    ],
+    "bonnes": [0],
+    "explication": "La cotisation pêche et milieux aquatiques est la même partout. Sur une carte adulte à 87 € à Paris en 2026, elle représente 41,80 €."
+  },
+  {
+    "id": "carte-04",
+    "type": "single",
+    "niveau": 1,
+    "q": "Combien coûtait en 2026 la carte personne majeure à Paris ?",
+    "choix": ["87 €", "14 €", "114 €", "250 €"],
+    "bonnes": [0],
+    "explication": "87 € pour un adulte à l'année. 14 € correspond à la journalière, 114 € à l'interfédérale."
+  },
+  {
+    "id": "carte-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que permet la carte interfédérale ?",
+    "choix": [
+      "Pêcher dans 91 départements avec une seule carte",
+      "Pêcher sans limite de nombre de lignes",
+      "Pêcher en mer et en eau douce",
+      "Pêcher dans les parcs et jardins parisiens"
+    ],
+    "bonnes": [0],
+    "explication": "Elle réunit les trois grands groupements de réciprocité. Utile pour qui pêche aussi en vacances ailleurs en France."
+  },
+  {
+    "id": "carte-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Un adulte veut essayer une fois avant de s'équiper. Quelle carte prendre ?",
+    "choix": ["La journalière", "L'interfédérale", "La personne mineure", "L'hebdomadaire"],
+    "bonnes": [0],
+    "explication": "La journalière, à 14 € à Paris en 2026, permet de pêcher une journée sans s'engager pour l'année."
+  },
+  {
+    "id": "carte-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Combien de lignes autorise la carte découverte moins de 12 ans ?",
+    "choix": ["Une", "Deux", "Quatre", "Aucune limite"],
+    "bonnes": [0],
+    "explication": "Les cartes découverte, pour les enfants comme pour les femmes, autorisent une seule ligne. Les autres cartes en permettent jusqu'à quatre en deuxième catégorie."
+  },
+  {
+    "id": "carte-08",
+    "type": "single",
+    "niveau": 2,
+    "q": "Où acheter sa carte de pêche en ligne sans risque ?",
+    "choix": [
+      "Sur cartedepeche.fr, le site officiel de la fédération nationale",
+      "Sur n'importe quel site qui propose le prix le plus bas",
+      "Auprès d'un pêcheur rencontré au bord de l'eau",
+      "Sur le site de la Ville de Paris"
+    ],
+    "bonnes": [0],
+    "explication": "Le site officiel est cartedepeche.fr. On y choisit son département et son association. Les dépositaires, magasins de pêche notamment, vendent aussi des cartes."
+  },
+  {
+    "id": "carte-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce que la réciprocité ?",
+    "choix": [
+      "L'accord par lequel des associations ouvrent leurs eaux aux membres des autres",
+      "Le droit de prêter sa carte à un ami",
+      "L'obligation de relâcher tout poisson pris",
+      "L'échange de poissons entre plans d'eau"
+    ],
+    "bonnes": [0],
+    "explication": "Grâce à la réciprocité, une carte achetée dans une association permet de pêcher dans les eaux d'autres associations du même groupement. La carte est nominative : elle ne se prête pas."
+  },
+  {
+    "id": "carte-10",
+    "type": "single",
+    "niveau": 3,
+    "q": "Vous avez une carte personne majeure parisienne et voulez pêcher les étangs du bois de Boulogne. Que vérifier ?",
+    "choix": [
+      "Le supplément demandé par l'association qui gère ces étangs",
+      "Rien : la carte suffit partout",
+      "L'achat d'une carte interfédérale",
+      "Une autorisation de la Ville de Paris"
+    ],
+    "bonnes": [0],
+    "explication": "Certains plans d'eau gérés à part demandent un supplément, le timbre étangs pour le bois de Boulogne. On se renseigne auprès de l'association concernée."
+  },
+  {
+    "id": "carte-11",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qui peut contrôler votre carte au bord de la Seine ?",
+    "choix": [
+      "Un garde-pêche particulier, un agent de l'Office français de la biodiversité ou les forces de l'ordre",
+      "Seulement la police municipale",
+      "Personne : la carte n'est jamais contrôlée",
+      "Seulement le vendeur de la carte"
+    ],
+    "bonnes": [0],
+    "explication": "Les gardes-pêche particuliers sont des bénévoles assermentés des associations. Les agents de l'OFB forment la police de l'environnement. Tous peuvent aussi vérifier le respect des règles."
+  },
+  {
+    "id": "carte-12",
+    "type": "vf",
+    "niveau": 1,
+    "q": "Une carte de pêche achetée en mars est valable douze mois, jusqu'en mars de l'année suivante.",
+    "bonnes": [1],
+    "explication": "La carte annuelle vaut pour l'année civile : elle expire le 31 décembre, quelle que soit la date d'achat. D'où l'intérêt de l'offre d'automne à moitié prix à partir de septembre."
+  },
+  {
+    "id": "carte-13",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Que finance le prix d'une carte de pêche ?",
+    "choix": [
+      "La cotisation nationale, la CPMA",
+      "La fédération départementale",
+      "L'association qui détient les droits de pêche",
+      "Une assurance contre la perte de son matériel"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Le prix se partage entre la part nationale, la fédération et l'association. Il ne comprend pas d'assurance du matériel."
+  }
+]

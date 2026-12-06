@@ -1,0 +1,154 @@
+[
+  {
+    "id": "saisons-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Pourquoi les poissons sont-ils peu actifs en hiver ?",
+    "choix": [
+      "Ils sont à sang froid : leur activité suit la température de l'eau",
+      "Ils hibernent dans la vase jusqu'au printemps",
+      "Ils quittent la Seine pour la mer",
+      "La pêche les a fait fuir"
+    ],
+    "bonnes": [0],
+    "explication": "Dans une eau froide, leur métabolisme ralentit : ils mangent peu et se regroupent dans les zones calmes et profondes. Ils restent cependant actifs, plus lentement."
+  },
+  {
+    "id": "saisons-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce que le frai ?",
+    "choix": [
+      "La période de reproduction d'une espèce",
+      "La période où l'eau gèle",
+      "Le passage des bateaux le long des quais",
+      "La saison de la pêche de nuit"
+    ],
+    "bonnes": [0],
+    "explication": "Pendant le frai, le poisson se reproduit, s'alimente peu et est vulnérable. C'est la raison d'être des fermetures, comme celle du brochet."
+  },
+  {
+    "id": "saisons-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quand le brochet fraie-t-il, ce qui explique sa fermeture ?",
+    "choix": ["En février et mars", "En juillet et août", "En octobre", "En décembre"],
+    "bonnes": [0],
+    "explication": "Le brochet fraie tôt, en fin d'hiver, dans les zones peu profondes et herbeuses. La fermeture couvre cette période et le début du printemps."
+  },
+  {
+    "id": "saisons-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle saison est la plus favorable à la pêche des carnassiers ?",
+    "choix": [
+      "L'automne, quand les poissons se nourrissent avant l'hiver",
+      "Le cœur de l'hiver",
+      "Février et mars",
+      "Le milieu de l'été, en pleine journée"
+    ],
+    "bonnes": [0],
+    "explication": "De septembre à novembre, l'eau refroidit et les carnassiers chassent activement pour faire des réserves. C'est la grande saison du sandre, du brochet et de la perche."
+  },
+  {
+    "id": "saisons-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que pêcher en mars à Paris, pendant la fermeture du brochet ?",
+    "choix": [
+      "Les poissons blancs au coup, la carpe, ou la perche au ver manié",
+      "Le sandre au shad",
+      "Le brochet au poisson mort",
+      "L'aspe aux leurres métalliques"
+    ],
+    "bonnes": [0],
+    "explication": "Vif, poisson mort et leurres sont interdits pendant la fermeture. Les techniques sans leurre restent permises."
+  },
+  {
+    "id": "saisons-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'appelle-t-on une eau teintée, et quel poisson rend-elle plus actif ?",
+    "choix": [
+      "Une eau un peu trouble, souvent après la pluie, qui favorise le sandre",
+      "Une eau très claire, qui favorise le sandre",
+      "Une eau polluée, qui favorise la carpe",
+      "Une eau gelée, qui favorise la perche"
+    ],
+    "bonnes": [0],
+    "explication": "Le sandre chasse mieux quand la lumière pénètre peu. Une eau teintée lui donne l'avantage sur ses proies, et le rend plus confiant."
+  },
+  {
+    "id": "saisons-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce que le batillage ?",
+    "choix": [
+      "Les vagues et remous créés par le passage des bateaux",
+      "Le frai collectif des poissons blancs",
+      "Une technique d'amorçage",
+      "La remontée du niveau de la Seine"
+    ],
+    "bonnes": [0],
+    "explication": "Le batillage frappe les quais, trouble l'eau et déplace les petits poissons. Les zones abritées, derrière les péniches ou dans les ports, en sont protégées."
+  },
+  {
+    "id": "saisons-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pourquoi éviter de pêcher près des sorties d'eau dans les jours qui suivent un gros orage ?",
+    "choix": [
+      "Les déversoirs d'orage rejettent des eaux usées en Seine, ce qui dégrade l'eau",
+      "Les poissons y sont trop nombreux",
+      "La réglementation interdit la pêche après la pluie",
+      "Le courant y devient nul"
+    ],
+    "bonnes": [0],
+    "explication": "Par fortes pluies, le réseau ne traite pas tout et des eaux usées partent en Seine. L'eau s'appauvrit en oxygène, les poissons s'écartent, et le contact avec l'eau demande plus d'hygiène."
+  },
+  {
+    "id": "saisons-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Où les poissons se tiennent-ils quand le courant de la Seine est fort ?",
+    "choix": [
+      "À l'abri : derrière les piles de pont, dans les angles de quai et les entrées de ports",
+      "Au milieu du fleuve, en plein courant",
+      "En surface, au soleil",
+      "Ils remontent tous dans les canaux"
+    ],
+    "bonnes": [0],
+    "explication": "Lutter contre le courant coûte de l'énergie. Les poissons se placent dans les zones calmes, qui deviennent les meilleurs postes."
+  },
+  {
+    "id": "saisons-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel service public consulter pour connaître le risque de crue de la Seine ?",
+    "choix": ["Vigicrues", "Le site de la carte de pêche", "Le bulletin des baignades", "La préfecture de police"],
+    "bonnes": [0],
+    "explication": "Vigicrues publie l'état de vigilance et les prévisions sur les cours d'eau. Pendant une crue, les quais bas sont fermés et dangereux."
+  },
+  {
+    "id": "saisons-11",
+    "type": "vf",
+    "niveau": 1,
+    "q": "On peut pêcher sur un quai bas pendant une crue, à condition d'être prudent.",
+    "bonnes": [1],
+    "explication": "Pendant une crue, les quais bas sont fermés et peuvent être submergés en quelques heures. On reste à l'écart, sans exception."
+  },
+  {
+    "id": "saisons-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Que vérifier avant de partir pêcher ?",
+    "choix": [
+      "La vigilance crues",
+      "La météo des dernières quarante-huit heures",
+      "La période réglementaire en cours",
+      "Le cours de l'or"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Ces trois points disent si l'on peut pêcher, où se tiennent les poissons et quelles techniques sont permises."
+  }
+]

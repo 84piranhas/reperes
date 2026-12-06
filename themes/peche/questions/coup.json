@@ -1,0 +1,178 @@
+[
+  {
+    "id": "coup-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne la pêche au coup ?",
+    "choix": [
+      "La pêche au flotteur sur un point où l'on attire les poissons avec de l'amorce",
+      "La pêche aux leurres d'un poste à l'autre",
+      "La pêche de nuit de la carpe",
+      "La pêche à la main"
+    ],
+    "bonnes": [0],
+    "explication": "Le coup est l'endroit où l'on amorce. On y pêche au flotteur, surtout les poissons blancs."
+  },
+  {
+    "id": "coup-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi équilibre-t-on le flotteur avec une plombée pour qu'il ne dépasse que de quelques millimètres ?",
+    "choix": [
+      "Pour qu'il signale la moindre touche sans que le poisson sente de résistance",
+      "Pour qu'il soit plus visible de loin",
+      "Pour qu'il dérive plus vite",
+      "Pour respecter la réglementation"
+    ],
+    "bonnes": [0],
+    "explication": "Un flotteur bien équilibré s'enfonce au moindre mouvement de l'appât, et le poisson ne sent presque rien en le tirant."
+  },
+  {
+    "id": "coup-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert le sondage avant de pêcher au coup ?",
+    "choix": [
+      "À mesurer la profondeur pour régler le flotteur et placer l'appât près du fond",
+      "À mesurer la température de l'eau",
+      "À vérifier la présence de poissons",
+      "À tester la résistance du fil"
+    ],
+    "bonnes": [0],
+    "explication": "On accroche un plomb à l'hameçon pour trouver le fond, puis on règle le flotteur pour que l'appât passe quelques centimètres au-dessus, là où mangent la plupart des poissons blancs."
+  },
+  {
+    "id": "coup-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel est le bon principe d'amorçage au coup ?",
+    "choix": [
+      "Nourrir sans rassasier : quelques boulettes au début, puis peu mais souvent",
+      "Tout lancer d'un coup en début de séance",
+      "Ne jamais amorcer",
+      "Amorcer très loin du flotteur pour ne pas effrayer les poissons"
+    ],
+    "bonnes": [0],
+    "explication": "Trop d'amorce rassasie les poissons, qui ne s'intéressent plus à l'hameçon. De petites quantités régulières les retiennent sur le coup."
+  },
+  {
+    "id": "coup-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Le flotteur se couche à plat sur l'eau. Que se passe-t-il ?",
+    "choix": [
+      "Un poisson a soulevé l'appât et les plombs : c'est une touche",
+      "Le vent a changé de direction",
+      "La ligne est cassée",
+      "Le fond est trop profond"
+    ],
+    "bonnes": [0],
+    "explication": "En soulevant l'appât, le poisson soulage la plombée et le flotteur se couche. On ferre comme si le flotteur s'était enfoncé."
+  },
+  {
+    "id": "coup-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi le ferrage au coup est-il un geste souple ?",
+    "choix": [
+      "Le bas de ligne est très fin et casserait sous un geste brutal",
+      "Les poissons blancs n'ont pas de bouche dure",
+      "La réglementation interdit les ferrages violents",
+      "La canne sans moulinet est fragile"
+    ],
+    "bonnes": [0],
+    "explication": "Avec un bas de ligne de 0,08 à 0,10 mm, un léger mouvement du poignet suffit à planter un petit hameçon. Un geste brutal casse le fil."
+  },
+  {
+    "id": "coup-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'un feeder ?",
+    "choix": [
+      "Une petite cage lestée remplie d'amorce, qui se vide au fond près de l'appât",
+      "Un flotteur à antenne lumineuse",
+      "Un leurre souple en forme de poisson",
+      "Une épuisette pliante"
+    ],
+    "bonnes": [0],
+    "explication": "Le feeder amorce exactement là où se trouve l'appât. La touche se lit sur le scion, le bout souple de la canne."
+  },
+  {
+    "id": "coup-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pourquoi le feeder convient-il mieux que le flotteur dans le courant de la Seine ?",
+    "choix": [
+      "Il pêche au fond et loin, là où un flotteur dériverait trop vite",
+      "Il est moins cher",
+      "Il est le seul autorisé sur la Seine",
+      "Il ne prend que les gros poissons"
+    ],
+    "bonnes": [0],
+    "explication": "Dans le courant, le flotteur file et l'appât ne reste pas en place. Le feeder pose l'amorce et l'appât au fond, au même endroit."
+  },
+  {
+    "id": "coup-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Dans un montage cheveu pour la carpe, où se trouve l'appât ?",
+    "choix": [
+      "Sur un petit fil qui prolonge l'hameçon, et non piqué dessus",
+      "Directement piqué sur la pointe de l'hameçon",
+      "Dans une cage au-dessus de l'hameçon",
+      "Attaché au plomb"
+    ],
+    "bonnes": [0],
+    "explication": "La carpe aspire l'appât sans sentir l'hameçon nu, qui suit et se plante dans la lèvre quand elle recrache. Le plomb lourd aide à l'auto-ferrage."
+  },
+  {
+    "id": "coup-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi le maïs et les graines destinés à la carpe doivent-ils être cuits ?",
+    "choix": [
+      "Une graine crue gonfle dans l'estomac du poisson",
+      "Les graines crues coulent trop vite",
+      "La réglementation interdit les graines crues",
+      "Les graines crues attirent les silures"
+    ],
+    "bonnes": [0],
+    "explication": "Une graine crue absorbe l'eau et gonfle après avoir été avalée, ce qui peut blesser ou tuer le poisson. On cuit toujours les graines."
+  },
+  {
+    "id": "coup-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pourquoi éviter d'amorcer massivement dans un canal ou un lac parisien ?",
+    "choix": [
+      "L'excès pourrit au fond, dégrade l'eau et attire rats et pigeons",
+      "Les poissons des canaux refusent l'amorce",
+      "L'amorce est interdite dans les canaux",
+      "L'amorce fait monter le niveau de l'eau"
+    ],
+    "bonnes": [0],
+    "explication": "En eau calme, l'amorce non consommée se décompose et consomme l'oxygène. Sur les berges, elle attire les nuisibles. On amorce raisonnablement et l'on ne laisse rien sur le quai."
+  },
+  {
+    "id": "coup-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quelles pêches restent possibles pendant la fermeture du brochet, de février à fin avril ?",
+    "choix": [
+      "La pêche au coup",
+      "La pêche de la carpe",
+      "Le feeder",
+      "Le shad sur tête plombée"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Seuls le vif, le poisson mort et les leurres sont interdits pendant la fermeture. Coup, feeder, carpe et ver manié continuent."
+  },
+  {
+    "id": "coup-13",
+    "type": "vf",
+    "niveau": 1,
+    "q": "On peut poser une carpe sur la pierre d'un quai le temps de la décrocher.",
+    "bonnes": [1],
+    "explication": "La pierre abîme le mucus qui protège la peau du poisson, et une carpe qui se débat s'y blesse. On utilise un tapis de réception humide."
+  }
+]
