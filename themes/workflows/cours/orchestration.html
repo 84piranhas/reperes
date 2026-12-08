@@ -1,0 +1,124 @@
+<p>Un processus métier traverse aujourd'hui des dizaines de systèmes : applications internes, services en nuage, partenaires, anciens progiciels. Les faire travailler ensemble de façon fiable, pendant des jours ou des mois, malgré les pannes et les messages perdus, est un problème d'architecture à part entière. Ce chapitre en donne les notions clés, valables quel que soit l'outil.</p>
+
+<h2>Orchestration ou chorégraphie</h2>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 226" role="img" aria-label="À gauche, l'orchestration : un moteur envoie ses ordres aux services Paiement, Stock et Livraison. À droite, la chorégraphie : les trois services publient des événements sur un bus et s'abonnent à ceux des autres, sans coordinateur.">
+    <rect class="ba" x="110" y="20" width="150" height="50" rx="10"/>
+    <text class="t m" x="185" y="50">Moteur</text>
+    <path class="f" d="M185 70v62M185 100H60v32M185 100h125v32"/>
+    <path class="fp" d="M60 140l-4.5-8h9zM185 140l-4.5-8h9zM310 140l-4.5-8h9z"/>
+    <rect class="b" x="10" y="140" width="100" height="44" rx="8"/>
+    <rect class="b" x="135" y="140" width="100" height="44" rx="8"/>
+    <rect class="b" x="260" y="140" width="100" height="44" rx="8"/>
+    <text class="t m" x="60" y="167">Paiement</text>
+    <text class="t m" x="185" y="167">Stock</text>
+    <text class="t m" x="310" y="167">Livraison</text>
+    <text class="tacc m" x="185" y="214">Orchestration : un chef d'orchestre</text>
+    <rect class="b" x="390" y="20" width="100" height="44" rx="8"/>
+    <rect class="b" x="515" y="20" width="100" height="44" rx="8"/>
+    <rect class="b" x="640" y="20" width="100" height="44" rx="8"/>
+    <text class="t m" x="440" y="47">Paiement</text>
+    <text class="t m" x="565" y="47">Stock</text>
+    <text class="t m" x="690" y="47">Livraison</text>
+    <rect class="ba" x="390" y="140" width="350" height="44" rx="8"/>
+    <text class="t m" x="565" y="167">Bus d'événements</text>
+    <path class="f" d="M430 64v68M555 64v68M680 64v68M450 140V72M575 140V72M700 140V72"/>
+    <path class="fp" d="M430 140l-4.5-8h9zM555 140l-4.5-8h9zM680 140l-4.5-8h9zM450 64l-4.5 8h9zM575 64l-4.5 8h9zM700 64l-4.5 8h9z"/>
+    <text class="ts" x="400" y="105" style="text-anchor:end">publie</text>
+    <text class="ts" x="460" y="105">s'abonne</text>
+    <text class="tacc m" x="565" y="214">Chorégraphie : chacun réagit aux événements</text>
+  </svg>
+  </div>
+  <figcaption>Deux façons de coordonner les mêmes services. La plupart des systèmes réels combinent les deux.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th></th><th>Orchestration</th><th>Chorégraphie</th></tr></thead>
+  <tbody>
+    <tr><th>Principe</th><td>Un coordinateur, souvent un moteur de workflow, dit à chaque service quoi faire, et quand</td><td>Chaque service publie des événements (« commande payée ») et réagit à ceux des autres</td></tr>
+    <tr><th>Visibilité</th><td>Le processus est explicite : on sait où en est chaque dossier</td><td>Le processus est implicite, réparti dans les abonnements</td></tr>
+    <tr><th>Couplage</th><td>Les services dépendent du coordinateur</td><td>Les services s'ignorent ; ils dépendent du format des événements</td></tr>
+    <tr><th>Changer le processus</th><td>On modifie un modèle</td><td>On modifie plusieurs services, souvent plusieurs équipes</td></tr>
+    <tr><th>Délais et exceptions</th><td>Gérés en un seul endroit</td><td>Chacun doit les gérer, ou personne ne le fait</td></tr>
+  </tbody>
+</table>
+
+<aside class="note terrain">
+  <p class="etiquette">Sur le terrain</p>
+  <p>La chorégraphie séduit par sa souplesse, jusqu'au jour où un client demande « où en est ma commande ? » et où personne ne peut répondre sans fouiller cinq journaux. Une règle pratique : chorégraphie <em>entre</em> grands domaines, qui publient des événements métier ; orchestration <em>à l'intérieur</em> d'un domaine, pour le processus de bout en bout dont il est responsable.</p>
+</aside>
+
+<h2>Pas de transaction globale</h2>
+
+<p>Une base de données garantit qu'une transaction est <strong>ACID</strong> (<em>Atomicity, Consistency, Isolation, Durability</em> : atomicité, cohérence, isolation, durabilité) : tout est fait, ou rien. Entre plusieurs services indépendants, cette garantie n'existe pas. La validation en deux phases (<em>two-phase commit</em>), qui l'imitait, bloque tous les participants en cas de panne et n'est pas proposée par la plupart des services modernes. Un processus de plusieurs jours ne peut de toute façon pas garder des verrous ouverts.</p>
+
+<h2>La saga</h2>
+
+<p>La réponse s'appelle la <dfn>saga</dfn> : une suite de transactions locales, chacune validée dans son propre système, chacune associée à une <dfn>action de compensation</dfn> qui en annule l'effet. Si une étape échoue, on exécute les compensations des étapes déjà faites, en ordre inverse.</p>
+
+<table>
+  <thead><tr><th>Étape</th><th>Compensation</th></tr></thead>
+  <tbody>
+    <tr><td>Réserver le vol</td><td>Annuler la réservation du vol</td></tr>
+    <tr><td>Réserver l'hôtel</td><td>Annuler la réservation de l'hôtel</td></tr>
+    <tr><td>Louer la voiture : <strong>échec</strong></td><td>Déclenche les deux compensations ci-dessus, hôtel puis vol</td></tr>
+  </tbody>
+</table>
+
+<p>Une compensation n'est pas un retour en arrière : un courriel envoyé ne se reprend pas, on envoie un rectificatif ; une annulation peut avoir des frais. Il faut aussi repérer le <dfn>point de non-retour</dfn>, l'étape après laquelle on ne compense plus mais on va au bout. BPMN (<em>Business Process Model and Notation</em>, modèle et notation des processus métier) dessine la saga avec ses gestionnaires et ses événements de compensation : la logique de reprise devient visible et testable.</p>
+
+<h2>Idempotence et livraison des messages</h2>
+
+<p>Les réseaux perdent des messages, les services redémarrent, les moteurs rejouent des étapes. En pratique, on obtient une livraison <dfn>au moins une fois</dfn> (<em>at-least-once</em>) : un message arrive, parfois en double. La livraison « exactement une fois » de bout en bout est un mythe. La parade est l'<dfn>idempotence</dfn> : traiter deux fois le même message produit le même effet qu'une seule.</p>
+
+<ul>
+  <li>Chaque demande porte une <strong>clé d'idempotence</strong> unique, par exemple l'identifiant de l'instance et de l'étape. Le service qui la reçoit une deuxième fois renvoie le résultat déjà obtenu au lieu de recommencer.</li>
+  <li>Les opérations s'écrivent si possible comme des états (« le statut est payé ») plutôt que comme des incréments (« ajouter 100 € »).</li>
+  <li>Le patron de la <dfn>boîte d'envoi</dfn> (<em>outbox</em>) : le service enregistre son changement et le message à publier dans la même transaction locale ; un relais publie ensuite le message. On évite ainsi d'avoir modifié la base sans prévenir personne, ou l'inverse.</li>
+</ul>
+
+<h2>Corrélation et délais</h2>
+
+<ul>
+  <li><strong>Corréler</strong>, c'est retrouver l'instance concernée par un message entrant, grâce à une clé métier : numéro de commande, référence de dossier. Il faut prévoir le cas où le message arrive <em>avant</em> que l'instance ne l'attende : le moteur doit pouvoir le garder un temps.</li>
+  <li><strong>Toute attente a un délai.</strong> Un message attendu sans minuterie de bordure est une instance qui peut rester bloquée pour toujours. Le délai mène à une relance, une escalade, ou une issue explicite.</li>
+  <li>Les engagements de délai vis-à-vis des clients se formalisent en <strong>SLA</strong> (<em>Service Level Agreement</em>, accord de niveau de service). Le moteur sait mesurer leur respect, à condition que les délais soient modélisés.</li>
+</ul>
+
+<h2>Erreurs techniques, erreurs métier</h2>
+
+<table>
+  <thead><tr><th></th><th>Erreur technique</th><th>Erreur métier</th></tr></thead>
+  <tbody>
+    <tr><th>Exemple</th><td>Service indisponible, délai réseau dépassé</td><td>Paiement refusé, client inconnu</td></tr>
+    <tr><th>Traitement</th><td>Réessayer, avec des intervalles croissants ; puis incident pour un opérateur</td><td>Un chemin prévu dans le modèle : événement d'erreur, autre branche</td></tr>
+    <tr><th>Dans le diagramme ?</th><td>Non : c'est la politique de reprise du moteur</td><td>Oui : c'est une issue du processus</td></tr>
+  </tbody>
+</table>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Dessiner les reprises techniques dans le diagramme (« appel échoué ? réessayer »). Le modèle se remplit de boucles qui n'intéressent pas le métier. Les reprises se configurent sur la tâche ; seules les erreurs qui ont un sens métier apparaissent sur le dessin.</p>
+</aside>
+
+<h2>Superviser</h2>
+
+<p>Deux regards, complémentaires :</p>
+
+<ul>
+  <li><strong>La supervision métier</strong> : où en est le dossier 4521 ? Combien de demandes attendent une validation depuis plus de trois jours ? Quel est le délai moyen de traitement ce mois-ci ? On la pilote par des <strong>KPI</strong> (<em>Key Performance Indicators</em>, indicateurs clés de performance).</li>
+  <li><strong>La supervision technique</strong> : incidents ouverts, temps de réponse des workers, files d'attente, erreurs. Un identifiant de corrélation commun permet de suivre une instance à travers les journaux de tous les systèmes.</li>
+</ul>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Orchestration : processus visible, coordinateur central. Chorégraphie : services découplés, processus implicite. On combine souvent les deux.</li>
+    <li>Pas de transaction globale entre services : une saga, avec une compensation par étape, exécutée en ordre inverse.</li>
+    <li>Livraison au moins une fois, donc idempotence partout : clé d'idempotence, états plutôt qu'incréments, boîte d'envoi.</li>
+    <li>Toute attente a un délai ; tout message entrant a une clé de corrélation.</li>
+    <li>Reprises techniques dans la configuration, erreurs métier dans le modèle.</li>
+  </ul>
+</aside>

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "mining-01",
+    "type": "multi",
+    "niveau": 1,
+    "q": "Quelles colonnes sont indispensables dans un journal d'événements ? (plusieurs réponses)",
+    "choix": ["L'identifiant du cas", "L'activité", "L'horodatage", "Le coût"],
+    "bonnes": [0, 1, 2],
+    "explication": "Cas, activité, horodatage suffisent à reconstruire le processus. La ressource, le coût et les attributs enrichissent l'analyse."
+  },
+  {
+    "id": "mining-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quels sont les trois usages du process mining ?",
+    "choix": [
+      "Découverte, vérification de conformité, amélioration",
+      "Modélisation, exécution, archivage",
+      "Extraction, chiffrement, publication",
+      "Recrutement, formation, évaluation"
+    ],
+    "bonnes": [0],
+    "explication": "Voir le processus réel, mesurer ses écarts au modèle, trouver ses pertes de temps."
+  },
+  {
+    "id": "mining-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'une variante en process mining ?",
+    "choix": [
+      "Une séquence distincte d'activités ; quelques variantes couvrent souvent la majorité des cas",
+      "Une version du modèle BPMN",
+      "Un cas en erreur",
+      "Un utilisateur différent"
+    ],
+    "bonnes": [0],
+    "explication": "Il y a toujours plus de variantes qu'on ne l'imagine : quelques-unes dominent, puis une longue traîne de cas tous différents."
+  },
+  {
+    "id": "mining-04",
+    "type": "single",
+    "niveau": 3,
+    "q": "Le process mining montre qu'une validation prend cinq minutes mais que les dossiers attendent trois jours avant d'être validés. Où agir ?",
+    "choix": [
+      "Sur la file d'attente avant la validation",
+      "Sur la durée de la tâche de validation",
+      "Sur l'extraction des données",
+      "Nulle part : c'est normal"
+    ],
+    "bonnes": [0],
+    "explication": "L'essentiel du délai se passe entre les tâches. Accélérer une tâche de cinq minutes ne changerait presque rien."
+  },
+  {
+    "id": "mining-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi la vérification de conformité intéresse-t-elle l'audit et le contrôle interne ?",
+    "choix": [
+      "Parce qu'elle examine tous les cas, pas un échantillon, et révèle par exemple les validations sautées ou le non-respect des quatre yeux",
+      "Parce qu'elle remplace les commissaires aux comptes",
+      "Parce qu'elle corrige automatiquement les écarts",
+      "Parce qu'elle chiffre les journaux"
+    ],
+    "bonnes": [0],
+    "explication": "Confronter le journal au modèle de référence fait apparaître chaque écart, sur la totalité des dossiers."
+  },
+  {
+    "id": "mining-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle limite du format XES l'approche centrée objets corrige-t-elle ?",
+    "choix": [
+      "XES suppose une seule notion de cas, alors qu'un processus réel mêle commandes, lignes, colis et factures",
+      "XES ne sait pas stocker d'horodatage",
+      "XES est un format propriétaire",
+      "XES ne peut contenir que cent événements"
+    ],
+    "bonnes": [0],
+    "explication": "Aplatir plusieurs objets sur une seule notion de cas duplique des événements et fausse les statistiques. OCEL rattache chaque événement à plusieurs objets."
+  },
+  {
+    "id": "mining-07",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne OCEL 2.0 ?",
+    "choix": [
+      "Un format de journal d'événements centré objets, publié en octobre 2023",
+      "Une version de BPMN",
+      "Un moteur de processus",
+      "Un règlement européen"
+    ],
+    "bonnes": [0],
+    "explication": "OCEL (Object-Centric Event Log) relie les événements à plusieurs objets et décrit leurs relations. Il s'échange en SQLite, XML ou JSON."
+  },
+  {
+    "id": "mining-08",
+    "type": "vf",
+    "niveau": 1,
+    "q": "La norme XES a été publiée par l'IEEE sous le numéro 1849, en 2016, puis révisée en 2023.",
+    "bonnes": [0],
+    "explication": "IEEE 1849-2016 a été remplacée par IEEE 1849-2023. Le groupe de travail de l'IEEE prépare la suite dans une direction centrée objets."
+  },
+  {
+    "id": "mining-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi l'historique d'un moteur de workflow est-il une source de choix pour le process mining ?",
+    "choix": [
+      "C'est un journal d'événements presque parfait : chaque étape y est datée et rattachée à son instance",
+      "Parce qu'il est toujours anonyme",
+      "Parce qu'il contient le modèle cible",
+      "Parce qu'il est au format OCEL par défaut"
+    ],
+    "bonnes": [0],
+    "explication": "Avec un ERP, l'extraction et la reconstitution des événements représentent souvent l'essentiel de l'effort. Un moteur les fournit déjà proprement."
+  },
+  {
+    "id": "mining-10",
+    "type": "single",
+    "niveau": 3,
+    "q": "L'analyse montre que les dossiers traités par l'équipe B sont plus lents. Que faut-il en conclure ?",
+    "choix": [
+      "Rien de définitif : il peut s'agir de dossiers plus complexes ; le journal montre des corrélations, pas des causes",
+      "L'équipe B travaille moins bien",
+      "Il faut supprimer l'équipe B",
+      "Le journal est faux"
+    ],
+    "bonnes": [0],
+    "explication": "La causalité se vérifie : nature des dossiers, répartition, outils. Conclure trop vite est une erreur classique, et socialement coûteuse."
+  },
+  {
+    "id": "mining-11",
+    "type": "multi",
+    "niveau": 3,
+    "q": "Un projet de process mining analyse le travail des salariés, identifiés dans la colonne ressource. Quelles précautions s'imposent en France ? (plusieurs réponses)",
+    "choix": [
+      "Informer et consulter le CSE avant la mise en place",
+      "Minimiser et pseudonymiser les données, conformément au RGPD",
+      "Mener une AIPD si le traitement présente un risque",
+      "Garder le projet confidentiel vis-à-vis des salariés"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Un moyen de contrôle de l'activité impose la consultation du CSE et l'information des salariés. Le RGPD exige finalité, minimisation et souvent une analyse d'impact. Le secret est à la fois illégal et contre-productif."
+  },
+  {
+    "id": "mining-12",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce que le task mining ?",
+    "choix": [
+      "La captation des actions des utilisateurs sur leur poste (clics, copier-coller) pour analyser le travail",
+      "L'extraction de tâches d'un modèle BPMN",
+      "La planification des tâches d'un pipeline",
+      "La découverte de règles DMN"
+    ],
+    "bonnes": [0],
+    "explication": "Il complète le process mining au niveau du poste de travail, et demande encore plus de précautions juridiques et sociales."
+  },
+  {
+    "id": "mining-13",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Le process mining révèle le processus réel ; il suffit ensuite de l'automatiser tel quel.",
+    "bonnes": [1],
+    "explication": "Il montre un processus, il ne dit pas qu'il faut le garder. Automatiser un processus mal conçu, c'est produire des erreurs plus vite."
+  }
+]

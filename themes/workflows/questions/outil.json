@@ -1,0 +1,178 @@
+[
+  {
+    "id": "outil-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle est la première étape d'un choix d'outil de workflow ?",
+    "choix": [
+      "Recenser et ranger les besoins : types de processus, volumes, durées, acteurs",
+      "Demander des démonstrations aux éditeurs",
+      "Comparer les prix des licences",
+      "Choisir le produit le mieux classé par les analystes"
+    ],
+    "bonnes": [0],
+    "explication": "« Un outil de workflow » recouvre des besoins très différents. Sans les qualifier, on compare des produits sur des critères qui ne sont pas les siens."
+  },
+  {
+    "id": "outil-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne le taux de STP ?",
+    "choix": [
+      "La part des dossiers traités de bout en bout sans aucune intervention manuelle",
+      "Le temps moyen de traitement d'une tâche",
+      "Le nombre de processus modélisés",
+      "Le taux de disponibilité du moteur"
+    ],
+    "bonnes": [0],
+    "explication": "STP signifie Straight-Through Processing. C'est un indicateur clé, notamment en finance."
+  },
+  {
+    "id": "outil-03",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un seul produit peut en général couvrir au mieux les circuits de validation, l'orchestration critique, la gestion de cas et les pipelines de données.",
+    "bonnes": [1],
+    "explication": "Aucun produit n'excelle partout. Une cible réaliste combine plusieurs outils reliés par des événements et des conventions communes."
+  },
+  {
+    "id": "outil-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi écrire son propre moteur de workflow est-il rarement justifié ?",
+    "choix": [
+      "Persistance, minuteries, reprises, corrélation, versions, migration, historique, tâches humaines et audit représentent des années de travail déjà faites ailleurs",
+      "Parce que c'est interdit par les normes de l'OMG",
+      "Parce qu'aucun langage ne le permet",
+      "Parce que les moteurs du marché sont tous gratuits"
+    ],
+    "bonnes": [0],
+    "explication": "Une machine à états et une table en base ne sont que le début. Un moteur maison ne se justifie que pour un besoin technique très étroit."
+  },
+  {
+    "id": "outil-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que signifie qu'une licence soit « à source disponible » plutôt que libre au sens de l'OSI ?",
+    "choix": [
+      "Le code est consultable, mais l'usage, notamment commercial ou en production, peut être restreint",
+      "Le code est libre de tout usage",
+      "Le code est secret",
+      "Le logiciel est gratuit pour toujours"
+    ],
+    "bonnes": [0],
+    "explication": "Seules les licences approuvées par l'OSI garantissent le droit d'utiliser, de modifier et de redistribuer. Camunda 8 en production installée chez soi en est un exemple."
+  },
+  {
+    "id": "outil-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi un projet hébergé par une fondation, comme Fluxnova à la FINOS, réduit-il le risque de licence ?",
+    "choix": [
+      "Sa licence ne peut pas changer sur la décision d'un seul éditeur",
+      "Il est garanti sans défaut",
+      "Il est plus rapide",
+      "Il est supporté gratuitement par la fondation"
+    ],
+    "bonnes": [0],
+    "explication": "La gouvernance neutre protège contre un changement de licence ou un arrêt décidé par un éditeur, comme l'a été la fin de l'édition communautaire de Camunda 7."
+  },
+  {
+    "id": "outil-07",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Que faut-il vérifier pour préparer la sortie d'un outil dès son choix ? (plusieurs réponses)",
+    "choix": [
+      "L'export des modèles en BPMN standard",
+      "L'export de l'historique dans un format lisible",
+      "L'export des décisions en DMN",
+      "La couleur de l'interface"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Modèles, historique et décisions exportables limitent le coût d'une migration future, qu'il faut aussi estimer."
+  },
+  {
+    "id": "outil-08",
+    "type": "multi",
+    "niveau": 3,
+    "q": "Quels tests rendent une preuve de concept vraiment utile ? (plusieurs réponses)",
+    "choix": [
+      "Modifier une règle et déployer une nouvelle version pendant que des instances tournent",
+      "Arrêter un nœud ou faire échouer un service, puis résoudre l'incident",
+      "Faire modéliser un vrai processus par le métier lui-même",
+      "Rejouer la démonstration préparée par l'éditeur"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Une démonstration d'éditeur montre son meilleur processus, pas le vôtre. Changement, panne, exception et appropriation par le métier révèlent les vraies forces et faiblesses."
+  },
+  {
+    "id": "outil-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel modèle adoptent la plupart des grandes organisations techniques ?",
+    "choix": [
+      "Assembler une plateforme : un moteur du marché enrichi par une équipe interne de connecteurs, conventions, gabarits et interfaces",
+      "Écrire leur propre moteur",
+      "N'utiliser que des automatisations sans code",
+      "Confier tous les processus à des agents d'IA"
+    ],
+    "bonnes": [0],
+    "explication": "Cette voie évite de réinventer le moteur tout en gardant la maîtrise de l'intégration et des conventions. Acheter une suite ou mixer sont les autres voies réalistes."
+  },
+  {
+    "id": "outil-10",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que mesure le TCO ?",
+    "choix": [
+      "Le coût total de possession : licences, infrastructure, équipe, formation et sortie",
+      "Le prix d'achat de la licence seule",
+      "Le temps de calcul d'une instance",
+      "Le taux d'erreurs du moteur"
+    ],
+    "bonnes": [0],
+    "explication": "TCO signifie Total Cost of Ownership. Le prix de la licence n'en est souvent qu'une petite partie."
+  },
+  {
+    "id": "outil-11",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels éléments relèvent de la gouvernance d'une plateforme de workflow ? (plusieurs réponses)",
+    "choix": [
+      "Des propriétaires de processus côté métier",
+      "Un centre d'excellence avec conventions et catalogue réutilisable",
+      "Un cycle de livraison où les modèles se versionnent, se relisent et se testent",
+      "Le choix de la police des diagrammes par chaque équipe"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Propriétaires, centre d'excellence, cycle de livraison et indicateurs de valeur font vivre la plateforme au-delà du projet initial."
+  },
+  {
+    "id": "outil-12",
+    "type": "single",
+    "niveau": 3,
+    "q": "Quel indicateur mesure le mieux l'agilité promise par un outil de workflow ?",
+    "choix": [
+      "Le délai pour changer une règle en production",
+      "Le nombre de diagrammes dessinés",
+      "Le nombre d'utilisateurs inscrits",
+      "La taille de la base de données"
+    ],
+    "bonnes": [0],
+    "explication": "Si changer un seuil prend toujours trois mois, l'outil n'a pas tenu sa promesse. Délai de bout en bout, coût par dossier et taux de STP complètent le tableau."
+  },
+  {
+    "id": "outil-13",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un éditeur affirme : « notre outil est compatible DMN ». Quelle question poser en priorité ?",
+    "choix": [
+      "Quel niveau de conformité, et quels résultats au TCK ?",
+      "Combien de clients utilisent votre outil ?",
+      "Votre interface existe-t-elle en mode sombre ?",
+      "Depuis quand votre entreprise existe-t-elle ?"
+    ],
+    "bonnes": [0],
+    "explication": "Le niveau de conformité (1, 2 ou 3) et le jeu de tests public disent ce que l'outil exécute réellement, au-delà de l'argument commercial."
+  }
+]

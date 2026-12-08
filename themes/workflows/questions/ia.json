@@ -1,0 +1,173 @@
+[
+  {
+    "id": "ia-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelles sont les trois façons dont l'IA entre dans les workflows ?",
+    "choix": [
+      "Comme une tâche, comme une aide pour concevoir les modèles, comme un participant qui choisit ses actions",
+      "Comme une base de données, un réseau et un écran",
+      "Comme une norme, une licence et un contrat",
+      "Comme un moteur, un modélisateur et un journal"
+    ],
+    "bonnes": [0],
+    "explication": "D'abord une case remplie par un modèle (classer, extraire), puis un assistant de modélisation, enfin un agent qui tient un rôle dans le processus."
+  },
+  {
+    "id": "ia-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Un modèle d'IA extrait les données des factures entrantes. Quel motif de conception appliquer ?",
+    "choix": [
+      "Le modèle renvoie un résultat et un niveau de confiance ; sous un seuil, une tâche humaine vérifie",
+      "Accepter tous les résultats sans contrôle",
+      "Faire vérifier toutes les factures par un humain, quel que soit le résultat",
+      "Laisser le modèle modifier le processus"
+    ],
+    "bonnes": [0],
+    "explication": "Le chemin reste déterministe : au-dessus du seuil, on continue ; en dessous, un humain contrôle. C'est l'équilibre entre automatisation et maîtrise du risque."
+  },
+  {
+    "id": "ia-03",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un diagramme BPMN généré par un assistant d'IA est en général juste sur le fond dès qu'il est valide sur la forme.",
+    "bonnes": [1],
+    "explication": "Il est souvent valide sur la forme et faux sur le fond : validation oubliée, exception inventée. Il se relit comme le travail d'un débutant qui ne connaît pas la maison."
+  },
+  {
+    "id": "ia-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel principe résume les architectures qui combinent processus et agents ?",
+    "choix": [
+      "Le processus fixe le cadre, l'agent choisit à l'intérieur",
+      "L'agent remplace entièrement le processus",
+      "Le processus est généré à chaque instance par l'agent",
+      "L'agent n'intervient qu'après la fin du processus"
+    ],
+    "bonnes": [0],
+    "explication": "Le début, les issues, les contrôles et les validations sont dessinés ; dans une zone délimitée, l'agent choisit ses actions."
+  },
+  {
+    "id": "ia-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel élément BPMN plusieurs moteurs utilisent-ils comme boîte à outils d'un agent ?",
+    "choix": ["Le sous-processus ad hoc", "La passerelle parallèle", "L'événement de terminaison", "Le bassin replié"],
+    "bonnes": [0],
+    "explication": "Chaque activité du sous-processus ad hoc devient un outil que le modèle peut appeler, sans ordre imposé. Camunda le fait depuis sa version 8.8."
+  },
+  {
+    "id": "ia-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'apporte un serveur MCP intégré à un moteur de processus, comme dans Camunda 8.9 ?",
+    "choix": [
+      "Des agents extérieurs peuvent appeler les processus comme des outils",
+      "Les modèles BPMN sont chiffrés",
+      "Le moteur devient un grand modèle de langage",
+      "Les tables DMN sont générées automatiquement"
+    ],
+    "bonnes": [0],
+    "explication": "« Ouvrir un dossier », « connaître le statut » deviennent des outils fiables, tracés et soumis aux droits, utilisables par un agent. Le workflow devient la couche d'actions sûres des agents."
+  },
+  {
+    "id": "ia-07",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Qu'apporte un moteur de workflow à des agents d'IA ? (plusieurs réponses)",
+    "choix": [
+      "La trace de chaque décision et de chaque appel d'outil",
+      "La validation humaine comme tâche ordinaire, avec échéance et escalade",
+      "Des délais qui arrêtent un agent qui tourne en rond",
+      "La garantie qu'un agent ne se trompe jamais"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Trace, humain dans la boucle, délais, compensation et étapes obligatoires encadrent l'agent. Aucun cadre ne rend un agent infaillible."
+  },
+  {
+    "id": "ia-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un agent propose des gestes commerciaux aux clients mécontents. Comment limiter le risque financier sans brider l'agent sur les petits montants ?",
+    "choix": [
+      "Une passerelle sur le montant : au-delà d'un seuil, une tâche humaine valide le geste",
+      "Faire valider chaque geste par un humain",
+      "Laisser l'agent décider de tous les montants",
+      "Interdire les gestes commerciaux"
+    ],
+    "bonnes": [0],
+    "explication": "Le chemin déterministe impose la validation au-delà du seuil ; en dessous, l'agent agit seul. C'est le dosage de la liberté."
+  },
+  {
+    "id": "ia-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que prévoit l'article 22 du RGPD ?",
+    "choix": [
+      "Le droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé qui affecte significativement la personne",
+      "L'interdiction de toute automatisation des processus",
+      "L'obligation d'utiliser BPMN",
+      "La publication des modèles d'IA"
+    ],
+    "bonnes": [0],
+    "explication": "Un refus de crédit ou de dossier entièrement automatisé doit prévoir une intervention humaine et la possibilité de contester."
+  },
+  {
+    "id": "ia-10",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un outil de workflow utilise l'IA pour attribuer automatiquement les tâches aux salariés selon leurs performances passées. Que dit l'AI Act ?",
+    "choix": [
+      "C'est un usage à haut risque, soumis à des obligations renforcées",
+      "C'est un usage interdit en toutes circonstances",
+      "Le règlement ne concerne pas les outils internes",
+      "C'est un usage à risque minimal, sans obligation"
+    ],
+    "bonnes": [0],
+    "explication": "Attribuer des tâches aux salariés ou évaluer leur travail par IA figure parmi les usages à haut risque. Ces obligations ont été repoussées à fin 2027 et 2028."
+  },
+  {
+    "id": "ia-11",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que prévoyait Gartner en juin 2025 pour les projets d'IA agentique ?",
+    "choix": [
+      "Que plus de 40 % seraient abandonnés d'ici fin 2027, faute de valeur, de maîtrise des coûts ou des risques",
+      "Qu'ils remplaceraient tous les moteurs BPMN d'ici 2026",
+      "Qu'ils seraient interdits en Europe",
+      "Qu'ils deviendraient gratuits"
+    ],
+    "bonnes": [0],
+    "explication": "Un rappel utile face à l'enthousiasme : un projet d'agent doit démontrer sa valeur et maîtriser ses coûts et ses risques."
+  },
+  {
+    "id": "ia-12",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels risques propres aux agents faut-il traiter dans un workflow ? (plusieurs réponses)",
+    "choix": [
+      "Le non-déterminisme : deux instances identiques peuvent suivre deux chemins",
+      "L'injection de prompt par un document traité",
+      "Un coût et une latence élevés et variables",
+      "L'impossibilité de les appeler depuis un moteur"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Jeux de scénarios et évaluation continue, droits étroits sur les outils, budgets et délais répondent à ces risques. Les moteurs savent appeler des agents."
+  },
+  {
+    "id": "ia-13",
+    "type": "single",
+    "niveau": 3,
+    "q": "Quelle question tranche la conception d'un projet mêlant workflow et agents ?",
+    "choix": [
+      "Quelle part du chemin doit être garantie, et quelle part peut être laissée au jugement d'un agent ?",
+      "Quel est le modèle de langage le plus récent ?",
+      "Combien d'agents peut-on lancer en parallèle ?",
+      "Quel fournisseur est le moins cher ce mois-ci ?"
+    ],
+    "bonnes": [0],
+    "explication": "La part garantie se dessine dans le processus ; la part laissée à l'agent se borne par des outils, des seuils, des délais et des validations."
+  }
+]

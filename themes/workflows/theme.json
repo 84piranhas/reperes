@@ -1,0 +1,106 @@
+{
+  "id": "workflows",
+  "domaine": "Systèmes d'information · Processus métier",
+  "titre": "Workflows : processus, cas et décisions",
+  "titreCourt": "Workflows",
+  "accroche": "BPMN, DMN et CMMN, moteurs d'exécution, orchestration de services, workflows en code, process mining et agents d'IA : les normes, les outils et les perspectives, pour concevoir, choisir ou faire évoluer un outil de workflow.",
+  "couleur": {
+    "clair": "#a14a12",
+    "sombre": "#f0a36b"
+  },
+  "parcours": "Trois parcours. **Modéliser** : les normes BPMN, DMN et CMMN, pour quiconque dessine ou lit des processus. **Exécuter** : les moteurs et les architectures qui font tourner les workflows. **Piloter** : mesurer le processus réel, intégrer l'IA, choisir un outil.",
+  "capitalesIgnorees": [
+    "SAP",
+    "IBM",
+    "CIB",
+    "DBOS",
+    "FR",
+    "BE"
+  ],
+  "chapitres": [
+    {
+      "id": "paysage",
+      "titre": "Processus, cas, décisions : le paysage",
+      "resume": "Workflow, processus, cas et décision ; le cycle de vie du BPM ; la famille de normes de l'OMG et ce qui l'a précédée ; ce qu'une norme apporte vraiment.",
+      "minutes": 9,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "bpmn",
+      "titre": "BPMN : les éléments de base",
+      "resume": "Événements, activités, passerelles, flux, bassins et couloirs, données : les briques d'un diagramme, et la logique du jeton qui les relie.",
+      "minutes": 11,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "bpmn-avance",
+      "titre": "BPMN avancé : événements, exceptions, collaboration",
+      "resume": "Les familles d'événements, les événements de bordure, les sous-processus, les boucles, la compensation, les diagrammes de collaboration et les classes de conformité.",
+      "minutes": 12,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "modeliser",
+      "titre": "Bien modéliser : niveaux, style, patrons",
+      "resume": "Cartographie, modèle descriptif, analytique ou exécutable ; les règles de style qui rendent un diagramme lisible ; les patrons de workflow ; les erreurs les plus courantes.",
+      "minutes": 10,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "dmn",
+      "titre": "DMN : modéliser les décisions",
+      "resume": "Sortir les règles du processus : diagramme d'exigences, tables de décision, politiques de résultat, langage FEEL, niveaux de conformité, tests et versions de la norme.",
+      "minutes": 12,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "cmmn",
+      "titre": "CMMN et la gestion de cas",
+      "resume": "Le travail qu'on ne peut pas dessiner d'avance : dossier, étapes, jalons, sentinelles, tâches discrétionnaires. Une norme élégante, peu adoptée, que les agents remettent dans l'actualité.",
+      "minutes": 10,
+      "parcours": "Modéliser"
+    },
+    {
+      "id": "moteurs",
+      "titre": "Les moteurs d'exécution",
+      "resume": "Ce que fait un moteur : instances, états d'attente, tâches humaines et techniques, minuteries, incidents, versions. Les architectures, et l'état du marché fin 2026.",
+      "minutes": 12,
+      "parcours": "Exécuter"
+    },
+    {
+      "id": "orchestration",
+      "titre": "Orchestrer des services de façon fiable",
+      "resume": "Orchestration ou chorégraphie, transactions longues, sagas et compensation, idempotence, corrélation, délais, et la supervision métier et technique.",
+      "minutes": 11,
+      "parcours": "Exécuter"
+    },
+    {
+      "id": "code",
+      "titre": "Workflows en code et autres familles",
+      "resume": "Exécution durable, machines à états des clouds, spécifications ouvertes, pipelines de données, automatisation low-code, RPA : à chaque famille son usage.",
+      "minutes": 11,
+      "parcours": "Exécuter"
+    },
+    {
+      "id": "mining",
+      "titre": "Process mining : voir le processus réel",
+      "resume": "Journal d'événements, découverte, vérification de conformité, analyse des goulets, formats XES et OCEL, approche centrée objets, et les précautions sociales et juridiques.",
+      "minutes": 10,
+      "parcours": "Piloter"
+    },
+    {
+      "id": "ia",
+      "titre": "IA et agents dans les workflows : les perspectives",
+      "resume": "L'IA comme tâche, comme aide à la modélisation, puis comme participant : orchestration agentique, garde-fous, réglementation, et ce qui se dessine pour les prochaines années.",
+      "minutes": 12,
+      "parcours": "Piloter"
+    },
+    {
+      "id": "outil",
+      "titre": "Choisir ou construire un outil de workflow",
+      "resume": "Qualifier le besoin, la grille de critères, construire ou acheter, licences et dépendance, architecture cible, gouvernance, preuve de concept, et les pièges à éviter.",
+      "minutes": 12,
+      "parcours": "Piloter"
+    }
+  ]
+}

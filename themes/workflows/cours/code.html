@@ -1,0 +1,85 @@
+<p>Tous les workflows ne se dessinent pas en <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier). Les développeurs écrivent des enchaînements en code, les équipes de données planifient des pipelines, les services métier automatisent leurs tâches avec des outils sans code, des robots imitent des utilisateurs. Chaque famille répond à un besoin réel. Les confondre coûte cher.</p>
+
+<h2>L'exécution durable : le workflow écrit en code</h2>
+
+<p>L'idée : écrire le processus comme une fonction ordinaire, en Java, Go, TypeScript ou Python, et laisser une plateforme garantir qu'elle ira au bout, même si elle dure des mois et que les serveurs redémarrent. On parle d'<dfn>exécution durable</dfn> (<em>durable execution</em>).</p>
+
+<ul>
+  <li><strong>Le principe.</strong> La plateforme enregistre l'historique de chaque exécution : chaque appel externe et son résultat. Après une panne, elle rejoue le code depuis le début en lui resservant les résultats déjà obtenus, sans refaire les appels. La fonction reprend exactement où elle en était.</li>
+  <li><strong>La contrainte.</strong> Le code du workflow doit être <dfn>déterministe</dfn> : même historique, mêmes décisions. Tout ce qui varie (appel réseau, date du jour, tirage aléatoire) passe par des <em>activités</em> enregistrées.</li>
+  <li><strong>Les acteurs.</strong> Temporal, issu du projet Cadence d'Uber, domine ce marché. Restate, DBOS ou Inngest proposent des variantes plus légères. Les clouds s'y mettent : Azure Durable Functions depuis longtemps, et les fonctions durables de AWS Lambda depuis décembre 2025, capables de suspendre une exécution jusqu'à un an. <strong>AWS</strong> signifie <em>Amazon Web Services</em>.</li>
+</ul>
+
+<p>Le marché est en forte croissance, porté par les agents d'IA (intelligence artificielle), qui sont des processus longs, coûteux et sujets aux pannes. Temporal a levé 550 millions de dollars en septembre 2026, pour une valorisation de 12,55 milliards, en revendiquant plus de 4 300 clients payants.</p>
+
+<table>
+  <thead><tr><th></th><th>Moteur BPMN</th><th>Exécution durable</th></tr></thead>
+  <tbody>
+    <tr><th>Le processus est</th><td>Un modèle graphique, lisible par le métier</td><td>Du code, lisible par les développeurs</td></tr>
+    <tr><th>Outillage</th><td>Modélisateur, supervision métier, listes de tâches</td><td>Environnement de développement, tests unitaires, gestion de sources</td></tr>
+    <tr><th>Tâches humaines</th><td>Natives</td><td>À construire : un signal attendu par le code</td></tr>
+    <tr><th>Changer le flux</th><td>Nouveau modèle, nouvelle version</td><td>Nouveau code ; attention aux exécutions en cours, dont l'historique doit rester rejouable</td></tr>
+    <tr><th>Idéal pour</th><td>Processus métier visibles, auditables, avec des humains</td><td>Orchestration technique, agents, traitements longs pilotés par des développeurs</td></tr>
+  </tbody>
+</table>
+
+<h2>Les machines à états des clouds</h2>
+
+<p>Chaque grand cloud propose un service d'orchestration géré : AWS Step Functions (depuis 2016), dont les workflows s'écrivent en <strong>ASL</strong> (<em>Amazon States Language</em>, langage d'états d'Amazon), un format <strong>JSON</strong> (<em>JavaScript Object Notation</em>) ; Azure Logic Apps chez Microsoft ; Google Cloud Workflows. Ils sont simples à démarrer, facturés à l'usage, très bien intégrés aux autres services du même cloud, et donc difficiles à quitter.</p>
+
+<h2>Une spécification ouverte</h2>
+
+<p>Pour éviter cette dépendance, la <strong>CNCF</strong> (<em>Cloud Native Computing Foundation</em>, fondation de l'informatique en nuage native) héberge une spécification neutre, longtemps appelée <em>Serverless Workflow</em> et renommée <em>Open Workflow Specification</em>. Sa version 1.0, publiée en janvier 2025, définit un <strong>DSL</strong> (<em>Domain-Specific Language</em>, langage dédié), écrit en <strong>YAML</strong> (<em>YAML Ain't Markup Language</em>) ou en JSON, pour enchaîner appels de services, attentes d'événements, boucles, délais et reprises. Le projet reste au premier niveau de maturité de la fondation : une piste à suivre, pas encore un standard de marché.</p>
+
+<h2>Les orchestrateurs de données</h2>
+
+<p>Apache Airflow (version 3 en avril 2025), Dagster, Prefect ou Argo Workflows enchaînent des traitements de données : extraire, transformer, charger, calculer, publier. Un pipeline y est un <strong>DAG</strong> (<em>Directed Acyclic Graph</em>, graphe orienté sans cycle), lancé selon un calendrier ou à l'arrivée de données.</p>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Utiliser un orchestrateur de données pour un processus métier, ou l'inverse. Airflow ne sait pas attendre trois semaines la signature d'un client ni gérer une tâche humaine ; un moteur BPMN n'est pas fait pour lancer chaque nuit cinq cents traitements dépendants les uns des autres. Les deux mondes communiquent très bien par des événements, mais ne se remplacent pas.</p>
+</aside>
+
+<h2>L'automatisation sans code et l'intégration</h2>
+
+<p>Microsoft Power Automate, Zapier, Make, n8n ou Workato permettent à des non-développeurs d'enchaîner des actions entre applications : « quand un formulaire est soumis, créer une ligne dans le tableur et prévenir l'équipe ». Les plus robustes se rangent parmi les plateformes d'intégration en service, ou <em>iPaaS</em> (<em>Integration Platform as a Service</em>).</p>
+
+<ul>
+  <li><strong>Forces</strong> : très rapide, des centaines de connecteurs prêts, accessible au métier.</li>
+  <li><strong>Risques</strong> : prolifération de petits flux que personne ne recense, identifiants stockés n'importe où, ni versions ni tests, dépendance à une personne. C'est l'informatique parallèle, le <em>shadow IT</em>, où <strong>IT</strong> désigne l'informatique (<em>Information Technology</em>).</li>
+  <li><strong>Remède</strong> : une gouvernance légère mais réelle : inventaire, environnements séparés, comptes de service, règles sur les données sensibles, et une équipe qui accompagne.</li>
+</ul>
+
+<h2>L'automatisation robotisée</h2>
+
+<p>La <strong>RPA</strong> (<em>Robotic Process Automation</em>, automatisation robotisée des processus) fait travailler des robots logiciels sur les écrans, comme un utilisateur : lire un champ, cliquer, copier, coller. UiPath, Automation Anywhere et Blue Prism sont les noms connus. Elle est précieuse quand une application n'offre pas d'<strong>API</strong> (<em>Application Programming Interface</em>, interface de programmation), et fragile dès que l'écran change. Bien employée, elle devient une tâche parmi d'autres d'un processus orchestré, en attendant une vraie intégration. Les éditeurs de RPA se repositionnent aujourd'hui sur l'orchestration de processus et d'agents d'IA.</p>
+
+<h2>Quelle famille pour quel besoin</h2>
+
+<table>
+  <thead><tr><th>Famille</th><th>Exemples</th><th>Pour</th><th>Pas pour</th></tr></thead>
+  <tbody>
+    <tr><th>Moteur BPMN</th><td>Camunda, Flowable, Apache KIE</td><td>Processus métier de bout en bout, humains et systèmes, auditables</td><td>Pipelines de données massifs</td></tr>
+    <tr><th>Exécution durable</th><td>Temporal, Restate, fonctions durables des clouds</td><td>Orchestration technique fiable, agents, logique complexe écrite par des développeurs</td><td>Processus que le métier doit lire et modifier</td></tr>
+    <tr><th>Machine à états d'un cloud</th><td>AWS Step Functions, Azure Logic Apps</td><td>Enchaîner des services d'un même cloud</td><td>Portabilité, processus longs avec humains</td></tr>
+    <tr><th>Orchestrateur de données</th><td>Airflow, Dagster, Argo</td><td>Traitements de données planifiés et dépendants</td><td>Tâches humaines, attentes longues</td></tr>
+    <tr><th>Sans code, intégration</th><td>Power Automate, n8n, Workato</td><td>Automatisations locales, connecteurs rapides</td><td>Processus critiques sans gouvernance</td></tr>
+    <tr><th>RPA</th><td>UiPath, Automation Anywhere</td><td>Applications sans interface de programmation</td><td>Tout ce qui a une API</td></tr>
+  </tbody>
+</table>
+
+<aside class="note question">
+  <p class="etiquette">Le réflexe</p>
+  <p>Trois questions orientent vers la bonne famille. Qui doit lire et modifier l'enchaînement : le métier ou les développeurs ? Y a-t-il des humains et des attentes longues ? Traite-t-on des dossiers un par un, ou des volumes de données en lots ?</p>
+</aside>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>L'exécution durable écrit le workflow en code et le rejoue depuis un historique ; le code doit être déterministe.</li>
+    <li>Elle croît très vite, portée par les agents d'IA ; elle sert les développeurs plus que le métier.</li>
+    <li>Les machines à états des clouds sont pratiques et enfermantes ; une spécification ouverte de la CNCF existe, encore jeune.</li>
+    <li>Orchestrateur de données et moteur de processus ne se remplacent pas.</li>
+    <li>Sans code et RPA rendent de vrais services, à condition d'être gouvernés et intégrés à des processus orchestrés.</li>
+  </ul>
+</aside>

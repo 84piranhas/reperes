@@ -1,0 +1,157 @@
+<p><strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier) compte une centaine de symboles. Une douzaine suffisent à dessiner la plupart des processus. Ce chapitre présente ces symboles de base et la règle qui les fait fonctionner ensemble : le jeton. Le chapitre suivant aborde les symboles avancés.</p>
+
+<h2>Un premier diagramme</h2>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 262" role="img" aria-label="Diagramme BPMN d'une demande d'achat en trois couloirs. Le demandeur saisit la demande, le responsable la valide, une passerelle exclusive teste si elle est validée : si non, le processus se termine par Demande refusée ; si oui, les achats passent la commande et le processus se termine par Commande passée.">
+    <rect class="f" x="10" y="10" width="730" height="240"/>
+    <path class="f" d="M38 10v240M66 10v240M38 90h702M38 170h702"/>
+    <text class="t m" transform="translate(28,130) rotate(-90)">Entreprise</text>
+    <text class="ts m" transform="translate(56,50) rotate(-90)">Demandeur</text>
+    <text class="ts m" transform="translate(56,130) rotate(-90)">Responsable</text>
+    <text class="ts m" transform="translate(56,210) rotate(-90)">Achats</text>
+    <circle class="b" cx="114" cy="44" r="14"/>
+    <text class="ts m" x="116" y="78">Besoin exprimé</text>
+    <path class="f" d="M128 44h16"/>
+    <path class="fp" d="M152 44l-8-4.5v9z"/>
+    <rect class="b" x="152" y="21" width="150" height="46" rx="8"/>
+    <text class="t m" x="227" y="49">Saisir la demande</text>
+    <path class="f" d="M302 44h48v57"/>
+    <path class="fp" d="M350 107l-4.5-8h9z"/>
+    <rect class="b" x="290" y="107" width="120" height="46" rx="8"/>
+    <text class="t m" x="350" y="135">Valider</text>
+    <path class="f" d="M410 130h34"/>
+    <path class="fp" d="M450 130l-8-4.5v9z"/>
+    <path class="ba" d="M470 110l20 20-20 20-20-20z"/>
+    <path class="f" d="M463 123l14 14M477 123l-14 14"/>
+    <text class="ts m" x="470" y="104">Validée ?</text>
+    <path class="f" d="M490 130h90"/>
+    <path class="fp" d="M586 130l-8-4.5v9z"/>
+    <text class="tacc m" x="532" y="123">non</text>
+    <circle class="b" cx="600" cy="130" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="600" y="162">Demande refusée</text>
+    <path class="f" d="M470 150v60h24"/>
+    <path class="fp" d="M500 210l-8-4.5v9z"/>
+    <text class="tacc" x="478" y="180">oui</text>
+    <rect class="b" x="500" y="187" width="120" height="46" rx="8"/>
+    <text class="t m" x="560" y="215">Commander</text>
+    <path class="f" d="M620 210h40"/>
+    <path class="fp" d="M666 210l-8-4.5v9z"/>
+    <circle class="b" cx="680" cy="210" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="680" y="242">Commande passée</text>
+  </svg>
+  </div>
+  <figcaption>Une demande d'achat : un bassin, trois couloirs, deux tâches et une passerelle, un événement de début et deux de fin.</figcaption>
+</figure>
+
+<p>Tout y est déjà : un <dfn>événement de début</dfn> (cercle fin), des <dfn>tâches</dfn> (rectangles arrondis), une <dfn>passerelle</dfn> (losange) qui oriente le flux, des <dfn>événements de fin</dfn> (cercles épais) qui nomment chacun un résultat, et des <dfn>couloirs</dfn> qui disent qui fait quoi.</p>
+
+<h2>Les quatre familles de symboles</h2>
+
+<table>
+  <thead><tr><th>Famille</th><th>Symboles</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><th>Objets de flux</th><td>Événements, activités, passerelles</td><td>Ce qui se passe</td></tr>
+    <tr><th>Objets de connexion</th><td>Flux de séquence (<em>sequence flow</em>), flux de message (<em>message flow</em>), association</td><td>Ce qui relie</td></tr>
+    <tr><th>Couloirs</th><td>Bassins (<em>pools</em>) et couloirs (<em>lanes</em>)</td><td>Qui est responsable</td></tr>
+    <tr><th>Artefacts et données</th><td>Objets de données, magasins de données, annotations, groupes</td><td>Ce qui est utilisé ou commenté</td></tr>
+  </tbody>
+</table>
+
+<h2>Les événements</h2>
+
+<p>Un <dfn>événement</dfn> (<em>event</em>) est quelque chose qui <em>arrive</em>, par opposition à une activité, qu'on <em>fait</em>. Il est toujours dessiné par un cercle :</p>
+
+<ul>
+  <li><strong>Début</strong> (<em>start event</em>), cercle fin : ce qui déclenche une nouvelle instance du processus.</li>
+  <li><strong>Intermédiaire</strong> (<em>intermediate event</em>), double cercle : ce qui survient en cours de route, attendre un message ou un délai par exemple.</li>
+  <li><strong>Fin</strong> (<em>end event</em>), cercle épais : un résultat atteint. Un processus peut en avoir plusieurs, un par issue.</li>
+</ul>
+
+<p>Un symbole dans le cercle précise le déclencheur : enveloppe pour un message, horloge pour une minuterie (<em>timer</em>), éclair pour une erreur, triangle pour un signal. Un cercle vide signifie « sans déclencheur particulier ». Le chapitre suivant détaille ces familles.</p>
+
+<h2>Les activités</h2>
+
+<p>Une <dfn>activité</dfn> est un travail effectué. Elle est soit une <strong>tâche</strong>, unité de travail qu'on ne détaille pas, soit un <strong>sous-processus</strong>, qui contient lui-même un processus et porte un petit « + » quand il est replié.</p>
+
+<p>Une icône en haut à gauche précise le type de tâche. Ces types comptent surtout quand un moteur exécute le modèle :</p>
+
+<table>
+  <thead><tr><th>Type de tâche</th><th>Ce qu'elle représente</th><th>Ce que fait un moteur</th></tr></thead>
+  <tbody>
+    <tr><th>Utilisateur (<em>user task</em>)</th><td>Une personne travaille avec l'aide d'un logiciel</td><td>Crée une tâche dans une liste de travail, attend qu'elle soit terminée</td></tr>
+    <tr><th>Service (<em>service task</em>)</th><td>Un traitement automatique</td><td>Appelle un programme, un service ou un connecteur</td></tr>
+    <tr><th>Règle métier (<em>business rule task</em>)</th><td>Une décision par règles</td><td>Évalue une décision, souvent écrite en DMN (<em>Decision Model and Notation</em>, modèle et notation des décisions)</td></tr>
+    <tr><th>Script</th><td>Un petit calcul</td><td>Exécute un script dans le moteur</td></tr>
+    <tr><th>Envoi, réception</th><td>Un message échangé avec un partenaire</td><td>Envoie, ou attend un message précis</td></tr>
+    <tr><th>Manuelle</th><td>Un travail fait sans logiciel</td><td>Rien : la tâche est documentaire</td></tr>
+  </tbody>
+</table>
+
+<h2>Les passerelles</h2>
+
+<p>Une <dfn>passerelle</dfn> (<em>gateway</em>) divise ou réunit les chemins. Elle ne fait aucun travail et ne prend aucune décision par elle-même : elle aiguille selon des conditions posées sur les flux qui en sortent. La décision se prend dans l'activité qui précède.</p>
+
+<table>
+  <thead><tr><th>Passerelle</th><th>Marque</th><th>En divergence</th><th>En convergence</th></tr></thead>
+  <tbody>
+    <tr><th>Exclusive</th><td>X, ou losange vide</td><td>Un seul chemin, le premier dont la condition est vraie</td><td>Laisse passer chaque arrivée, sans attendre</td></tr>
+    <tr><th>Parallèle</th><td>+</td><td>Tous les chemins, en même temps</td><td>Attend que tous les chemins soient arrivés</td></tr>
+    <tr><th>Inclusive</th><td>O</td><td>Un ou plusieurs chemins, tous ceux dont la condition est vraie</td><td>Attend les chemins effectivement activés</td></tr>
+    <tr><th>Basée sur les événements</th><td>Pentagone dans un double cercle</td><td>Le premier événement qui survient l'emporte</td><td>Sans objet</td></tr>
+  </tbody>
+</table>
+
+<p>Une passerelle exclusive peut désigner un <dfn>flux par défaut</dfn>, marqué d'une petite barre, emprunté quand aucune condition n'est vraie. Sans lui, un cas imprévu bloque l'instance.</p>
+
+<h2>Le jeton : la règle qui fait tout marcher</h2>
+
+<p>La sémantique de BPMN s'explique par un <dfn>jeton</dfn> (<em>token</em>) imaginaire. Le début crée un jeton. Il avance le long des flux de séquence, traverse les activités, se divise et se réunit aux passerelles. L'instance est terminée quand plus aucun jeton ne circule.</p>
+
+<ul>
+  <li>Une passerelle parallèle en divergence crée un jeton par chemin. En convergence, elle attend un jeton de chaque chemin avant d'en laisser repartir un seul.</li>
+  <li>Une passerelle exclusive en convergence laisse passer chaque jeton. Si deux jetons y arrivent, la suite est exécutée deux fois.</li>
+  <li>Un événement de fin consomme le jeton qui l'atteint. Les autres jetons continuent.</li>
+</ul>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Réunir avec une passerelle exclusive deux chemins ouverts par une passerelle parallèle est l'erreur la plus répandue. Les deux jetons passent, et tout ce qui suit est fait deux fois : deux commandes, deux courriels au client. Ce qu'une passerelle parallèle ouvre, une passerelle parallèle le referme.</p>
+</aside>
+
+<h2>Bassins, couloirs et messages</h2>
+
+<p>Un <dfn>bassin</dfn> (<em>pool</em>) représente un participant : une organisation, ou un processus. Un <dfn>couloir</dfn> (<em>lane</em>) découpe le bassin par rôle, service ou système.</p>
+
+<ul>
+  <li>Les <strong>flux de séquence</strong> (trait plein) relient les éléments à l'intérieur d'un même bassin. Ils ne franchissent jamais sa bordure.</li>
+  <li>Les <strong>flux de message</strong> (trait pointillé, rond au départ, flèche vide à l'arrivée) relient deux bassins différents. Ils représentent une communication, pas un enchaînement.</li>
+  <li>Un partenaire dont on ignore le fonctionnement interne, un client ou un fournisseur par exemple, est dessiné comme un <dfn>bassin replié</dfn> (<em>black box pool</em>) : une simple bande, à laquelle arrivent et d'où partent les messages.</li>
+</ul>
+
+<aside class="note question">
+  <p class="etiquette">Le réflexe</p>
+  <p>Deux organisations, deux bassins. Si un flux de séquence relie votre entreprise et votre client, le diagramme affirme que vous pilotez le travail du client. Entre eux, il n'y a que des messages.</p>
+</aside>
+
+<h2>Les données</h2>
+
+<p>Un <dfn>objet de données</dfn> (<em>data object</em>, feuille cornée) représente une information utilisée ou produite par une activité : une demande, un contrat. Un <dfn>magasin de données</dfn> (<em>data store</em>, cylindre) représente une information qui survit à l'instance : une base clients. Les données sont reliées aux activités par des associations. Elles ne font jamais avancer le jeton : seul le flux de séquence ordonne le travail.</p>
+
+<p>Les <dfn>annotations</dfn> (texte entre crochets ouverts) et les <dfn>groupes</dfn> (cadre en pointillés) servent à commenter. Ils n'ont aucun effet sur l'exécution.</p>
+
+<h2>Instance, version, définition</h2>
+
+<p>Le diagramme est une <dfn>définition de processus</dfn>. Chaque demande traitée en est une <dfn>instance</dfn> : la demande d'achat 4521 suit le même modèle que la 4522, chacune avec ses jetons et ses données. Quand le modèle change, on déploie une nouvelle <dfn>version</dfn> ; les instances déjà lancées continuent sur l'ancienne, sauf migration explicite.</p>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Événements (cercles) : ce qui arrive. Activités (rectangles arrondis) : ce qu'on fait. Passerelles (losanges) : où les chemins se séparent et se rejoignent.</li>
+    <li>La passerelle ne décide pas : elle aiguille selon des conditions, après une activité qui a décidé.</li>
+    <li>Le jeton explique tout : ce qu'une passerelle parallèle ouvre, une passerelle parallèle le referme.</li>
+    <li>Flux de séquence à l'intérieur d'un bassin, flux de message entre bassins.</li>
+    <li>Le type de tâche (utilisateur, service, règle métier) dit au moteur quoi faire.</li>
+  </ul>
+</aside>

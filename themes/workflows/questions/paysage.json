@@ -1,0 +1,138 @@
+[
+  {
+    "id": "paysage-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle norme sert à modéliser les décisions répétables, comme « accorder ou refuser » ou « choisir un tarif » ?",
+    "choix": ["DMN", "BPMN", "CMMN", "UML"],
+    "bonnes": [0],
+    "explication": "DMN (Decision Model and Notation) modélise les décisions. BPMN décrit l'enchaînement des activités, CMMN le travail de cas, UML la modélisation logicielle."
+  },
+  {
+    "id": "paysage-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qui distingue un cas d'un processus ?",
+    "choix": [
+      "L'ordre des activités d'un cas dépend de ce qu'on découvre en chemin et ne peut pas être fixé d'avance",
+      "Un cas est toujours plus court qu'un processus",
+      "Un cas ne fait intervenir aucun humain",
+      "Un cas est un processus sans événement de fin"
+    ],
+    "bonnes": [0],
+    "explication": "Un processus se décrit à l'avance. Dans un cas (sinistre, réclamation complexe), c'est l'expert qui décide de la suite selon ce qu'il apprend. Les cas durent d'ailleurs souvent plus longtemps."
+  },
+  {
+    "id": "paysage-03",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel organisme publie BPMN, DMN et CMMN ?",
+    "choix": ["L'OMG (Object Management Group)", "La fondation Apache", "L'IEEE", "La CNCF"],
+    "bonnes": [0],
+    "explication": "Les trois normes sont publiées par l'OMG, consortium qui gère aussi UML. L'ISO a repris BPMN sous le numéro 19510 ; l'IEEE publie XES pour le process mining ; la CNCF héberge l'Open Workflow Specification."
+  },
+  {
+    "id": "paysage-04",
+    "type": "vf",
+    "niveau": 1,
+    "q": "La version de BPMN en vigueur fin 2026 est la 2.0.2, publiée en 2014.",
+    "bonnes": [0],
+    "explication": "BPMN n'a pas évolué depuis janvier 2014, et aucune version 3 n'est annoncée. Cette stabilité est plutôt une force : un modèle d'il y a dix ans s'importe encore."
+  },
+  {
+    "id": "paysage-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle est la situation de DMN fin 2026 ?",
+    "choix": [
+      "La version 1.6 est publiée depuis septembre 2026 et une version 1.7 est en préparation",
+      "DMN est figée depuis 2016",
+      "DMN a été fusionnée dans BPMN",
+      "DMN n'a jamais dépassé la version 1.0"
+    ],
+    "bonnes": [0],
+    "explication": "DMN évolue régulièrement : 1.0 en 2015, 1.5 en août 2024, 1.6 en septembre 2026, 1.7 en bêta. C'est CMMN qui est figée depuis sa version 1.1 de décembre 2016."
+  },
+  {
+    "id": "paysage-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert SDMN, publiée par l'OMG en juin 2026 ?",
+    "choix": [
+      "À décrire une seule fois les données métier partagées par les modèles BPMN, CMMN et DMN",
+      "À remplacer BPMN pour les processus simples",
+      "À décrire les échanges entre agents d'IA",
+      "À normaliser les journaux d'événements du process mining"
+    ],
+    "bonnes": [0],
+    "explication": "SDMN (Shared Data Model and Notation) fournit des définitions de données communes que les autres modèles référencent, au lieu de les redéfinir dans chacun. Les journaux d'événements relèvent de XES et OCEL ; les échanges entre agents, d'A2A."
+  },
+  {
+    "id": "paysage-07",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels apports une norme comme BPMN offre-t-elle réellement ? (plusieurs réponses)",
+    "choix": [
+      "Un langage commun entre métier, analystes et développeurs",
+      "Un format d'échange XML entre outils de modélisation",
+      "Une sémantique d'exécution précise pour les moteurs",
+      "La garantie qu'un modèle exécutable tourne sans retouche sur n'importe quel moteur"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Langage commun, format d'échange et sémantique d'exécution sont les vrais apports. La portabilité de l'exécution, elle, est limitée : chaque moteur ajoute ses extensions pour le code, les formulaires et les connecteurs."
+  },
+  {
+    "id": "paysage-08",
+    "type": "single",
+    "niveau": 1,
+    "q": "Dans le cycle de vie du BPM, quelle étape suit la mise en œuvre ?",
+    "choix": ["Superviser", "Identifier", "Modéliser", "Archiver"],
+    "bonnes": [0],
+    "explication": "Le cycle tourne ainsi : identifier, modéliser, mettre en œuvre, superviser, améliorer, puis on recommence. La supervision mesure ce que l'amélioration exploitera."
+  },
+  {
+    "id": "paysage-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi BPEL est-il aujourd'hui largement obsolète ?",
+    "choix": [
+      "BPMN 2.0 a ajouté une sémantique d'exécution au dessin, ce qui rendait inutile un langage exécutable séparé et sans notation graphique",
+      "Il a été interdit par la réglementation européenne",
+      "Il ne savait pas appeler de services web",
+      "Il était réservé au système d'exploitation d'un seul éditeur"
+    ],
+    "bonnes": [0],
+    "explication": "BPEL orchestrait des services web mais n'avait pas de notation graphique pour le métier. BPMN 2.0, en 2011, a réuni le dessin et l'exécution."
+  },
+  {
+    "id": "paysage-10",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un modèle BPMN exécutable conçu pour un moteur se transporte en général sans modification vers un autre moteur.",
+    "bonnes": [1],
+    "explication": "Le dessin se transporte bien, l'exécution beaucoup moins : chaque moteur a ses extensions pour brancher le code, les formulaires et les connecteurs. « Compatible BPMN » ne veut pas dire « portable »."
+  },
+  {
+    "id": "paysage-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Une équipe décrit le traitement d'une réclamation complexe : l'expert décide de chaque étape selon les pièces reçues, sur plusieurs mois. Quelle norme correspond le mieux à ce travail ?",
+    "choix": ["CMMN", "DMN", "XPDL", "BPEL"],
+    "bonnes": [0],
+    "explication": "Un travail dont la suite dépend de ce qu'on découvre et du jugement d'un expert est un cas : CMMN, ou à défaut des sous-processus ad hoc en BPMN. DMN modélise une décision ponctuelle, pas le travail."
+  },
+  {
+    "id": "paysage-12",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que désigne la catégorie BOAT créée par Gartner en 2025 ?",
+    "choix": [
+      "Des plateformes qui réunissent orchestration de processus, automatisation, intégration et agents",
+      "Une nouvelle norme de modélisation des processus",
+      "Un format de fichier pour les tables de décision",
+      "Une méthode de modélisation en atelier"
+    ],
+    "bonnes": [0],
+    "explication": "BOAT (Business Orchestration and Automation Technologies) est une catégorie d'analyste, pas une norme. Elle traduit la convergence des outils de modélisation, d'exécution, d'automatisation et d'IA."
+  }
+]

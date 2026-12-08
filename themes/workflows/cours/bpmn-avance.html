@@ -1,0 +1,155 @@
+<p>Les symboles de base décrivent le chemin normal. Les processus réels sont faits d'attentes, de délais, d'exceptions et d'annulations. C'est là que <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier) montre sa puissance, et là que les diagrammes deviennent illisibles quand on l'emploie mal.</p>
+
+<h2>Les familles d'événements</h2>
+
+<p>Un événement a une <strong>position</strong> (début, intermédiaire, fin) et un <strong>déclencheur</strong>, indiqué par l'icône du cercle. Il peut <dfn>attendre</dfn> (<em>catching</em>, icône vide) ou <dfn>émettre</dfn> (<em>throwing</em>, icône pleine).</p>
+
+<table>
+  <thead><tr><th>Déclencheur</th><th>Icône</th><th>Sens</th><th>Usage typique</th></tr></thead>
+  <tbody>
+    <tr><th>Message</th><td>Enveloppe</td><td>Une communication adressée à un destinataire précis</td><td>Réception d'une commande, réponse d'un client</td></tr>
+    <tr><th>Minuterie (<em>timer</em>)</th><td>Horloge</td><td>Une date, une durée, une périodicité</td><td>Chaque lundi à 8 h, au bout de 5 jours</td></tr>
+    <tr><th>Signal</th><td>Triangle</td><td>Une diffusion à tous ceux qui écoutent, sans destinataire</td><td>« Nouvelle grille tarifaire publiée »</td></tr>
+    <tr><th>Erreur</th><td>Éclair</td><td>Un échec métier qui interrompt l'activité</td><td>Paiement refusé, pièce invalide</td></tr>
+    <tr><th>Escalade</th><td>Flèche vers le haut</td><td>Un signalement à un niveau supérieur, qui peut laisser l'activité continuer</td><td>Prévenir un responsable d'un dépassement</td></tr>
+    <tr><th>Conditionnel</th><td>Feuille lignée</td><td>Une condition sur les données qui devient vraie</td><td>Le stock passe sous le seuil</td></tr>
+    <tr><th>Compensation</th><td>Double flèche de retour</td><td>Défaire un travail déjà terminé</td><td>Annuler une réservation déjà confirmée</td></tr>
+    <tr><th>Terminaison</th><td>Disque plein (fin seulement)</td><td>Arrêter immédiatement toute l'instance, tous jetons compris</td><td>Le client a tout annulé</td></tr>
+    <tr><th>Lien</th><td>Flèche (intermédiaire seulement)</td><td>Un renvoi de page dans un grand diagramme</td><td>Découper un modèle trop large</td></tr>
+  </tbody>
+</table>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Message ou signal ? Le message va à une instance précise, retrouvée par une clé de <dfn>corrélation</dfn> (numéro de commande, identifiant client). Le signal atteint toutes les instances qui l'attendent. Envoyer un signal là où il fallait un message réveille des milliers d'instances au lieu d'une.</p>
+</aside>
+
+<h2>Les événements de bordure</h2>
+
+<p>Un <dfn>événement de bordure</dfn> (<em>boundary event</em>) est accroché au bord d'une activité. Il l'écoute tant qu'elle est en cours. Quand il se déclenche, le jeton part par son flux de sortie. Deux variantes changent tout :</p>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 236" role="img" aria-label="La tâche Instruire le dossier porte deux minuteries en bordure. La minuterie interrompante, en trait plein, part au bout de 5 jours vers Escalader et abandonne la tâche. La minuterie non interrompante, en pointillés, part au bout de 2 jours vers Relancer, et la tâche continue jusqu'à Dossier instruit.">
+    <circle class="b" cx="50" cy="75" r="14"/>
+    <path class="f" d="M64 75h40"/>
+    <path class="fp" d="M110 75l-8-4.5v9z"/>
+    <rect class="b" x="110" y="40" width="260" height="70" rx="10"/>
+    <text class="t m" x="240" y="72">Instruire le dossier</text>
+    <path class="f" d="M370 75h60"/>
+    <path class="fp" d="M436 75l-8-4.5v9z"/>
+    <circle class="b" cx="450" cy="75" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="450" y="108">Dossier instruit</text>
+    <path class="f" d="M150 124v30"/>
+    <path class="fp" d="M150 160l-4.5-8h9z"/>
+    <circle class="b" cx="150" cy="110" r="14"/>
+    <circle class="b" cx="150" cy="110" r="10"/>
+    <circle class="f" cx="150" cy="110" r="5.5" style="stroke-width:1.1"/>
+    <path class="f" d="M150 106.5v3.8h3" style="stroke-width:1.1"/>
+    <text class="tacc" x="138" y="146" style="text-anchor:end">5 jours</text>
+    <rect class="b" x="90" y="160" width="120" height="46" rx="8"/>
+    <text class="t m" x="150" y="188">Escalader</text>
+    <path class="f" d="M210 183h22"/>
+    <path class="fp" d="M238 183l-8-4.5v9z"/>
+    <circle class="b" cx="252" cy="183" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="252" y="220">Escaladé</text>
+    <path class="f" d="M330 124v30"/>
+    <path class="fp" d="M330 160l-4.5-8h9z"/>
+    <circle class="b" cx="330" cy="110" r="14" style="stroke-dasharray:4 3"/>
+    <circle class="b" cx="330" cy="110" r="10" style="stroke-dasharray:3 3"/>
+    <circle class="f" cx="330" cy="110" r="5.5" style="stroke-width:1.1"/>
+    <path class="f" d="M330 106.5v3.8h3" style="stroke-width:1.1"/>
+    <text class="tacc" x="318" y="146" style="text-anchor:end">2 jours</text>
+    <rect class="b" x="270" y="160" width="120" height="46" rx="8"/>
+    <text class="t m" x="330" y="188">Relancer</text>
+    <path class="f" d="M390 183h22"/>
+    <path class="fp" d="M418 183l-8-4.5v9z"/>
+    <circle class="b" cx="432" cy="183" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="432" y="220">Relance faite</text>
+    <text class="t" x="528" y="52">Trait plein</text>
+    <text class="tacc" x="528" y="70">interrompant</text>
+    <text class="ts" x="528" y="88">au bout de 5 jours, l'instruction</text>
+    <text class="ts" x="528" y="104">est abandonnée, le dossier escaladé</text>
+    <text class="t" x="528" y="148">Pointillés</text>
+    <text class="tacc" x="528" y="166">non interrompant</text>
+    <text class="ts" x="528" y="184">au bout de 2 jours, une relance part</text>
+    <text class="ts" x="528" y="200">et l'instruction continue</text>
+  </svg>
+  </div>
+  <figcaption>Deux minuteries sur la même tâche. Seul le trait du cercle les distingue, et leur effet est opposé.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Interrompant</strong> (cercle en trait plein) : l'activité est annulée, le jeton part par l'exception. Un événement d'erreur est toujours interrompant.</li>
+  <li><strong>Non interrompant</strong> (cercle en pointillés) : un jeton supplémentaire part par l'exception, l'activité continue. Idéal pour les relances et les alertes.</li>
+</ul>
+
+<h2>Les sous-processus</h2>
+
+<table>
+  <thead><tr><th>Forme</th><th>Dessin</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><th>Sous-processus incorporé (<em>embedded</em>)</th><td>Rectangle arrondi avec « + » quand il est replié</td><td>Regrouper des étapes pour lire le modèle à plusieurs niveaux, ou leur attacher un même événement de bordure</td></tr>
+    <tr><th>Activité d'appel (<em>call activity</em>)</th><td>Bordure épaisse</td><td>Appeler un processus défini ailleurs et réutilisé : un contrôle d'identité commun à plusieurs parcours</td></tr>
+    <tr><th>Sous-processus événementiel (<em>event subprocess</em>)</th><td>Bordure en pointillés, à l'intérieur du parent</td><td>Réagir à un événement à tout moment de la vie du parent : une demande d'annulation, un changement d'adresse</td></tr>
+    <tr><th>Transaction</th><td>Double bordure</td><td>Un ensemble d'étapes qui réussit en entier ou est annulé et compensé en entier</td></tr>
+    <tr><th>Sous-processus ad hoc</th><td>Tilde « ~ » en bas</td><td>Des activités disponibles sans ordre imposé : c'est l'exécutant qui choisit lesquelles faire, et dans quel ordre</td></tr>
+  </tbody>
+</table>
+
+<p>Le sous-processus ad hoc est longtemps resté marginal. Il revient au premier plan avec les agents d'IA (intelligence artificielle) : plusieurs moteurs s'en servent comme « boîte à outils » dans laquelle un agent choisit les activités à lancer. Le chapitre sur l'IA y revient.</p>
+
+<h2>Boucles et instances multiples</h2>
+
+<ul>
+  <li><strong>Boucle</strong> (petite flèche circulaire) : l'activité se répète tant qu'une condition est vraie. On l'emploie peu : un retour en arrière par une passerelle est souvent plus lisible.</li>
+  <li><strong>Instances multiples</strong> : l'activité est exécutée une fois par élément d'une liste, un avis par membre du comité, une vérification par ligne de commande. Trois barres <em>verticales</em> : en parallèle. Trois barres <em>horizontales</em> : l'une après l'autre. Une <dfn>condition de complétion</dfn> peut arrêter l'ensemble plus tôt, dès que la majorité a voté par exemple.</li>
+</ul>
+
+<h2>Attendre le premier de plusieurs événements</h2>
+
+<p>« Attendre la réponse du client, au plus dix jours » se dessine avec une <dfn>passerelle basée sur les événements</dfn> (<em>event-based gateway</em>) suivie de deux événements intermédiaires : un message « réponse reçue » et une minuterie « 10 jours ». Le premier qui survient emporte le jeton ; l'autre est abandonné. C'est le seul cas où le chemin est choisi par ce qui arrive, et non par les données.</p>
+
+<h2>La compensation</h2>
+
+<p>Certaines étapes terminées doivent parfois être défaites : un acompte encaissé, une place réservée. Une activité peut porter un <dfn>gestionnaire de compensation</dfn>, relié par une association : « rembourser l'acompte », « libérer la place ». Un événement de compensation déclenche ces gestionnaires, pour les activités effectivement terminées, en ordre inverse. On ne revient pas en arrière dans le temps : on exécute des actions qui annulent l'effet des premières. C'est le principe de la saga, vu au chapitre sur l'orchestration.</p>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>L'événement de fin « terminaison » est une arme lourde : il arrête tous les chemins en cours, y compris ceux qui n'avaient rien à voir avec l'issue. Le placer par réflexe en fin de chaque branche masque des erreurs de conception. Un événement de fin simple suffit presque toujours.</p>
+</aside>
+
+<h2>Collaboration, chorégraphie, conversation</h2>
+
+<p>BPMN 2.0 propose quatre types de diagrammes :</p>
+
+<ul>
+  <li><strong>Le processus</strong>, dans un bassin : de loin le plus utilisé.</li>
+  <li><strong>La collaboration</strong> : plusieurs bassins reliés par des flux de message. C'est la bonne façon de représenter un échange entre une entreprise, ses clients et ses fournisseurs.</li>
+  <li><strong>La chorégraphie</strong> : la séquence des échanges entre participants, sans le détail interne de chacun. Utile pour spécifier un protocole entre organisations, mais rarement outillée.</li>
+  <li><strong>La conversation</strong> : une vue d'ensemble des échanges, très peu employée.</li>
+</ul>
+
+<h2>Classes de conformité et format de fichier</h2>
+
+<p>Personne n'utilise la centaine de symboles. La norme définit donc des sous-ensembles, appelés <dfn>classes de conformité</dfn> de la modélisation :</p>
+
+<ul>
+  <li><strong>Descriptive</strong> : une vingtaine d'éléments, pour la documentation de haut niveau.</li>
+  <li><strong>Analytique</strong> : quelques dizaines d'éléments, avec les événements de bordure, les principaux déclencheurs et les sous-processus. Le niveau d'un analyste.</li>
+  <li><strong>Exécutable courante</strong> (<em>common executable</em>) : les éléments et attributs nécessaires à l'exécution par un moteur.</li>
+</ul>
+
+<p>Un fichier BPMN est un document <strong>XML</strong> (<em>Extensible Markup Language</em>, langage de balisage extensible) en deux parties : la <strong>sémantique</strong> (éléments, flux, conditions) et le <strong>dessin</strong>, décrit par <strong>BPMN DI</strong> (<em>Diagram Interchange</em>, échange de diagrammes), qui donne la position de chaque forme. Un outil peut donc reconstruire exactement le diagramme d'un autre. La bibliothèque libre bpmn.io, publiée par l'éditeur Camunda, sert de modélisateur web à de nombreux produits.</p>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Un événement a une position et un déclencheur ; il attend (icône vide) ou émet (icône pleine).</li>
+    <li>Message pour une instance précise retrouvée par corrélation, signal pour toutes celles qui écoutent.</li>
+    <li>En bordure : trait plein, l'activité est interrompue ; pointillés, elle continue.</li>
+    <li>Activité d'appel pour réutiliser, sous-processus événementiel pour réagir à tout moment, ad hoc pour laisser choisir l'exécutant.</li>
+    <li>La compensation défait par des actions inverses, en ordre inverse. On ne remonte pas le temps.</li>
+    <li>Le fichier BPMN est du XML : la sémantique et le dessin, échangeables entre outils.</li>
+  </ul>
+</aside>

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bpmn-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Comment se dessine un événement de fin en BPMN ?",
+    "choix": ["Un cercle à trait épais", "Un cercle à trait fin", "Un double cercle", "Un losange"],
+    "bonnes": [0],
+    "explication": "Début : cercle fin. Intermédiaire : double cercle. Fin : cercle épais. Le losange est une passerelle."
+  },
+  {
+    "id": "bpmn-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce qui distingue un événement d'une activité ?",
+    "choix": [
+      "Un événement est quelque chose qui arrive ; une activité est un travail qu'on fait",
+      "Un événement dure plus longtemps qu'une activité",
+      "Un événement est toujours automatique, une activité toujours humaine",
+      "Il n'y a aucune différence, seul le dessin change"
+    ],
+    "bonnes": [0],
+    "explication": "Un message reçu ou un délai écoulé arrivent ; vérifier une facture se fait. Les activités peuvent être humaines ou automatiques."
+  },
+  {
+    "id": "bpmn-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Une passerelle exclusive a trois flux sortants avec des conditions. Que se passe-t-il ?",
+    "choix": [
+      "Le jeton prend un seul chemin, le premier dont la condition est vraie",
+      "Le jeton prend tous les chemins dont la condition est vraie",
+      "Le jeton prend les trois chemins en même temps",
+      "La passerelle attend qu'un humain choisisse"
+    ],
+    "bonnes": [0],
+    "explication": "Exclusive : un seul chemin. Prendre tous les chemins vrais est le comportement de la passerelle inclusive ; tous les chemins sans condition, celui de la parallèle."
+  },
+  {
+    "id": "bpmn-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "En convergence, que fait une passerelle parallèle ?",
+    "choix": [
+      "Elle attend qu'un jeton soit arrivé par chacun de ses flux entrants, puis en laisse repartir un seul",
+      "Elle laisse passer chaque jeton dès qu'il arrive",
+      "Elle laisse passer le premier jeton et détruit les autres",
+      "Elle choisit un jeton au hasard"
+    ],
+    "bonnes": [0],
+    "explication": "La passerelle parallèle synchronise : elle attend tous les chemins. C'est la passerelle exclusive qui laisse passer chaque jeton sans attendre."
+  },
+  {
+    "id": "bpmn-05",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un modèle ouvre deux chemins avec une passerelle parallèle et les réunit avec une passerelle exclusive, avant la tâche « Envoyer la confirmation au client ». Que se passe-t-il ?",
+    "choix": [
+      "La confirmation est envoyée deux fois",
+      "La confirmation est envoyée une fois, quand les deux chemins sont terminés",
+      "L'instance reste bloquée à la passerelle exclusive",
+      "Le moteur refuse le modèle au déploiement"
+    ],
+    "bonnes": [0],
+    "explication": "Deux jetons arrivent à la passerelle exclusive, qui laisse passer chacun : tout ce qui suit est exécuté deux fois. Ce qu'une passerelle parallèle ouvre, une passerelle parallèle le referme."
+  },
+  {
+    "id": "bpmn-06",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Une passerelle exclusive prend elle-même la décision métier, par exemple accepter ou refuser un dossier.",
+    "bonnes": [1],
+    "explication": "Une passerelle ne fait aucun travail : elle aiguille selon des conditions sur les flux sortants. La décision se prend dans l'activité qui précède, par exemple « Évaluer la demande »."
+  },
+  {
+    "id": "bpmn-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Entre votre entreprise et un client, représentés par deux bassins, quel lien peut-on dessiner ?",
+    "choix": [
+      "Des flux de message seulement",
+      "Des flux de séquence seulement",
+      "Des flux de séquence et des flux de message indifféremment",
+      "Aucun lien : deux bassins ne communiquent pas"
+    ],
+    "bonnes": [0],
+    "explication": "Les flux de séquence restent à l'intérieur d'un bassin. Entre deux participants, il n'y a que des messages ; un flux de séquence affirmerait qu'on pilote le travail de l'autre."
+  },
+  {
+    "id": "bpmn-08",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que représente un couloir (lane) dans un bassin ?",
+    "choix": [
+      "Un rôle, un service ou un système responsable des activités qu'il contient",
+      "Une étape du processus",
+      "Une version du processus",
+      "Un message échangé"
+    ],
+    "bonnes": [0],
+    "explication": "Le bassin représente un participant ; les couloirs le découpent par rôle ou service pour dire qui fait quoi."
+  },
+  {
+    "id": "bpmn-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel type de tâche faut-il employer pour qu'un moteur crée un travail dans la liste d'une personne et attende qu'elle le termine ?",
+    "choix": ["Tâche utilisateur (user task)", "Tâche manuelle", "Tâche de script", "Tâche de service"],
+    "bonnes": [0],
+    "explication": "La tâche utilisateur crée un élément dans une liste de travail. La tâche manuelle est documentaire : le moteur ne fait rien. Script et service sont automatiques."
+  },
+  {
+    "id": "bpmn-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert le flux par défaut d'une passerelle exclusive ?",
+    "choix": [
+      "À fournir un chemin quand aucune condition n'est vraie, pour éviter que l'instance reste bloquée",
+      "À désigner le chemin le plus rapide",
+      "À exécuter un chemin en plus des autres",
+      "À indiquer le chemin emprunté par la dernière instance"
+    ],
+    "bonnes": [0],
+    "explication": "Sans flux par défaut, un cas que les conditions n'ont pas prévu ne trouve aucun chemin et bloque l'instance."
+  },
+  {
+    "id": "bpmn-11",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un objet de données relié à une activité fait avancer le jeton vers l'activité suivante.",
+    "bonnes": [1],
+    "explication": "Les données sont reliées par des associations et ne pilotent jamais le flux. Seul le flux de séquence ordonne le travail."
+  },
+  {
+    "id": "bpmn-12",
+    "type": "single",
+    "niveau": 2,
+    "q": "On déploie une nouvelle version d'un processus alors que 300 instances sont en cours. Que deviennent-elles par défaut ?",
+    "choix": [
+      "Elles continuent sur l'ancienne version, sauf migration explicite",
+      "Elles basculent automatiquement sur la nouvelle version",
+      "Elles sont annulées",
+      "Elles sont suspendues jusqu'à validation"
+    ],
+    "bonnes": [0],
+    "explication": "Chaque instance reste liée à la version avec laquelle elle a démarré. Les nouvelles instances prennent la nouvelle version ; migrer les anciennes est une opération volontaire."
+  },
+  {
+    "id": "bpmn-13",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle passerelle permet de prendre un ou plusieurs chemins, tous ceux dont la condition est vraie ?",
+    "choix": ["Inclusive", "Exclusive", "Parallèle", "Basée sur les événements"],
+    "bonnes": [0],
+    "explication": "La passerelle inclusive, marquée d'un cercle, active tous les chemins dont la condition est vraie, par exemple prévenir par courriel, par texto, ou les deux."
+  }
+]

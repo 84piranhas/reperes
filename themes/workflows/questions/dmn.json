@@ -1,0 +1,158 @@
+[
+  {
+    "id": "dmn-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel est l'intérêt principal de sortir une règle du processus pour la mettre dans une décision DMN ?",
+    "choix": [
+      "La règle devient lisible, testable, traçable et modifiable sans toucher au processus",
+      "Le processus s'exécute plus vite",
+      "On n'a plus besoin de moteur de processus",
+      "La règle devient secrète"
+    ],
+    "bonnes": [0],
+    "explication": "Les règles changent plus souvent que les étapes. Dans une table, on les modifie et on les redéploie seules, et on sait expliquer chaque décision."
+  },
+  {
+    "id": "dmn-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que montre un DRD (Decision Requirements Diagram) ?",
+    "choix": [
+      "Les décisions, les données et autres décisions dont elles dépendent, et les sources qui font autorité",
+      "L'ordre dans lequel les tâches s'exécutent",
+      "Les règles détaillées de chaque décision",
+      "Les utilisateurs autorisés à décider"
+    ],
+    "bonnes": [0],
+    "explication": "Le DRD décrit les exigences. La logique détaillée vit dans les tables ou les expressions de chaque décision. L'ordre des tâches relève de BPMN."
+  },
+  {
+    "id": "dmn-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel élément DMN représente une logique réutilisable, comme une grille de scoring appelée par plusieurs décisions ?",
+    "choix": ["Le modèle de connaissance métier (BKM)", "La source de connaissance", "La donnée d'entrée", "Le service de décision"],
+    "bonnes": [0],
+    "explication": "Le BKM s'appelle comme une fonction. La source de connaissance désigne ce qui fait autorité (une politique, un règlement), sans logique exécutable."
+  },
+  {
+    "id": "dmn-04",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle est la politique de résultat par défaut d'une table de décision ?",
+    "choix": ["U (Unique)", "F (First)", "C (Collect)", "P (Priority)"],
+    "bonnes": [0],
+    "explication": "Unique : une seule règle peut correspondre, les règles ne se recouvrent pas. C'est aussi la plus sûre."
+  },
+  {
+    "id": "dmn-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi la politique F (First) est-elle déconseillée ?",
+    "choix": [
+      "L'ordre des lignes devient une règle invisible : insérer une ligne au mauvais endroit change des décisions",
+      "Elle est plus lente que les autres",
+      "Elle ne fonctionne qu'avec des nombres",
+      "Elle est interdite depuis DMN 1.6"
+    ],
+    "bonnes": [0],
+    "explication": "Avec F, la première règle qui correspond gagne. La logique dépend de l'ordre, ce qui se voit mal et se casse facilement. Mieux vaut U, avec un outil qui signale trous et recouvrements."
+  },
+  {
+    "id": "dmn-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Une table additionne les pénalités de toutes les règles qui correspondent. Quelle politique emploie-t-elle ?",
+    "choix": ["C+ (Collect, somme)", "U (Unique)", "A (Any)", "R (Rule order)"],
+    "bonnes": [0],
+    "explication": "Collect rassemble toutes les règles qui correspondent ; l'agrégation + en fait la somme. C< et C> donnent le minimum et le maximum, C# le nombre."
+  },
+  {
+    "id": "dmn-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Dans une cellule FEEL, que signifie `[1000..10000]` ?",
+    "choix": [
+      "Un intervalle de 1 000 à 10 000, bornes comprises",
+      "Une liste de deux valeurs, 1 000 et 10 000",
+      "Un intervalle de 1 000 à 10 000, bornes exclues",
+      "Une erreur de syntaxe"
+    ],
+    "bonnes": [0],
+    "explication": "Les crochets tournés vers l'intérieur incluent les bornes. Une liste de valeurs s'écrit en les séparant par des virgules."
+  },
+  {
+    "id": "dmn-08",
+    "type": "vf",
+    "niveau": 2,
+    "q": "En FEEL, une donnée manquante provoque l'arrêt de l'évaluation avec un message d'erreur.",
+    "bonnes": [1],
+    "explication": "Une donnée manquante ou une erreur donne la valeur `null`, qui se propage. Les tables doivent donc prévoir les entrées absentes."
+  },
+  {
+    "id": "dmn-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Un outil annonce « compatible DMN, niveau de conformité 2 ». Que gère-t-il ?",
+    "choix": [
+      "Des tables exécutables écrites dans le sous-ensemble simple S-FEEL",
+      "Le langage FEEL complet et toutes les expressions encadrées",
+      "Seulement le diagramme d'exigences, sans exécution",
+      "Uniquement l'import de fichiers DMN"
+    ],
+    "bonnes": [0],
+    "explication": "Niveau 1 : diagramme et tables non exécutables. Niveau 2 : tables exécutables en S-FEEL. Niveau 3 : FEEL complet et expressions encadrées."
+  },
+  {
+    "id": "dmn-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi sert le TCK (Technology Compatibility Kit) de DMN ?",
+    "choix": [
+      "À comparer les moteurs grâce à un jeu de tests public qui montre lesquels passent quels tests",
+      "À certifier les modélisateurs humains",
+      "À générer des tables à partir de textes",
+      "À chiffrer les décisions"
+    ],
+    "bonnes": [0],
+    "explication": "Avec le niveau de conformité, les résultats au TCK sont la meilleure façon de vérifier ce qu'un moteur sait réellement exécuter."
+  },
+  {
+    "id": "dmn-11",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel type de tâche BPMN appelle une décision DMN ?",
+    "choix": ["La tâche de règle métier (business rule task)", "La tâche manuelle", "La tâche de réception", "L'activité d'appel"],
+    "bonnes": [0],
+    "explication": "La tâche de règle métier évalue la décision et récupère son résultat ; la passerelle suivante aiguille sur ce résultat."
+  },
+  {
+    "id": "dmn-12",
+    "type": "multi",
+    "niveau": 3,
+    "q": "Un régulateur demande pourquoi un dossier a été refusé il y a trois ans. Que faut-il avoir conservé pour répondre ? (plusieurs réponses)",
+    "choix": [
+      "La version de la table de décision utilisée ce jour-là",
+      "Les données d'entrée du dossier",
+      "Les règles qui ont correspondu",
+      "Le nom du développeur qui a écrit le moteur"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Une décision DMN est une fonction pure : avec la version, les entrées et les règles déclenchées, on peut la rejouer et l'expliquer."
+  },
+  {
+    "id": "dmn-13",
+    "type": "single",
+    "niveau": 3,
+    "q": "Une équipe dispose d'un modèle d'apprentissage qui calcule un score de risque. Comment le combiner proprement avec DMN ?",
+    "choix": [
+      "Le score devient une donnée d'entrée ; la table DMN fixe les seuils et les exceptions, lisibles et auditables",
+      "Remplacer toutes les tables DMN par le modèle",
+      "Écrire le modèle d'apprentissage en FEEL",
+      "Il est impossible de combiner les deux"
+    ],
+    "bonnes": [0],
+    "explication": "Le modèle produit un score à partir d'exemples ; la table explicite ce qu'on en fait. On garde ainsi la lisibilité et l'audit des seuils."
+  }
+]

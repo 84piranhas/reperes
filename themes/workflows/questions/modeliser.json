@@ -1,0 +1,153 @@
+[
+  {
+    "id": "modeliser-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Selon les règles de style courantes, comment nommer une activité ?",
+    "choix": ["Par un verbe et un complément : « Vérifier la facture »", "Par un nom : « Facture »", "Par un état : « Facture vérifiée »", "Par le nom de l'application utilisée"],
+    "bonnes": [0],
+    "explication": "Verbe et complément pour les activités, état pour les événements (« Facture reçue »), question pour les passerelles."
+  },
+  {
+    "id": "modeliser-02",
+    "type": "single",
+    "niveau": 1,
+    "q": "Comment libeller une passerelle exclusive ?",
+    "choix": ["Par une question, et chaque flux sortant par une réponse", "Par le nom du décideur", "Par un verbe d'action", "On ne la libelle jamais"],
+    "bonnes": [0],
+    "explication": "« Montant supérieur à 10 000 € ? », puis « oui » et « non » sur les flux : le lecteur comprend l'aiguillage sans autre document."
+  },
+  {
+    "id": "modeliser-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi recommande-t-on un événement de fin par issue, nommé par l'état final ?",
+    "choix": [
+      "Le lecteur voit d'un coup d'œil les issues possibles du processus",
+      "Les moteurs refusent les modèles à un seul événement de fin",
+      "Cela accélère l'exécution",
+      "C'est exigé par la norme ISO"
+    ],
+    "bonnes": [0],
+    "explication": "« Commande livrée », « Commande annulée » : les issues sont lisibles, et le niveau supérieur peut tester exactement ces issues. Ce n'est pas une contrainte technique."
+  },
+  {
+    "id": "modeliser-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que faire quand un niveau de diagramme dépasse une quinzaine d'activités ?",
+    "choix": [
+      "Regrouper des étapes dans des sous-processus, dépliés au niveau suivant",
+      "Réduire la taille de la police",
+      "Supprimer les exceptions",
+      "Découper le processus en plusieurs processus indépendants sans lien"
+    ],
+    "bonnes": [0],
+    "explication": "La hiérarchie de sous-processus garde chaque niveau lisible. Supprimer les exceptions rendrait le modèle faux."
+  },
+  {
+    "id": "modeliser-05",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un modèle unique, détaillé jusqu'à l'exécution, convient à la fois à la direction, aux auditeurs et au moteur.",
+    "bonnes": [1],
+    "explication": "Il sera trop détaillé pour les uns, trop vague pour les autres. On construit plutôt une hiérarchie : une vue d'une page, dont les sous-processus se déplient."
+  },
+  {
+    "id": "modeliser-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel patron de workflow correspond à « la réponse du client ou l'expiration du délai, le premier qui arrive » ?",
+    "choix": ["Le choix différé", "Le choix exclusif", "La synchronisation parallèle", "Les instances multiples"],
+    "bonnes": [0],
+    "explication": "Dans le choix différé, ce sont les événements qui tranchent, pas les données. En BPMN, il se dessine avec une passerelle basée sur les événements."
+  },
+  {
+    "id": "modeliser-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "À quoi servent les patrons de workflow lors du choix d'un outil ?",
+    "choix": [
+      "De grille pour vérifier ce que l'outil sait exprimer, comme le choix différé ou l'annulation d'une région",
+      "À calculer le prix des licences",
+      "À générer automatiquement les modèles",
+      "À remplacer BPMN"
+    ],
+    "bonnes": [0],
+    "explication": "Un moteur qui ne sait pas faire certains patrons oblige à des contournements, qui compliquent les modèles."
+  },
+  {
+    "id": "modeliser-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un diagramme affiche « Approuver le budget annuel » juste à côté de « Cliquer sur le bouton Valider ». Quel est le problème ?",
+    "choix": ["Le mélange de niveaux de détail", "L'absence de couloirs", "Une passerelle mal libellée", "Un flux de message mal placé"],
+    "bonnes": [0],
+    "explication": "Une décision stratégique et un geste d'interface ne se placent pas au même niveau. La correction : une hiérarchie de sous-processus."
+  },
+  {
+    "id": "modeliser-09",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne l'expression order-to-cash ?",
+    "choix": [
+      "Le processus de bout en bout qui va de la commande du client à l'encaissement",
+      "Un logiciel de caisse",
+      "Une méthode de calcul des coûts",
+      "Un indicateur financier"
+    ],
+    "bonnes": [0],
+    "explication": "Les grands processus de bout en bout portent des noms consacrés : order-to-cash, procure-to-pay (de l'achat au paiement), record-to-report."
+  },
+  {
+    "id": "modeliser-10",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quelles pratiques font partie des règles de style courantes ? (plusieurs réponses)",
+    "choix": [
+      "Dessiner d'abord le chemin nominal, de gauche à droite",
+      "Nommer les couloirs par rôle plutôt que par personne",
+      "Rendre les issues d'un sous-processus cohérentes avec la passerelle qui le suit",
+      "Nommer les couloirs d'après les applications utilisées"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Des couloirs-applications décrivent des systèmes et plus le travail. Les systèmes apparaissent dans les tâches de service."
+  },
+  {
+    "id": "modeliser-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un diagramme BPMN est couvert de retours en arrière, de passerelles « Refaire ? » et de boucles imbriquées. Que faut-il soupçonner ?",
+    "choix": [
+      "Un travail de cas, où l'expert décide de la suite, forcé dans un processus",
+      "Un manque de couloirs",
+      "Un modèle trop simple",
+      "Une erreur du moteur"
+    ],
+    "bonnes": [0],
+    "explication": "Quand le chemin dépend du jugement de l'expert, un sous-processus ad hoc ou un modèle CMMN décrit mieux le travail qu'un processus plein de boucles."
+  },
+  {
+    "id": "modeliser-12",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi un modèle exécuté par un moteur reste-t-il à jour, contrairement à beaucoup de modèles documentaires ?",
+    "choix": [
+      "Parce que c'est lui qui fait tourner le processus : il ne peut pas s'écarter de la réalité",
+      "Parce que les moteurs corrigent les modèles automatiquement",
+      "Parce qu'il est plus joli",
+      "Parce que la loi l'impose"
+    ],
+    "bonnes": [0],
+    "explication": "Un modèle documentaire vieillit dès que personne ne dépend de lui. Un modèle exécuté est le processus : le changer, c'est changer le travail."
+  },
+  {
+    "id": "modeliser-13",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel est le cadre de classification des processus publié par l'APQC ?",
+    "choix": ["Le PCF (Process Classification Framework)", "BPMN", "OCEL", "Le TCK"],
+    "bonnes": [0],
+    "explication": "Le PCF range les processus d'une entreprise en catégories, groupes et processus numérotés. Il sert de point de départ à une cartographie."
+  }
+]

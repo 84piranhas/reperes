@@ -1,0 +1,163 @@
+[
+  {
+    "id": "code-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'appelle-t-on exécution durable (durable execution) ?",
+    "choix": [
+      "Un workflow écrit en code, dont la plateforme enregistre l'historique et rejoue l'exécution après une panne",
+      "Un serveur qui ne redémarre jamais",
+      "Un processus BPMN qui dure plus d'un an",
+      "Un traitement de données planifié chaque nuit"
+    ],
+    "bonnes": [0],
+    "explication": "La plateforme rejoue le code en lui resservant les résultats déjà obtenus : la fonction reprend exactement où elle en était, même après des mois."
+  },
+  {
+    "id": "code-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi le code d'un workflow en exécution durable doit-il être déterministe ?",
+    "choix": [
+      "Parce qu'il est rejoué depuis l'historique : il doit prendre les mêmes décisions à chaque fois",
+      "Pour être plus rapide",
+      "Pour pouvoir être dessiné en BPMN",
+      "Parce que la licence l'impose"
+    ],
+    "bonnes": [0],
+    "explication": "Appels réseau, date du jour, tirages aléatoires passent par des activités enregistrées ; sinon le rejeu divergerait de l'exécution d'origine."
+  },
+  {
+    "id": "code-03",
+    "type": "single",
+    "niveau": 1,
+    "q": "De quel projet est issu Temporal ?",
+    "choix": ["Cadence, chez Uber", "Airflow, chez Airbnb", "Kubernetes, chez Google", "Step Functions, chez Amazon"],
+    "bonnes": [0],
+    "explication": "Temporal est né du projet Cadence d'Uber. Airflow vient d'Airbnb ; Step Functions est le service d'AWS."
+  },
+  {
+    "id": "code-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qui porte la forte croissance de l'exécution durable en 2025-2026 ?",
+    "choix": [
+      "Les agents d'IA, processus longs, coûteux et sujets aux pannes",
+      "La fin de BPMN",
+      "L'interdiction des bases relationnelles",
+      "Le retour des traitements par lots"
+    ],
+    "bonnes": [0],
+    "explication": "Temporal a levé 550 millions de dollars en septembre 2026, et les clouds lancent leurs fonctions durables : un agent doit survivre aux pannes sans tout recommencer."
+  },
+  {
+    "id": "code-05",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Dans quels cas un moteur BPMN est-il préférable à l'exécution durable ? (plusieurs réponses)",
+    "choix": [
+      "Le métier doit lire et modifier le processus",
+      "Le processus comporte de nombreuses tâches humaines",
+      "L'audit exige un modèle lisible de ce qui s'exécute",
+      "Une équipe de développeurs orchestre des appels techniques internes"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "L'orchestration technique pilotée par des développeurs est le terrain naturel de l'exécution durable. Le modèle graphique, les tâches humaines natives et la lisibilité métier favorisent BPMN."
+  },
+  {
+    "id": "code-06",
+    "type": "single",
+    "niveau": 1,
+    "q": "En quel langage s'écrivent les workflows d'AWS Step Functions ?",
+    "choix": ["ASL (Amazon States Language), un format JSON", "BPMN", "FEEL", "YAML de l'Open Workflow Specification"],
+    "bonnes": [0],
+    "explication": "ASL décrit une machine à états en JSON. Pratique et bien intégré au cloud d'Amazon, donc difficile à quitter."
+  },
+  {
+    "id": "code-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce que l'Open Workflow Specification, ex-Serverless Workflow ?",
+    "choix": [
+      "Une spécification neutre hébergée par la CNCF, en version 1.0 depuis janvier 2025, pour décrire des workflows en YAML ou JSON",
+      "La nouvelle version de BPMN publiée par l'OMG",
+      "Le format propriétaire d'un éditeur",
+      "Un outil de process mining"
+    ],
+    "bonnes": [0],
+    "explication": "Elle vise à éviter la dépendance aux machines à états propriétaires des clouds. Elle reste au premier niveau de maturité de la CNCF : une piste à suivre."
+  },
+  {
+    "id": "code-08",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que désigne un DAG dans un orchestrateur de données comme Airflow ?",
+    "choix": [
+      "Un graphe orienté sans cycle : les tâches d'un pipeline et leurs dépendances",
+      "Un diagramme de collaboration",
+      "Un format de journal d'événements",
+      "Un type de passerelle"
+    ],
+    "bonnes": [0],
+    "explication": "DAG signifie Directed Acyclic Graph : des tâches liées par des dépendances, sans boucle, lancées selon un calendrier ou l'arrivée de données."
+  },
+  {
+    "id": "code-09",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Airflow est bien adapté pour attendre trois semaines la signature d'un client et gérer des tâches humaines.",
+    "bonnes": [1],
+    "explication": "Un orchestrateur de données enchaîne des traitements planifiés. Les attentes longues et les tâches humaines relèvent d'un moteur de processus. Les deux communiquent par événements."
+  },
+  {
+    "id": "code-10",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quels risques présente l'automatisation sans code laissée sans gouvernance ? (plusieurs réponses)",
+    "choix": [
+      "Une prolifération de flux que personne ne recense",
+      "Des identifiants stockés n'importe où",
+      "L'absence de versions et de tests",
+      "L'impossibilité de connecter deux applications"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "C'est le shadow IT : rapide et utile, mais risqué sans inventaire, environnements séparés, comptes de service et règles sur les données."
+  },
+  {
+    "id": "code-11",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quand la RPA est-elle le plus justifiée ?",
+    "choix": [
+      "Quand une application n'offre pas d'API et qu'il faut travailler sur ses écrans",
+      "Pour orchestrer un processus de bout en bout",
+      "Pour remplacer une API existante",
+      "Pour analyser les journaux d'événements"
+    ],
+    "bonnes": [0],
+    "explication": "Les robots imitent un utilisateur à l'écran : précieux sans API, fragiles dès que l'écran change. Ils deviennent une tâche parmi d'autres d'un processus orchestré."
+  },
+  {
+    "id": "code-12",
+    "type": "single",
+    "niveau": 3,
+    "q": "Une équipe de données veut enchaîner chaque nuit 500 calculs dépendants les uns des autres. Quelle famille d'outils choisir ?",
+    "choix": ["Un orchestrateur de données", "Un moteur CMMN", "Un robot RPA", "Une table de décision DMN"],
+    "bonnes": [0],
+    "explication": "Traitements planifiés, dépendances, volumes : c'est le terrain d'Airflow, Dagster ou Argo. Un moteur de processus n'est pas fait pour lancer des lots massifs."
+  },
+  {
+    "id": "code-13",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'ont annoncé les fonctions durables de AWS Lambda en décembre 2025 ?",
+    "choix": [
+      "La possibilité d'écrire des workflows en code qui reprennent après une panne et se suspendent jusqu'à un an",
+      "Le support natif de BPMN",
+      "Un outil de process mining",
+      "La fin d'AWS Step Functions"
+    ],
+    "bonnes": [0],
+    "explication": "Elles reposent sur le principe de point de reprise et de rejeu : le cloud d'Amazon adopte l'exécution durable."
+  }
+]

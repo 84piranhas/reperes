@@ -1,0 +1,168 @@
+[
+  {
+    "id": "moteurs-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel est le rôle principal d'un moteur de processus ?",
+    "choix": [
+      "Créer les instances, garder leur état, coordonner humains et systèmes, et tout tracer",
+      "Faire lui-même les calculs métier complexes",
+      "Remplacer la base de données des applications",
+      "Dessiner les modèles BPMN"
+    ],
+    "bonnes": [0],
+    "explication": "Le moteur coordonne ; il fait lui-même très peu de travail métier. Les calculs vont dans des services, les règles dans des décisions, les données dans les applications."
+  },
+  {
+    "id": "moteurs-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'un worker, dans le modèle external task ou job worker ?",
+    "choix": [
+      "Un programme externe qui vient chercher les tâches de service disponibles auprès du moteur, les exécute et rend compte",
+      "Un salarié affecté aux tâches humaines",
+      "Un composant interne qui dessine les diagrammes",
+      "Une base de données secondaire"
+    ],
+    "bonnes": [0],
+    "explication": "Plutôt que d'appeler lui-même le code, le moteur publie du travail que des workers récupèrent. Ce modèle découple le moteur des systèmes qu'il pilote."
+  },
+  {
+    "id": "moteurs-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que se passe-t-il quand une tâche de service échoue après sa dernière reprise ?",
+    "choix": [
+      "Le moteur crée un incident qu'un opérateur corrige avant de relancer l'instance là où elle s'était arrêtée",
+      "L'instance est supprimée",
+      "Le moteur passe à l'étape suivante",
+      "Le modèle est automatiquement corrigé"
+    ],
+    "bonnes": [0],
+    "explication": "Reprises selon une politique, puis incident : l'instance attend une intervention et reprend ensuite exactement au point d'échec."
+  },
+  {
+    "id": "moteurs-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'un état d'attente ?",
+    "choix": [
+      "Un point où le moteur enregistre l'instance : tâche humaine, message attendu, minuterie, tâche confiée à un worker",
+      "Une pause imposée de cinq minutes entre deux tâches",
+      "Une file de demandes non encore traitées par le support",
+      "L'état d'une instance supprimée"
+    ],
+    "bonnes": [0],
+    "explication": "Entre deux états d'attente, les étapes automatiques s'enchaînent ; si l'une échoue, l'instance revient au dernier état enregistré."
+  },
+  {
+    "id": "moteurs-05",
+    "type": "single",
+    "niveau": 3,
+    "q": "L'appel « débiter le compte » a réussi, mais l'enregistrement de l'instance a échoué juste après. Le moteur rejoue l'étape. Quelle propriété évite un double débit ?",
+    "choix": ["L'idempotence de l'appel", "La haute disponibilité du moteur", "Le chiffrement des variables", "La passerelle parallèle"],
+    "bonnes": [0],
+    "explication": "Une étape rejouée rappelle les systèmes externes. L'appel doit être idempotent : le refaire ne change rien, grâce par exemple à une clé d'idempotence."
+  },
+  {
+    "id": "moteurs-06",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quelles sont les caractéristiques d'un moteur distribué fondé sur un journal d'événements, comme Zeebe ? (plusieurs réponses)",
+    "choix": [
+      "Débit élevé et montée en charge horizontale",
+      "Tolérance aux pannes grâce à la réplication",
+      "Pas de transaction commune avec les bases des applications",
+      "Une seule base relationnelle partagée avec l'application"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Le journal répliqué et partitionné apporte débit et résilience, au prix d'une exploitation plus complexe et sans transaction partagée. La base relationnelle partagée caractérise les moteurs intégrés."
+  },
+  {
+    "id": "moteurs-07",
+    "type": "vf",
+    "niveau": 2,
+    "q": "La plupart des organisations ont besoin d'un moteur distribué pour traiter quelques milliers d'instances par jour.",
+    "bonnes": [1],
+    "explication": "Quelques milliers d'instances par jour sont à la portée de n'importe quel moteur. Le choix se fait plutôt sur l'exploitation, le déploiement et la licence."
+  },
+  {
+    "id": "moteurs-08",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle est la situation de Camunda 7 fin 2026 ?",
+    "choix": [
+      "L'édition communautaire n'est plus maintenue depuis octobre 2025 ; l'édition entreprise est supportée jusqu'en avril 2030",
+      "Elle est maintenue gratuitement jusqu'en 2035",
+      "Elle a été rachetée par la fondation Apache",
+      "Elle a fusionné avec Flowable"
+    ],
+    "bonnes": [0],
+    "explication": "La dernière version communautaire, 7.24, date d'octobre 2025. Des dérivés libres ont pris le relais : Operaton, CIB seven, Fluxnova."
+  },
+  {
+    "id": "moteurs-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'a changé la version 8.6 de Camunda, en octobre 2024 ?",
+    "choix": [
+      "L'usage en production de Camunda 8 installé chez soi exige une licence commerciale",
+      "Camunda 8 est devenu entièrement libre sous licence Apache",
+      "CMMN a été ajouté au moteur",
+      "Le service géré a été arrêté"
+    ],
+    "bonnes": [0],
+    "explication": "Le code reste consultable, mais la production installée chez soi demande une licence. C'est un exemple du risque de licence à évaluer dans tout choix d'outil."
+  },
+  {
+    "id": "moteurs-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce que Fluxnova ?",
+    "choix": [
+      "Un dérivé libre de Camunda 7, lancé en octobre 2025 sous l'égide de la FINOS avec plusieurs grandes institutions financières",
+      "Un outil de process mining",
+      "La nouvelle version de BPMN",
+      "Un orchestrateur de données"
+    ],
+    "bonnes": [0],
+    "explication": "Fidelity, NatWest, Deutsche Bank et Capital One ont lancé Fluxnova à la FINOS (Fintech Open Source Foundation), sous gouvernance neutre."
+  },
+  {
+    "id": "moteurs-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un prêt de 25 ans est géré par une instance. Le modèle change. Quelle option n'est jamais recommandée ?",
+    "choix": [
+      "Modifier en place la version déjà déployée",
+      "Laisser l'instance finir sur l'ancienne version",
+      "Migrer l'instance avec un plan qui dit où va chaque jeton",
+      "Annuler et relancer quand le changement est trop profond"
+    ],
+    "bonnes": [0],
+    "explication": "Une version déployée est la trace de ce qui s'est exécuté : on ne la modifie pas. On laisse finir, on migre, ou on annule et relance."
+  },
+  {
+    "id": "moteurs-12",
+    "type": "multi",
+    "niveau": 3,
+    "q": "Quels usages sont à éviter avec un moteur de processus ? (plusieurs réponses)",
+    "choix": [
+      "Stocker des documents volumineux dans les variables de processus",
+      "Lancer chaque nuit un million d'instances pour traiter un fichier",
+      "Interroger un système en boucle toutes les cinq minutes",
+      "Coordonner des tâches humaines et des appels de services"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Le moteur n'est ni une base de données, ni un ordonnanceur de lots ; une attente se modélise par un message ou un événement plutôt qu'une boucle. Coordonner humains et services est son rôle."
+  },
+  {
+    "id": "moteurs-13",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel projet libre de la fondation Apache réunit jBPM, Drools et Kogito ?",
+    "choix": ["Apache KIE", "Apache Airflow", "Apache Kafka", "Apache Camel"],
+    "bonnes": [0],
+    "explication": "KIE signifie Knowledge Is Everything. Airflow orchestre des données, Kafka transporte des événements, Camel intègre des systèmes."
+  }
+]

@@ -1,0 +1,100 @@
+<p>Connaître les symboles de <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier) ne suffit pas à faire un bon diagramme, pas plus que connaître la grammaire ne suffit à bien écrire. Un modèle de processus est réussi quand une personne qui ne l'a pas dessiné le comprend seule, sans le document qui l'accompagne. Ce chapitre rassemble les règles qui y mènent.</p>
+
+<h2>D'abord : pour quoi faire ?</h2>
+
+<p>Le but du modèle fixe son niveau de détail. Un même processus peut exister à plusieurs niveaux, chacun pour un public.</p>
+
+<table>
+  <thead><tr><th>Niveau</th><th>Pour qui</th><th>Contenu</th><th>Notation</th></tr></thead>
+  <tbody>
+    <tr><th>Cartographie</th><td>Direction, urbanisme</td><td>La liste des processus de l'entreprise et leurs liens, sur une page</td><td>Chaîne de valeur, boîtes, rarement BPMN</td></tr>
+    <tr><th>Descriptif</th><td>Tous</td><td>Le chemin nominal, les acteurs, les issues principales</td><td>BPMN, classe descriptive</td></tr>
+    <tr><th>Analytique</th><td>Analystes, qualité, contrôle</td><td>Toutes les exceptions, les délais, les messages, les données clés</td><td>BPMN, classe analytique</td></tr>
+    <tr><th>Exécutable</th><td>Un moteur, et ceux qui le programment</td><td>Les données, les conditions, l'implémentation de chaque tâche</td><td>BPMN, classe exécutable, extensions du moteur</td></tr>
+  </tbody>
+</table>
+
+<p>Pour la cartographie, beaucoup d'organisations partent d'un cadre de référence. Le plus connu est le <strong>PCF</strong> (<em>Process Classification Framework</em>, cadre de classification des processus) de l'<strong>APQC</strong> (<em>American Productivity &amp; Quality Center</em>), qui range les processus d'une entreprise en catégories, groupes et processus numérotés. Les grands processus de bout en bout y portent des noms devenus courants : <em>order-to-cash</em> (de la commande à l'encaissement), <em>procure-to-pay</em> (de l'achat au paiement), <em>record-to-report</em> (de l'écriture comptable au reporting).</p>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Vouloir un modèle unique qui serve à la fois à la direction, aux auditeurs et au moteur. Il sera trop détaillé pour les uns, trop vague pour les autres. Mieux vaut une hiérarchie : une vue de haut niveau d'une page, dont chaque sous-processus se déplie au niveau suivant.</p>
+</aside>
+
+<h2>Les règles de style</h2>
+
+<p>Le consultant américain Bruce Silver a formalisé un ensemble de règles appelé <em>Method and Style</em>. Elles font largement consensus :</p>
+
+<ul>
+  <li><strong>Nommer les activités par un verbe et un complément</strong> : « Vérifier la facture », pas « Facture » ni « Vérification ».</li>
+  <li><strong>Nommer les événements par un état</strong> : « Facture reçue », « Délai de paiement dépassé ».</li>
+  <li><strong>Libeller chaque passerelle par une question</strong>, et chaque flux sortant par une réponse : « Montant supérieur à 10 000 € ? », puis « oui » et « non ».</li>
+  <li><strong>Un événement de fin par issue</strong>, nommé par l'état final : « Commande livrée », « Commande annulée ». Le lecteur voit d'un coup d'œil les issues possibles.</li>
+  <li><strong>Le chemin nominal d'abord</strong>, de gauche à droite, en ligne droite si possible ; les exceptions ensuite, au-dessus ou en dessous.</li>
+  <li><strong>Pas plus de dix à quinze activités par niveau.</strong> Au-delà, regrouper dans des sous-processus.</li>
+  <li><strong>Des couloirs par rôle</strong>, pas par personne nommée : « Gestionnaire », pas « Sophie ».</li>
+  <li><strong>Des issues cohérentes entre niveaux</strong> : si un sous-processus a deux fins, « Dossier complet » et « Dossier incomplet », la passerelle qui le suit dans le niveau supérieur teste exactement ces deux issues.</li>
+</ul>
+
+<aside class="note question">
+  <p class="etiquette">Le réflexe</p>
+  <p>Avant de dessiner une seule tâche, poser trois questions : qu'est-ce qui déclenche le processus ? Quelles sont ses issues possibles ? Pour qui travaille-t-il ? Le début, les fins et le client cadrent tout le reste.</p>
+</aside>
+
+<h2>Les patrons de workflow</h2>
+
+<p>En 2003, des chercheurs autour de Wil van der Aalst et Arthur ter Hofstede ont recensé les structures de contrôle qu'on retrouve dans tous les processus : les <dfn>patrons de workflow</dfn> (<em>workflow patterns</em>). Vingt au départ, quarante-trois après la révision de 2006, complétés par des patrons de données, de ressources et d'exceptions.</p>
+
+<table>
+  <thead><tr><th>Patron</th><th>Exemple</th><th>En BPMN</th></tr></thead>
+  <tbody>
+    <tr><th>Séquence</th><td>Vérifier, puis payer</td><td>Flux de séquence</td></tr>
+    <tr><th>Division et synchronisation parallèles</th><td>Contrôler l'identité et la solvabilité en même temps, puis décider</td><td>Passerelles parallèles</td></tr>
+    <tr><th>Choix exclusif</th><td>Petit ou gros montant</td><td>Passerelle exclusive</td></tr>
+    <tr><th>Choix multiple</th><td>Prévenir le client par courriel, par texto, ou les deux</td><td>Passerelle inclusive</td></tr>
+    <tr><th>Choix différé</th><td>Réponse du client ou expiration du délai, le premier qui arrive</td><td>Passerelle basée sur les événements</td></tr>
+    <tr><th>Instances multiples</th><td>Un avis par membre du comité</td><td>Marqueur d'instances multiples</td></tr>
+    <tr><th>Annulation d'une région</th><td>Tout arrêter si le client se rétracte</td><td>Sous-processus avec événement de bordure</td></tr>
+  </tbody>
+</table>
+
+<p>Ces patrons servent de grille pour évaluer un outil : un moteur qui ne sait pas faire le choix différé ou l'annulation d'une région obligera à contourner, donc à compliquer les modèles.</p>
+
+<h2>Les erreurs les plus courantes</h2>
+
+<table>
+  <thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead>
+  <tbody>
+    <tr><th>Mélanger les niveaux</th><td>« Approuver le budget » à côté de « Cliquer sur Valider »</td><td>Une hiérarchie de sous-processus</td></tr>
+    <tr><th>Une passerelle qui « décide »</th><td>On ne sait pas qui décide ni sur quoi</td><td>Une activité « Évaluer la demande », puis une passerelle « Acceptée ? »</td></tr>
+    <tr><th>Des couloirs-applications</th><td>Le diagramme décrit des systèmes, plus le travail</td><td>Couloirs par rôle ; les systèmes dans les tâches de service</td></tr>
+    <tr><th>Un diagramme par service</th><td>Personne ne voit le parcours du client de bout en bout</td><td>Un processus de bout en bout, découpé en sous-processus</td></tr>
+    <tr><th>Le « plat de spaghettis »</th><td>Des flux qui se croisent dans tous les sens</td><td>Chemin nominal en ligne droite, sous-processus, liens</td></tr>
+    <tr><th>Le cible sans l'existant</th><td>Un processus idéal que personne ne reconnaît</td><td>Décrire l'existant (<em>as-is</em>) avant la cible (<em>to-be</em>), ou le mesurer par le process mining</td></tr>
+    <tr><th>Forcer un cas dans un processus</th><td>Des dizaines de retours en arrière et de passerelles</td><td>Reconnaître un travail de cas : sous-processus ad hoc, ou CMMN (<em>Case Management Model and Notation</em>)</td></tr>
+  </tbody>
+</table>
+
+<h2>Qui modélise, et comment</h2>
+
+<ul>
+  <li><strong>En atelier.</strong> Les personnes qui font le travail, un animateur qui dessine en direct. On découvre toujours des étapes que personne n'avait décrites.</li>
+  <li><strong>Avec des données.</strong> Les journaux des applications montrent ce qui se passe vraiment, et combien de fois. C'est l'objet du process mining.</li>
+  <li><strong>Comme du code.</strong> Un modèle exécutable est un programme : il se versionne dans un gestionnaire de sources, se relit à deux, se teste avant d'être déployé. On parle parfois de <em>BizDevOps</em> pour cette collaboration continue entre métier, développement et exploitation.</li>
+</ul>
+
+<aside class="note terrain">
+  <p class="etiquette">Sur le terrain</p>
+  <p>Les modèles de documentation meurent en général six mois après l'atelier : personne ne les met à jour, puisque rien ne dépend d'eux. Un modèle exécuté par un moteur ne peut pas mentir, puisque c'est lui qui fait tourner le processus. C'est l'un des arguments les plus solides en faveur de l'exécution.</p>
+</aside>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Le but fixe le niveau : cartographie, descriptif, analytique, exécutable. Une hiérarchie vaut mieux qu'un modèle unique.</li>
+    <li>Verbe et complément pour les activités, état pour les événements, question pour les passerelles, une fin par issue.</li>
+    <li>Le chemin nominal d'abord, en ligne droite ; dix à quinze activités par niveau au plus.</li>
+    <li>Les patrons de workflow sont une grille pour évaluer ce qu'un outil sait exprimer.</li>
+    <li>Un modèle exécuté reste à jour ; un modèle documentaire vieillit vite.</li>
+  </ul>
+</aside>

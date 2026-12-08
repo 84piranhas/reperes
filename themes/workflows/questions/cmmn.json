@@ -1,0 +1,144 @@
+[
+  {
+    "id": "cmmn-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quelle question résume la logique d'un modèle de cas ?",
+    "choix": ["Que peut-on faire maintenant ?", "Que fait-on ensuite ?", "Qui a fait quoi ?", "Combien cela coûte-t-il ?"],
+    "bonnes": [0],
+    "explication": "Un processus répond à « que fait-on ensuite ? » ; un cas décrit les actions possibles et leurs conditions d'accès."
+  },
+  {
+    "id": "cmmn-02",
+    "type": "vf",
+    "niveau": 1,
+    "q": "CMMN utilise des flux de séquence pour ordonner les tâches, comme BPMN.",
+    "bonnes": [1],
+    "explication": "Il n'y a pas de flux de séquence en CMMN. Ce sont des sentinelles, combinant un événement et une condition, qui ouvrent et ferment les éléments."
+  },
+  {
+    "id": "cmmn-03",
+    "type": "single",
+    "niveau": 2,
+    "q": "De quoi se compose une sentinelle (sentry) ?",
+    "choix": [
+      "D'un événement, comme la fin d'une tâche ou l'ajout d'un document, et d'une condition sur les données",
+      "D'un minuteur et d'un destinataire",
+      "D'un rôle et d'un droit d'accès",
+      "D'une table de décision"
+    ],
+    "bonnes": [0],
+    "explication": "« La tâche Collecter les pièces est terminée » et « le montant dépasse 5 000 € » : ce couple remplace le flux."
+  },
+  {
+    "id": "cmmn-04",
+    "type": "single",
+    "niveau": 1,
+    "q": "Sur le bord d'une étape, que signifie un losange noir ?",
+    "choix": ["Un critère de sortie : l'étape est fermée quand il est satisfait", "Un critère d'entrée", "Une passerelle exclusive", "Une tâche obligatoire"],
+    "bonnes": [0],
+    "explication": "Losange blanc : critère d'entrée. Losange noir : critère de sortie."
+  },
+  {
+    "id": "cmmn-05",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'un élément discrétionnaire ?",
+    "choix": [
+      "Une tâche ou une étape que la personne qui traite le cas peut décider d'ajouter",
+      "Une tâche secrète, invisible des autres utilisateurs",
+      "Une tâche exécutée automatiquement",
+      "Une tâche qu'on ne peut jamais annuler"
+    ],
+    "bonnes": [0],
+    "explication": "Dessiné en pointillés, il est proposé par une table de planification : l'expertise n'est demandée que si le gestionnaire l'estime utile."
+  },
+  {
+    "id": "cmmn-06",
+    "type": "single",
+    "niveau": 1,
+    "q": "Que représente un jalon (milestone) ?",
+    "choix": ["Un objectif atteint, qui sert de condition à la suite", "Une date limite", "Une tâche humaine", "Un document du dossier"],
+    "bonnes": [0],
+    "explication": "« Dossier complet » est un jalon : l'étape Règlement peut s'ouvrir quand il est atteint."
+  },
+  {
+    "id": "cmmn-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que signifie le petit triangle sur une tâche CMMN ?",
+    "choix": [
+      "L'activation manuelle : la tâche est disponible mais ne démarre que si quelqu'un la lance",
+      "La répétition",
+      "L'obligation",
+      "Une tâche automatique"
+    ],
+    "bonnes": [0],
+    "explication": "Triangle : activation manuelle. Dièse : répétition. Point d'exclamation : obligation."
+  },
+  {
+    "id": "cmmn-08",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle est la situation de CMMN fin 2026 ?",
+    "choix": [
+      "Version 1.1 de 2016, sans évolution depuis, et une adoption restée faible",
+      "Version 2.0 publiée en 2025",
+      "Norme fusionnée dans DMN",
+      "Norme la plus utilisée des trois"
+    ],
+    "bonnes": [0],
+    "explication": "CMMN n'a pas évolué depuis 2016. Peu de moteurs l'exécutent ; c'est BPMN qui domine."
+  },
+  {
+    "id": "cmmn-09",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel moteur prend en charge complètement CMMN et l'utilise beaucoup, notamment dans la banque et l'assurance ?",
+    "choix": ["Flowable", "Camunda 8", "AWS Step Functions", "Apache Airflow"],
+    "bonnes": [0],
+    "explication": "Flowable exécute BPMN, CMMN et DMN. Camunda exécutait CMMN dans sa version 7 mais ne l'a pas reprise dans la version 8."
+  },
+  {
+    "id": "cmmn-10",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Pourquoi CMMN a-t-elle été peu adoptée ? (plusieurs réponses)",
+    "choix": [
+      "Les diagrammes sans flux sont plus difficiles à lire pour le métier",
+      "BPMN couvre une partie des besoins avec ses sous-processus événementiels et ad hoc",
+      "Les suites de gestion de cas ont leur propre modèle, propriétaire",
+      "Elle a été interdite dans les banques"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Lisibilité, recouvrement partiel avec BPMN et modèles propriétaires des suites expliquent la faible adoption. Aucune interdiction ne la vise."
+  },
+  {
+    "id": "cmmn-11",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pourquoi les idées de CMMN reviennent-elles avec les agents d'IA ?",
+    "choix": [
+      "Un agent qui choisit parmi des actions possibles, dans un cadre fixé par des conditions, ressemble à un gestionnaire de cas",
+      "Parce que les agents ne savent lire que des fichiers CMMN",
+      "Parce que l'OMG a rendu CMMN obligatoire pour l'IA",
+      "Parce que les agents remplacent les tables de décision"
+    ],
+    "bonnes": [0],
+    "explication": "Encadrer un travail dont le chemin n'est pas écrit, qu'il soit fait par un expert ou par un agent : c'est l'idée du cas. Les éditeurs la reprennent via le sous-processus ad hoc ou des canevas « cas »."
+  },
+  {
+    "id": "cmmn-12",
+    "type": "single",
+    "niveau": 3,
+    "q": "Pour départager processus et cas, quelle est la question la plus décisive ?",
+    "choix": [
+      "Qui décide de la suite : le modèle ou l'expert ?",
+      "Combien d'étapes compte le travail ?",
+      "Quel logiciel est déjà installé ?",
+      "Combien d'utilisateurs participent ?"
+    ],
+    "bonnes": [0],
+    "explication": "Si le chemin est prescrit, c'est un processus ; si l'expert construit le déroulé selon ce qu'il découvre, c'est un cas."
+  }
+]

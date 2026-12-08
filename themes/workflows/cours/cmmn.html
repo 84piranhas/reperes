@@ -1,0 +1,121 @@
+<p>Certains travaux ne se laissent pas dessiner d'avance. Instruire un sinistre, enquêter sur une fraude, traiter une réclamation complexe, suivre un patient : l'étape suivante dépend de ce qu'on vient d'apprendre, et c'est un expert qui en décide. Forcer ce travail dans un processus <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier) produit un diagramme couvert de retours en arrière. <strong>CMMN</strong> (<em>Case Management Model and Notation</em>, modèle et notation de la gestion de cas) a été conçue pour lui.</p>
+
+<h2>Processus ou cas</h2>
+
+<table>
+  <thead><tr><th></th><th>Processus (BPMN)</th><th>Cas (CMMN)</th></tr></thead>
+  <tbody>
+    <tr><th>Question posée</th><td>Que fait-on ensuite ?</td><td>Que peut-on faire maintenant ?</td></tr>
+    <tr><th>Ce qui guide</th><td>Le flux, dessiné d'avance</td><td>Les conditions, les données du dossier et le jugement de l'expert</td></tr>
+    <tr><th>Ce qui est modélisé</th><td>Un enchaînement prescrit</td><td>Un ensemble d'actions possibles et leurs règles d'accès</td></tr>
+    <tr><th>Qui décide du chemin</th><td>Le modèle</td><td>La personne qui traite le cas, dans un cadre</td></tr>
+    <tr><th>Durée typique</th><td>Minutes à semaines</td><td>Semaines à années</td></tr>
+  </tbody>
+</table>
+
+<p>La frontière n'est pas nette : un cas contient souvent des morceaux de processus bien rangés (le paiement d'une indemnité), et un processus contient parfois des zones de liberté. Les deux normes ont été pensées pour s'appeler l'une l'autre.</p>
+
+<h2>Les éléments</h2>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 264" role="img" aria-label="Modèle de cas Dossier sinistre. L'étape Instruction contient la tâche Collecter les pièces, la tâche Appeler le client, à activation manuelle et répétable, la tâche discrétionnaire Expertise, et le jalon Dossier complet, atteint quand les pièces sont collectées. L'étape Règlement, avec Calculer l'indemnité et Payer, ne s'ouvre qu'une fois le jalon atteint. Un événement utilisateur, Désistement du client, ferme le dossier par un critère de sortie.">
+    <path class="b" d="M20 30L32 10H230L242 30"/>
+    <text class="t m" x="131" y="25">Dossier sinistre</text>
+    <rect class="f" x="10" y="30" width="730" height="226"/>
+    <path class="b" d="M42 48H418L430 60V190L418 202H42L30 190V60Z"/>
+    <text class="tacc" x="44" y="68">Étape : Instruction</text>
+    <rect class="b" x="50" y="80" width="160" height="44" rx="8"/>
+    <text class="t m" x="130" y="107">Collecter les pièces</text>
+    <rect class="b" x="50" y="140" width="160" height="48" rx="8"/>
+    <text class="t m" x="130" y="162">Appeler le client</text>
+    <path class="fp" d="M116 172l8 4.5-8 4.5z"/>
+    <text class="ts" x="132" y="182">#</text>
+    <rect class="b" x="240" y="80" width="170" height="44" rx="8" style="stroke-dasharray:5 4"/>
+    <text class="t m" x="325" y="107">Expertise</text>
+    <rect class="ba" x="258" y="146" width="152" height="34" rx="17"/>
+    <text class="t m" x="334" y="168">Dossier complet</text>
+    <path class="f" d="M210 102h22v61h18" style="stroke-dasharray:2 3"/>
+    <path class="b" d="M251 163l7-9 7 9-7 9z"/>
+    <path class="b" d="M482 48H708L720 60V190L708 202H482L470 190V60Z"/>
+    <text class="tacc" x="490" y="68">Étape : Règlement</text>
+    <rect class="b" x="495" y="80" width="200" height="44" rx="8"/>
+    <text class="t m" x="595" y="107">Calculer l'indemnité</text>
+    <rect class="b" x="495" y="140" width="200" height="44" rx="8"/>
+    <text class="t m" x="595" y="167">Payer</text>
+    <path class="f" d="M410 163h30v-38h23" style="stroke-dasharray:2 3"/>
+    <path class="b" d="M463 125l7-9 7 9-7 9z"/>
+    <circle class="b" cx="52" cy="232" r="13"/>
+    <circle class="b" cx="52" cy="232" r="9"/>
+    <text class="ts" x="74" y="221">Désistement du client (événement utilisateur)</text>
+    <path class="f" d="M65 232h660" style="stroke-dasharray:2 3"/>
+    <path class="fp" d="M733 232l7-9 7 9-7 9z"/>
+  </svg>
+  </div>
+  <figcaption>Un dossier de sinistre en CMMN. Losange blanc : critère d'entrée. Losange noir : critère de sortie. Pointillés : élément discrétionnaire. Triangle : activation manuelle. Dièse : répétition.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Élément</th><th>Dessin</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><th>Modèle de plan du cas (<em>case plan model</em>)</th><td>Chemise à onglet</td><td>Le cadre : tout ce qui peut se passer dans le cas</td></tr>
+    <tr><th>Dossier du cas (<em>case file</em>)</th><td>Document</td><td>Les données et documents du cas. Leur évolution déclenche des actions</td></tr>
+    <tr><th>Étape (<em>stage</em>)</th><td>Rectangle à coins coupés</td><td>Un regroupement de tâches qui s'ouvre et se ferme selon des conditions</td></tr>
+    <tr><th>Tâche</th><td>Rectangle arrondi</td><td>Humaine, ou qui lance un processus, un autre cas, une décision</td></tr>
+    <tr><th>Jalon (<em>milestone</em>)</th><td>Rectangle très arrondi</td><td>Un objectif atteint, qui sert de condition à la suite</td></tr>
+    <tr><th>Écouteur d'événement (<em>event listener</em>)</th><td>Double cercle</td><td>Une minuterie, ou une action de l'utilisateur hors de toute tâche</td></tr>
+  </tbody>
+</table>
+
+<h2>Sentinelles et critères</h2>
+
+<p>Il n'y a pas de flux de séquence en CMMN. Ce qui rend un élément disponible ou le ferme, c'est une <dfn>sentinelle</dfn> (<em>sentry</em>) : un losange posé sur son bord.</p>
+
+<ul>
+  <li><strong>Losange blanc, critère d'entrée</strong> : l'élément devient disponible quand la sentinelle est satisfaite.</li>
+  <li><strong>Losange noir, critère de sortie</strong> : l'élément est fermé.</li>
+</ul>
+
+<p>Une sentinelle combine deux parties : un <strong>événement</strong> (« la tâche Collecter les pièces est terminée », « le document Rapport d'expertise a été ajouté ») et une <strong>condition</strong> sur les données (« et le montant dépasse 5 000 € »). C'est ce couple qui remplace le flux.</p>
+
+<h2>La liberté encadrée</h2>
+
+<ul>
+  <li><strong>Les éléments discrétionnaires</strong> (bordure en pointillés) ne sont pas prévus d'office : la personne qui traite le cas décide de les ajouter, à partir d'une <dfn>table de planification</dfn> (<em>planning table</em>). L'expertise n'est demandée que si le gestionnaire l'estime utile.</li>
+  <li><strong>L'activation manuelle</strong> (triangle) : la tâche est disponible, mais ne démarre que si quelqu'un la lance.</li>
+  <li><strong>La répétition</strong> (dièse) : la tâche peut être faite plusieurs fois, comme appeler le client.</li>
+  <li><strong>L'obligation</strong> (point d'exclamation) : l'étape ne peut pas se terminer sans cette tâche.</li>
+</ul>
+
+<p>Chaque élément suit un cycle de vie : disponible, activé, actif, terminé, ou désactivé et arrêté. C'est ce cycle que le moteur pilote, et que l'interface montre au gestionnaire sous forme d'actions possibles.</p>
+
+<h2>Une norme peu adoptée</h2>
+
+<p>CMMN 1.0 date de 2014, la version 1.1 de décembre 2016. Elle n'a pas évolué depuis, et son adoption est restée faible :</p>
+
+<ul>
+  <li>Peu de moteurs l'exécutent. Flowable la prend en charge complètement et l'utilise beaucoup, notamment dans la banque et l'assurance. Camunda, qui l'exécutait dans sa version 7, ne l'a pas reprise dans sa version 8.</li>
+  <li>Les diagrammes sont plus difficiles à lire qu'un processus : l'absence de flux déroute le métier.</li>
+  <li>BPMN couvre une partie des besoins avec ses sous-processus événementiels (agir à tout moment) et ses sous-processus ad hoc (activités sans ordre imposé).</li>
+  <li>Les grandes suites de gestion de cas ont leur propre modèle, propriétaire. On parle souvent d'<strong>ACM</strong> (<em>Adaptive Case Management</em>, gestion de cas adaptative) pour ces outils où l'expert construit le déroulé au fil de l'eau.</li>
+</ul>
+
+<aside class="note question">
+  <p class="etiquette">Le réflexe</p>
+  <p>Un diagramme BPMN plein de retours en arrière, de passerelles « refaire ? » et de boucles imbriquées décrit sans doute un cas. La bonne question n'est pas « quelle norme ? » mais « qui décide de la suite : le modèle ou l'expert ? ».</p>
+</aside>
+
+<h2>Pourquoi les idées de CMMN reviennent</h2>
+
+<p>Les agents d'IA (intelligence artificielle) ont remis le modèle de cas au goût du jour, même si la notation reste confidentielle. Un agent qui choisit parmi des actions possibles, dans un cadre fixé par des conditions et des garde-fous, ressemble trait pour trait à un gestionnaire de cas. Les éditeurs reprennent donc ces idées sous d'autres formes : sous-processus ad hoc de BPMN servant de boîte à outils à un agent, ou canevas « cas » à côté du canevas BPMN dans certaines plateformes d'orchestration. Comprendre CMMN, c'est comprendre comment encadrer un travail dont le chemin n'est pas écrit, qu'il soit fait par un expert ou par un agent.</p>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Un cas se décrit par ce qu'on peut faire, et à quelles conditions ; un processus, par ce qu'on fait ensuite.</li>
+    <li>Pas de flux en CMMN : des sentinelles (événement et condition) ouvrent et ferment étapes et tâches.</li>
+    <li>Éléments discrétionnaires, activation manuelle, répétition : la liberté de l'expert, encadrée.</li>
+    <li>Norme figée depuis 2016 et peu adoptée ; Flowable l'exécute, Camunda 8 ne l'a pas reprise.</li>
+    <li>Ses idées reviennent avec les agents : encadrer un travail dont le chemin n'est pas écrit.</li>
+  </ul>
+</aside>

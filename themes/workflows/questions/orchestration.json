@@ -1,0 +1,164 @@
+[
+  {
+    "id": "orchestration-01",
+    "type": "single",
+    "niveau": 1,
+    "q": "Qu'est-ce qui caractérise la chorégraphie ?",
+    "choix": [
+      "Chaque service publie des événements et réagit à ceux des autres, sans coordinateur central",
+      "Un moteur dit à chaque service quoi faire et quand",
+      "Les services s'appellent tous par une même base de données",
+      "Un humain coordonne chaque échange"
+    ],
+    "bonnes": [0],
+    "explication": "Le coordinateur central caractérise l'orchestration. En chorégraphie, le processus est implicite, réparti dans les abonnements."
+  },
+  {
+    "id": "orchestration-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel est le principal inconvénient de la chorégraphie pour un processus de bout en bout ?",
+    "choix": [
+      "Le processus est implicite : savoir où en est un dossier demande de fouiller plusieurs systèmes",
+      "Les services sont trop couplés entre eux",
+      "Elle impose un moteur coûteux",
+      "Elle interdit les événements"
+    ],
+    "bonnes": [0],
+    "explication": "Les services sont découplés, mais personne ne voit le parcours d'ensemble, ni ne porte ses délais et ses exceptions."
+  },
+  {
+    "id": "orchestration-03",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Entre plusieurs services indépendants, on peut toujours garantir une transaction ACID globale.",
+    "bonnes": [1],
+    "explication": "Les garanties ACID valent dans une base de données. La validation en deux phases, qui les imitait entre systèmes, bloque en cas de panne et n'est pas proposée par la plupart des services modernes."
+  },
+  {
+    "id": "orchestration-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Qu'est-ce qu'une saga ?",
+    "choix": [
+      "Une suite de transactions locales, chacune associée à une compensation exécutée en ordre inverse en cas d'échec",
+      "Une transaction globale verrouillant tous les systèmes",
+      "Un historique d'événements rejoué après une panne",
+      "Un diagramme de chorégraphie"
+    ],
+    "bonnes": [0],
+    "explication": "Chaque étape est validée dans son système ; si une étape échoue, les compensations des étapes déjà faites annulent leur effet."
+  },
+  {
+    "id": "orchestration-05",
+    "type": "single",
+    "niveau": 3,
+    "q": "Une saga a réservé un vol puis un hôtel ; la location de voiture échoue. Que faut-il exécuter ?",
+    "choix": [
+      "Annuler l'hôtel, puis annuler le vol",
+      "Annuler le vol, puis annuler l'hôtel",
+      "Réessayer indéfiniment la location",
+      "Rien : les réservations s'annulent seules"
+    ],
+    "bonnes": [0],
+    "explication": "Les compensations s'exécutent en ordre inverse des étapes réalisées : la dernière faite est la première défaite."
+  },
+  {
+    "id": "orchestration-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Pourquoi l'idempotence est-elle indispensable dans un système distribué ?",
+    "choix": [
+      "Parce que la livraison est en pratique « au moins une fois » : un message peut arriver en double",
+      "Parce qu'elle accélère les traitements",
+      "Parce qu'elle remplace le chiffrement",
+      "Parce qu'elle supprime le besoin de supervision"
+    ],
+    "bonnes": [0],
+    "explication": "Messages perdus, redémarrages, étapes rejouées : les doublons sont inévitables. Traiter deux fois le même message doit produire le même effet qu'une seule."
+  },
+  {
+    "id": "orchestration-07",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Quelles techniques rendent un traitement idempotent ou fiable face aux doublons ? (plusieurs réponses)",
+    "choix": [
+      "Une clé d'idempotence unique par demande",
+      "Écrire des états (« le statut est payé ») plutôt que des incréments (« ajouter 100 € »)",
+      "Le patron de la boîte d'envoi (outbox)",
+      "Augmenter le nombre de reprises automatiques"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "Plus de reprises sans idempotence multiplie les doublons. La clé, les états et la boîte d'envoi traitent le problème à la source."
+  },
+  {
+    "id": "orchestration-08",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que garantit le patron de la boîte d'envoi (outbox) ?",
+    "choix": [
+      "Le changement en base et le message à publier sont enregistrés dans la même transaction locale, puis un relais publie",
+      "Les messages sont chiffrés de bout en bout",
+      "Les courriels partent dans l'ordre",
+      "Les messages ne sont jamais publiés en double"
+    ],
+    "bonnes": [0],
+    "explication": "On évite d'avoir modifié la base sans prévenir personne, ou l'inverse. Le relais peut publier deux fois : les destinataires restent idempotents."
+  },
+  {
+    "id": "orchestration-09",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un processus attend la réponse d'un partenaire par un événement message, sans minuterie. Quel est le risque ?",
+    "choix": [
+      "Des instances bloquées pour toujours si la réponse n'arrive jamais",
+      "Un double traitement de la réponse",
+      "Une perte de la corrélation",
+      "Aucun : le moteur ajoute un délai par défaut"
+    ],
+    "bonnes": [0],
+    "explication": "Toute attente a un délai : une minuterie de bordure mène à une relance, une escalade ou une issue explicite."
+  },
+  {
+    "id": "orchestration-10",
+    "type": "single",
+    "niveau": 2,
+    "q": "Un service est momentanément indisponible. Comment le traiter dans un processus orchestré ?",
+    "choix": [
+      "Par la politique de reprise du moteur, avec des intervalles croissants, puis un incident",
+      "Par une boucle « réessayer ? » dessinée dans le diagramme",
+      "Par un événement d'erreur métier vers une autre branche",
+      "Par l'annulation de l'instance"
+    ],
+    "bonnes": [0],
+    "explication": "Une erreur technique se règle par la configuration des reprises, pas dans le dessin. Les erreurs métier, comme un paiement refusé, sont, elles, des chemins du modèle."
+  },
+  {
+    "id": "orchestration-11",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que faut-il prévoir quand un message arrive avant que l'instance ne soit prête à l'attendre ?",
+    "choix": [
+      "Que le moteur puisse garder le message un temps, pour le corréler dès que l'instance l'attend",
+      "Rien, ce cas est impossible",
+      "Supprimer le message",
+      "Créer systématiquement une nouvelle instance"
+    ],
+    "bonnes": [0],
+    "explication": "Les courses entre messages et instances sont courantes. Sans mise en attente du message, il est perdu et l'instance l'attendra en vain."
+  },
+  {
+    "id": "orchestration-12",
+    "type": "single",
+    "niveau": 3,
+    "q": "Quelle règle pratique combine orchestration et chorégraphie ?",
+    "choix": [
+      "Chorégraphie entre grands domaines par des événements métier ; orchestration à l'intérieur d'un domaine pour son processus de bout en bout",
+      "Orchestration partout, chorégraphie jamais",
+      "Chorégraphie partout, orchestration jamais",
+      "Orchestration pour les données, chorégraphie pour les humains"
+    ],
+    "bonnes": [0],
+    "explication": "Les domaines restent découplés entre eux, et chaque domaine garde une vision explicite du processus dont il est responsable."
+  }
+]

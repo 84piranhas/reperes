@@ -1,0 +1,105 @@
+<p>Les modèles disent comment le travail <em>devrait</em> se passer. Les systèmes d'information enregistrent comment il se passe <em>vraiment</em> : chaque création, validation, modification laisse une trace datée. Le <dfn>process mining</dfn> (fouille de processus) reconstruit le processus réel à partir de ces traces. Né dans la recherche autour de Wil van der Aalst à la fin des années 1990, il est devenu un marché à part entière.</p>
+
+<h2>Le journal d'événements</h2>
+
+<p>Tout part d'un <dfn>journal d'événements</dfn> (<em>event log</em>). Trois colonnes sont indispensables : l'identifiant du <dfn>cas</dfn> (la commande, le dossier), l'<dfn>activité</dfn> réalisée, et l'<dfn>horodatage</dfn>. On y ajoute souvent la ressource (qui ou quel système), un coût, des attributs du cas.</p>
+
+<table>
+  <thead><tr><th>Cas</th><th>Activité</th><th>Horodatage</th><th>Ressource</th></tr></thead>
+  <tbody>
+    <tr><td>C-1042</td><td>Commande créée</td><td>03/03 09:12</td><td>Portail web</td></tr>
+    <tr><td>C-1042</td><td>Crédit vérifié</td><td>03/03 09:13</td><td>Service de scoring</td></tr>
+    <tr><td>C-1042</td><td>Commande validée</td><td>05/03 16:40</td><td>Gestionnaire 7</td></tr>
+    <tr><td>C-1042</td><td>Prix modifié</td><td>06/03 10:02</td><td>Gestionnaire 3</td></tr>
+    <tr><td>C-1042</td><td>Commande validée</td><td>06/03 11:30</td><td>Gestionnaire 7</td></tr>
+  </tbody>
+</table>
+
+<p>Cinq lignes suffisent à montrer deux choses qu'aucun modèle n'aurait dites : deux jours d'attente avant la première validation, et une modification de prix <em>après</em> validation, qui a obligé à valider une seconde fois.</p>
+
+<h2>Trois usages</h2>
+
+<p>Les sources typiques sont l'<strong>ERP</strong> (<em>Enterprise Resource Planning</em>, progiciel de gestion intégré), le <strong>CRM</strong> (<em>Customer Relationship Management</em>, gestion de la relation client) et les moteurs de workflow, dont l'historique est un journal d'événements presque parfait.</p>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 210" role="img" aria-label="Les systèmes, progiciel de gestion, gestion de la relation client et moteur de workflow, fournissent des traces. On les extrait en un journal d'événements, qui sert à trois usages : la découverte du processus réel, la vérification de conformité au modèle, et l'amélioration par l'analyse des délais et des reprises.">
+    <rect class="b" x="10" y="20" width="164" height="44" rx="8"/>
+    <rect class="b" x="10" y="80" width="164" height="44" rx="8"/>
+    <rect class="b" x="10" y="140" width="164" height="44" rx="8"/>
+    <text class="t m" x="92" y="47">ERP</text>
+    <text class="t m" x="92" y="107">CRM</text>
+    <text class="t m" x="92" y="167">Moteur de workflow</text>
+    <path class="f" d="M174 42h18v60M174 102h28M174 162h18v-60"/>
+    <path class="fp" d="M210 102l-8-4.5v9z"/>
+    <rect class="ba" x="210" y="72" width="160" height="60" rx="10"/>
+    <text class="t m" x="290" y="98">Journal</text>
+    <text class="ts m" x="290" y="116">cas, activité, date</text>
+    <path class="f" d="M370 102h30M400 42v120M400 42h32M400 102h32M400 162h32"/>
+    <path class="fp" d="M440 42l-8-4.5v9zM440 102l-8-4.5v9zM440 162l-8-4.5v9z"/>
+    <rect class="b" x="440" y="18" width="300" height="48" rx="8"/>
+    <rect class="b" x="440" y="78" width="300" height="48" rx="8"/>
+    <rect class="b" x="440" y="138" width="300" height="48" rx="8"/>
+    <text class="t" x="455" y="39">Découverte</text>
+    <text class="ts" x="455" y="56">quel processus réel, avec quelles variantes ?</text>
+    <text class="t" x="455" y="99">Conformité</text>
+    <text class="ts" x="455" y="116">où s'écarte-t-il du modèle et des règles ?</text>
+    <text class="t" x="455" y="159">Amélioration</text>
+    <text class="ts" x="455" y="176">où perd-on du temps, que refait-on ?</text>
+  </svg>
+  </div>
+  <figcaption>Du système au diagnostic. L'extraction des données représente souvent l'essentiel de l'effort.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>La découverte</strong> (<em>discovery</em>) dessine le processus à partir du journal. La forme la plus simple est le graphe des successions directes : quelle activité suit quelle autre, combien de fois. Chaque séquence distincte d'activités s'appelle une <dfn>variante</dfn>. Il y en a toujours beaucoup plus qu'on ne l'imagine : quelques variantes couvrent la majorité des cas, et une longue traîne de cas tous différents fait le reste. Des algorithmes plus élaborés, comme l'<em>inductive miner</em>, produisent des modèles propres, convertibles en BPMN (<em>Business Process Model and Notation</em>, modèle et notation des processus métier).</li>
+  <li><strong>La vérification de conformité</strong> (<em>conformance checking</em>) confronte le journal à un modèle de référence : validations sautées, étapes dans le désordre, principe des quatre yeux non respecté (la même personne a saisi et validé). C'est un outil d'audit et de contrôle interne très puissant, puisqu'il examine tous les cas et non un échantillon.</li>
+  <li><strong>L'amélioration</strong> (<em>enhancement</em>) enrichit le modèle de mesures : temps d'attente entre étapes, boucles de reprise, taux d'automatisation, délais de bout en bout, et leurs causes probables.</li>
+</ul>
+
+<aside class="note terrain">
+  <p class="etiquette">Sur le terrain</p>
+  <p>Le constat le plus fréquent : l'essentiel du délai se passe <em>entre</em> les tâches, pas dedans. Une validation prend cinq minutes, mais le dossier attend trois jours qu'on la fasse. Optimiser la tâche ne sert alors à rien ; c'est la file d'attente qu'il faut traiter.</p>
+</aside>
+
+<h2>Formats : de XES à OCEL</h2>
+
+<ul>
+  <li><strong>XES</strong> (<em>eXtensible Event Stream</em>, flux d'événements extensible) est la norme d'échange historique, publiée par l'<strong>IEEE</strong> (<em>Institute of Electrical and Electronics Engineers</em>, institut des ingénieurs électriciens et électroniciens) sous le numéro 1849 en 2016, révisée en 2023. Un journal XES suppose une seule notion de cas : tout événement appartient à une commande, ou à une facture, mais pas aux deux.</li>
+  <li>Or un processus réel mêle plusieurs objets : une commande a plusieurs lignes, livrées en plusieurs colis, facturées en une ou plusieurs factures. Aplatir ces liens sur une seule notion de cas déforme l'analyse : événements dupliqués, liens perdus, statistiques fausses.</li>
+  <li><strong>OCEL</strong> (<em>Object-Centric Event Log</em>, journal d'événements centré objets), dont la version 2.0 date d'octobre 2023, rattache chaque événement à plusieurs objets, décrit les relations entre objets et l'évolution de leurs attributs. Il s'échange en base SQLite, en XML (<em>Extensible Markup Language</em>) ou en JSON (<em>JavaScript Object Notation</em>). Le <dfn>process mining centré objets</dfn> devient la norme des grandes plateformes, et le groupe de travail de l'IEEE sur le process mining prépare la suite de XES dans cette direction.</li>
+</ul>
+
+<h2>Le marché</h2>
+
+<p>Celonis, SAP Signavio, ARIS, UiPath, Apromore, IBM ou Pega figuraient parmi les leaders du classement des plateformes de process mining publié par le cabinet Gartner en avril 2025. Microsoft l'intègre à Power Automate. Côté libre, la bibliothèque Python PM4Py et l'outil universitaire ProM permettent de démarrer sans licence. Les éditeurs parlent désormais d'<em>intelligence des processus</em> : le process mining alimente des tableaux de bord en continu, des automatisations, et sert de contexte aux agents d'IA (intelligence artificielle). La variante dite <dfn>task mining</dfn> capte, elle, les actions des utilisateurs sur leur poste : clics, copier-coller, changements d'application.</p>
+
+<h2>Les pièges</h2>
+
+<ul>
+  <li><strong>Les données.</strong> Horodatages manquants, fuseaux horaires mélangés, événements enregistrés en lot à minuit, identifiants qui changent d'un système à l'autre. La qualité du journal fait celle du diagnostic.</li>
+  <li><strong>La notion de cas.</strong> Choisir « commande » ou « ligne de commande » change toute l'image. L'approche centrée objets atténue ce problème.</li>
+  <li><strong>La causalité.</strong> Le journal montre des corrélations. « Les dossiers traités par l'équipe B sont plus lents » peut tenir à leur complexité, pas à l'équipe.</li>
+  <li><strong>Automatiser l'existant.</strong> Le process mining révèle un processus ; il ne dit pas qu'il faut le garder. Automatiser un processus mal conçu, c'est produire des erreurs plus vite.</li>
+</ul>
+
+<h2>Précautions sociales et juridiques</h2>
+
+<p>La colonne « ressource » désigne souvent une personne. Analyser qui fait quoi, et en combien de temps, revient à mesurer l'activité des salariés. En Europe et en France, cela emporte des obligations :</p>
+
+<ul>
+  <li><strong>Le RGPD</strong> (règlement général sur la protection des données, en anglais <strong>GDPR</strong>, <em>General Data Protection Regulation</em>) : une finalité déclarée, des données minimisées, des identifiants pseudonymisés ou agrégés, une durée de conservation. Une <strong>AIPD</strong> (analyse d'impact relative à la protection des données) est souvent nécessaire.</li>
+  <li><strong>Le droit du travail</strong> : le <strong>CSE</strong> (comité social et économique) doit être informé et consulté avant la mise en place de moyens permettant de contrôler l'activité des salariés, et ceux-ci doivent en être informés.</li>
+  <li><strong>La confiance</strong> : un projet présenté comme un outil de surveillance échoue, même s'il est légal. Analyser le processus et non les personnes, et le dire, change l'accueil. Le task mining, qui observe les postes de travail, demande encore plus de précautions.</li>
+</ul>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Un journal d'événements : cas, activité, horodatage. Le moteur de workflow en produit un excellent.</li>
+    <li>Découverte, conformité, amélioration : voir le processus réel, ses écarts, ses pertes de temps.</li>
+    <li>L'attente entre les tâches pèse souvent plus que les tâches elles-mêmes.</li>
+    <li>XES suppose une seule notion de cas ; OCEL 2.0 relie chaque événement à plusieurs objets et s'impose.</li>
+    <li>Mesurer l'activité des salariés engage le RGPD et le droit du travail : pseudonymiser, consulter, expliquer.</li>
+  </ul>
+</aside>

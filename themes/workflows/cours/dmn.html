@@ -1,0 +1,144 @@
+<p>Dans la plupart des processus, les étapes changent peu ; les règles changent souvent. Un seuil de validation, un barème, une liste de pays à risque évoluent chaque trimestre. Quand ces règles sont enfouies dans le code ou dans les conditions des passerelles, chaque changement demande un développement, et personne ne sait plus dire pourquoi un dossier a été refusé. <strong>DMN</strong> (<em>Decision Model and Notation</em>, modèle et notation des décisions) sert à sortir la décision du processus, pour la rendre lisible, testable et traçable.</p>
+
+<h2>Deux niveaux</h2>
+
+<ul>
+  <li><strong>Les exigences.</strong> Quelles décisions, dépendant de quelles données et de quelles autres décisions, sous l'autorité de quelles sources ? C'est le <strong>DRD</strong> (<em>Decision Requirements Diagram</em>, diagramme des exigences de décision), une vue du graphe complet appelé <strong>DRG</strong> (<em>Decision Requirements Graph</em>).</li>
+  <li><strong>La logique.</strong> Comment chaque décision est calculée : le plus souvent une table de décision, parfois une expression.</li>
+</ul>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 256" role="img" aria-label="Diagramme d'exigences de décision. La décision Accorder le crédit dépend de deux décisions, Score de risque et Capacité de remboursement. Le score dépend de la donnée Demandeur et du modèle de connaissance Grille de scoring ; la capacité dépend de la donnée Demande. La source de connaissance Politique de crédit fait autorité sur la décision finale.">
+    <rect class="ba" x="290" y="20" width="170" height="50"/>
+    <text class="t m" x="375" y="50">Accorder le crédit</text>
+    <rect class="b" x="170" y="110" width="160" height="50"/>
+    <text class="t m" x="250" y="140">Score de risque</text>
+    <rect class="b" x="450" y="110" width="220" height="50"/>
+    <text class="t m" x="560" y="140">Capacité de remboursement</text>
+    <path class="b" d="M22 110H140V148L128 160H10V122Z"/>
+    <text class="t m" x="75" y="132">Grille</text>
+    <text class="t m" x="75" y="150">de scoring</text>
+    <path class="b" d="M560 14H720V58Q680 46 640 58T560 58Z"/>
+    <text class="t m" x="640" y="41">Politique de crédit</text>
+    <rect class="b" x="170" y="200" width="160" height="40" rx="20"/>
+    <text class="t m" x="250" y="225">Demandeur</text>
+    <rect class="b" x="465" y="200" width="190" height="40" rx="20"/>
+    <text class="t m" x="560" y="225">Demande</text>
+    <path class="f" d="M250 200v-32M560 200v-32"/>
+    <path class="fp" d="M250 162l-4.5 8h9zM560 162l-4.5 8h9z"/>
+    <path class="f" d="M250 110V92h90V78M560 110V92H410V78"/>
+    <path class="fp" d="M340 72l-4.5 8h9zM410 72l-4.5 8h9z"/>
+    <path class="f" d="M140 135h22" style="stroke-dasharray:5 4"/>
+    <path class="fp" d="M169 135l-8-4.5v9z"/>
+    <path class="f" d="M560 38H470" style="stroke-dasharray:5 4"/>
+    <circle class="fp" cx="465" cy="38" r="4.5"/>
+  </svg>
+  </div>
+  <figcaption>Rectangle : décision. Forme arrondie : donnée d'entrée. Coins coupés : modèle de connaissance métier. Bas ondulé : source de connaissance. Trait plein : exigence d'information ; tirets fléchés : exigence de connaissance ; tirets à pastille : autorité.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Élément</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><th>Décision</th><td>Détermine une valeur de sortie à partir de ses entrées</td></tr>
+    <tr><th>Donnée d'entrée (<em>input data</em>)</th><td>Une information fournie de l'extérieur : le demandeur, la demande</td></tr>
+    <tr><th>Modèle de connaissance métier, ou <strong>BKM</strong> (<em>Business Knowledge Model</em>)</th><td>Une logique réutilisable, appelée comme une fonction par une ou plusieurs décisions : une grille, un barème</td></tr>
+    <tr><th>Source de connaissance (<em>knowledge source</em>)</th><td>Ce qui fait autorité : une politique interne, un texte réglementaire, un expert</td></tr>
+    <tr><th>Service de décision (<em>decision service</em>)</th><td>Un ensemble de décisions exposé comme un service appelable, avec ses entrées et ses sorties</td></tr>
+  </tbody>
+</table>
+
+<h2>La table de décision</h2>
+
+<p>La <dfn>table de décision</dfn> est la forme la plus employée de DMN. Des colonnes d'entrée, des colonnes de sortie, une règle par ligne. Exemple : qui doit valider une dépense ?</p>
+
+<table>
+  <thead>
+    <tr><th>U</th><th>Montant (€)</th><th>Catégorie</th><th>Valideur</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>1</th><td><code>&lt; 1000</code></td><td><code>-</code></td><td>« Responsable direct »</td></tr>
+    <tr><th>2</th><td><code>[1000..10000]</code></td><td><code>not("Informatique")</code></td><td>« Directeur »</td></tr>
+    <tr><th>3</th><td><code>[1000..10000]</code></td><td><code>"Informatique"</code></td><td>« Directeur informatique »</td></tr>
+    <tr><th>4</th><td><code>&gt; 10000</code></td><td><code>-</code></td><td>« Comité »</td></tr>
+  </tbody>
+</table>
+
+<p>Le tiret signifie « peu importe ». Les crochets désignent un intervalle bornes comprises. La lettre en haut à gauche est la <dfn>politique de résultat</dfn> (<em>hit policy</em>) : ici <code>U</code>, pour « unique ».</p>
+
+<h2>Les politiques de résultat</h2>
+
+<table>
+  <thead><tr><th>Lettre</th><th>Nom</th><th>Règle</th></tr></thead>
+  <tbody>
+    <tr><th>U</th><td><em>Unique</em></td><td>Une seule règle peut correspondre. Les règles ne se recouvrent pas. C'est la valeur par défaut, et la plus sûre.</td></tr>
+    <tr><th>A</th><td><em>Any</em></td><td>Plusieurs règles peuvent correspondre, mais elles donnent le même résultat.</td></tr>
+    <tr><th>P</th><td><em>Priority</em></td><td>En cas de recouvrement, la sortie la plus prioritaire, selon un ordre déclaré des valeurs, l'emporte.</td></tr>
+    <tr><th>F</th><td><em>First</em></td><td>La première règle qui correspond, dans l'ordre des lignes, l'emporte.</td></tr>
+    <tr><th>C</th><td><em>Collect</em></td><td>Toutes les règles qui correspondent ; éventuellement agrégées : somme (<code>C+</code>), minimum (<code>C&lt;</code>), maximum (<code>C&gt;</code>), nombre (<code>C#</code>).</td></tr>
+    <tr><th>R</th><td><em>Rule order</em></td><td>La liste des résultats, dans l'ordre des règles.</td></tr>
+    <tr><th>O</th><td><em>Output order</em></td><td>La liste des résultats, triée par priorité des sorties.</td></tr>
+  </tbody>
+</table>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>La politique <code>F</code> est tentante : on empile les règles et la première gagne. Mais l'ordre des lignes devient une règle invisible. Quelqu'un qui insère une ligne au mauvais endroit change des décisions sans le savoir. Préférer <code>U</code>, et laisser l'outil signaler les trous et les recouvrements.</p>
+</aside>
+
+<p>Une table bien faite est <strong>complète</strong>, toute combinaison d'entrées trouve une règle, et <strong>sans recouvrement</strong> quand la politique est unique. Les bons outils le vérifient à chaque modification.</p>
+
+<h2>FEEL, le langage d'expression</h2>
+
+<p>Les cellules et les expressions s'écrivent en <strong>FEEL</strong> (<em>Friendly Enough Expression Language</em>, langage d'expression « assez convivial »). Conçu pour être lu par le métier, il reste un vrai langage :</p>
+
+<ul>
+  <li>des types : nombres, textes, booléens, dates, heures, durées, listes, et <dfn>contextes</dfn> (ensembles de paires clé-valeur) ;</li>
+  <li>des tests : intervalles <code>[18..65]</code>, comparaisons <code>&gt;= 1000</code>, listes de valeurs <code>"FR", "BE"</code>, négation <code>not(...)</code> ;</li>
+  <li>des expressions : <code>if ... then ... else</code>, <code>for</code>, <code>some</code>, <code>every</code>, et une bibliothèque de fonctions ;</li>
+  <li>une valeur <code>null</code> qui se propage : une donnée manquante ou une erreur donne <code>null</code>, pas un plantage. Les tables doivent donc prévoir les entrées absentes.</li>
+</ul>
+
+<p>Au-delà des tables, la logique peut s'écrire en <dfn>expressions encadrées</dfn> (<em>boxed expressions</em>) : expression simple, contexte, appel de fonction, liste, relation. Elles permettent de décrire un calcul complet, un score par exemple, sans code.</p>
+
+<h2>Niveaux de conformité</h2>
+
+<table>
+  <thead><tr><th>Niveau</th><th>Ce que l'outil gère</th></tr></thead>
+  <tbody>
+    <tr><th>1</th><td>Le diagramme d'exigences et des tables à contenu libre, non exécutables</td></tr>
+    <tr><th>2</th><td>Des tables exécutables, écrites dans un sous-ensemble simple du langage, <strong>S-FEEL</strong> (<em>Simple FEEL</em>)</td></tr>
+    <tr><th>3</th><td>Le langage FEEL complet et toutes les expressions encadrées</td></tr>
+  </tbody>
+</table>
+
+<p>Un outil qui annonce « DMN » sans préciser le niveau mérite une question. Pour comparer les moteurs, la communauté maintient un jeu de tests public, le <strong>TCK</strong> (<em>Technology Compatibility Kit</em>, kit de compatibilité technique), qui montre quels moteurs passent quels tests.</p>
+
+<h2>DMN dans un processus</h2>
+
+<p>Dans un modèle <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier), une <strong>tâche de règle métier</strong> appelle la décision, récupère son résultat, et la passerelle suivante aiguille sur ce résultat. La règle « qui valide ? » ne se lit plus dans des conditions éparpillées sur les flux : elle tient dans une table, qu'on modifie et redéploie sans toucher au processus. Une décision peut aussi être appelée directement par une application, par une <strong>API</strong> (<em>Application Programming Interface</em>, interface de programmation).</p>
+
+<aside class="note terrain">
+  <p class="etiquette">Sur le terrain</p>
+  <p>Une décision DMN est une fonction pure : mêmes entrées, même sortie. C'est idéal pour les tests automatiques (une batterie de cas par table) et pour l'audit : en conservant, pour chaque dossier, la version de la table et les règles qui ont correspondu, on peut expliquer une décision des années plus tard. C'est précieux dans les métiers réglementés.</p>
+</aside>
+
+<h2>Versions et outils</h2>
+
+<p>DMN évolue régulièrement : 1.0 en 2015, 1.3 en 2021, 1.4 en 2023, 1.5 en août 2024, 1.6 en septembre 2026, et une version 1.7 en préparation. Les évolutions récentes enrichissent surtout le langage et les échanges entre modèles ; les tables restent les mêmes. On trouve DMN dans les moteurs de processus, dans le moteur de règles libre Drools (projet Apache <strong>KIE</strong>, pour <em>Knowledge Is Everything</em>), et dans des outils de modélisation spécialisés. Les grands moteurs de règles historiques, les <strong>BRMS</strong> (<em>Business Rules Management Systems</em>, systèmes de gestion des règles métier), ont leur propre langage et supportent DMN à des degrés divers.</p>
+
+<h2>Règles ou apprentissage ?</h2>
+
+<p>DMN décrit des règles explicites. Un modèle d'apprentissage automatique produit, lui, un score à partir d'exemples. Les deux se combinent bien : le modèle calcule un score de risque, qui devient une donnée d'entrée ; la table DMN fixe les seuils et les exceptions, lisibles et auditables. Les grands modèles de langage savent aussi proposer une première version de table à partir d'un texte de politique, mais cette version doit être relue et testée comme n'importe quelle règle.</p>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>DMN sort la décision du processus : lisible, testable, versionnée, modifiable sans redéployer le processus.</li>
+    <li>Deux niveaux : le diagramme des exigences, et la logique, le plus souvent en tables.</li>
+    <li>La politique de résultat dit comment combiner les règles ; <code>U</code> est le défaut le plus sûr, <code>F</code> cache une règle dans l'ordre des lignes.</li>
+    <li>FEEL est un vrai langage, avec des intervalles, des contextes et une valeur <code>null</code> à prévoir.</li>
+    <li>Niveau de conformité et résultats au TCK : deux questions à poser à tout outil.</li>
+  </ul>
+</aside>

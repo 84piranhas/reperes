@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bpmn-avance-01",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle différence entre un événement message et un événement signal ?",
+    "choix": [
+      "Le message va à une instance précise, retrouvée par corrélation ; le signal atteint toutes les instances qui l'attendent",
+      "Le message est interne, le signal vient de l'extérieur",
+      "Le signal est réservé aux erreurs techniques",
+      "Il n'y en a aucune : ce sont deux icônes pour la même chose"
+    ],
+    "bonnes": [0],
+    "explication": "Le message a un destinataire ; le signal est une diffusion. Confondre les deux peut réveiller des milliers d'instances au lieu d'une."
+  },
+  {
+    "id": "bpmn-avance-02",
+    "type": "single",
+    "niveau": 2,
+    "q": "Une minuterie de bordure en pointillés est accrochée à la tâche « Instruire le dossier », avec un délai de deux jours. Que se passe-t-il au bout de deux jours ?",
+    "choix": [
+      "Un chemin supplémentaire part (une relance par exemple) et l'instruction continue",
+      "L'instruction est annulée et le jeton part par la minuterie",
+      "Rien : les pointillés signifient que la minuterie est désactivée",
+      "L'instance entière est arrêtée"
+    ],
+    "bonnes": [0],
+    "explication": "Pointillés : non interrompant. Un jeton supplémentaire part, l'activité continue. En trait plein, la minuterie aurait interrompu la tâche."
+  },
+  {
+    "id": "bpmn-avance-03",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Un événement d'erreur de bordure est toujours interrompant.",
+    "bonnes": [0],
+    "explication": "Une erreur signifie que l'activité a échoué : elle ne peut pas continuer. Pour signaler sans interrompre, on emploie une escalade non interrompante."
+  },
+  {
+    "id": "bpmn-avance-04",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quel élément faut-il pour réutiliser dans plusieurs parcours un même contrôle d'identité défini une seule fois ?",
+    "choix": [
+      "Une activité d'appel (call activity), à bordure épaisse",
+      "Un sous-processus incorporé copié dans chaque modèle",
+      "Un événement signal",
+      "Une annotation"
+    ],
+    "bonnes": [0],
+    "explication": "L'activité d'appel invoque un processus défini ailleurs. Un sous-processus incorporé appartient à son parent : le copier crée des versions divergentes."
+  },
+  {
+    "id": "bpmn-avance-05",
+    "type": "single",
+    "niveau": 3,
+    "q": "Un client peut demander l'annulation de sa commande à n'importe quel moment du traitement. Quelle construction BPMN est la plus adaptée ?",
+    "choix": [
+      "Un sous-processus événementiel déclenché par le message « Annulation demandée »",
+      "Une passerelle exclusive « Annulation ? » après chaque tâche",
+      "Une boucle sur tout le processus",
+      "Un événement de fin de terminaison sur chaque branche"
+    ],
+    "bonnes": [0],
+    "explication": "Le sous-processus événementiel écoute pendant toute la vie du parent, sans encombrer le chemin nominal. Tester l'annulation après chaque tâche multiplierait les passerelles."
+  },
+  {
+    "id": "bpmn-avance-06",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que signifie le tilde « ~ » au bas d'un sous-processus ?",
+    "choix": [
+      "Un sous-processus ad hoc : ses activités n'ont pas d'ordre imposé, l'exécutant choisit lesquelles faire",
+      "Un sous-processus qui se répète en boucle",
+      "Un sous-processus approximatif, encore en brouillon",
+      "Un sous-processus exécuté sur un autre moteur"
+    ],
+    "bonnes": [0],
+    "explication": "Le sous-processus ad hoc laisse l'exécutant choisir. Plusieurs moteurs s'en servent aujourd'hui comme boîte à outils pour les agents d'IA."
+  },
+  {
+    "id": "bpmn-avance-07",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que représentent trois barres verticales sur une tâche ?",
+    "choix": [
+      "Des instances multiples exécutées en parallèle, une par élément d'une liste",
+      "Des instances multiples exécutées l'une après l'autre",
+      "Une boucle tant qu'une condition est vraie",
+      "Une tâche facultative"
+    ],
+    "bonnes": [0],
+    "explication": "Barres verticales : en parallèle. Barres horizontales : séquentiellement. La boucle se marque d'une flèche circulaire."
+  },
+  {
+    "id": "bpmn-avance-08",
+    "type": "single",
+    "niveau": 3,
+    "q": "Comment modéliser « attendre la réponse du client, au plus dix jours » ?",
+    "choix": [
+      "Une passerelle basée sur les événements suivie d'un événement message « Réponse reçue » et d'une minuterie « 10 jours »",
+      "Une passerelle parallèle suivie d'un message et d'une minuterie",
+      "Une tâche utilisateur « Attendre dix jours »",
+      "Une passerelle exclusive dont la condition teste la date du jour"
+    ],
+    "bonnes": [0],
+    "explication": "Avec la passerelle basée sur les événements, le premier événement survenu l'emporte et l'autre est abandonné. Une passerelle parallèle attendrait les deux."
+  },
+  {
+    "id": "bpmn-avance-09",
+    "type": "multi",
+    "niveau": 2,
+    "q": "Que dire de la compensation en BPMN ? (plusieurs réponses)",
+    "choix": [
+      "Elle exécute des actions qui annulent l'effet d'activités déjà terminées",
+      "Elle ne concerne que les activités effectivement terminées",
+      "Les gestionnaires s'exécutent en ordre inverse",
+      "Elle restaure l'état exact des systèmes comme s'il ne s'était rien passé"
+    ],
+    "bonnes": [0, 1, 2],
+    "explication": "La compensation ne remonte pas le temps : elle exécute des actions inverses (rembourser, libérer), en ordre inverse, pour ce qui a été fait. L'effet peut laisser des traces, comme des frais d'annulation."
+  },
+  {
+    "id": "bpmn-avance-10",
+    "type": "vf",
+    "niveau": 2,
+    "q": "Placer un événement de fin de terminaison au bout de chaque branche est une bonne pratique.",
+    "bonnes": [1],
+    "explication": "La terminaison arrête tous les chemins en cours, y compris ceux qui n'avaient rien à voir avec l'issue. Un événement de fin simple suffit presque toujours."
+  },
+  {
+    "id": "bpmn-avance-11",
+    "type": "single",
+    "niveau": 1,
+    "q": "Quel type de diagramme BPMN montre plusieurs bassins reliés par des flux de message ?",
+    "choix": ["La collaboration", "La chorégraphie", "La conversation", "La cartographie"],
+    "bonnes": [0],
+    "explication": "La collaboration représente les échanges entre une entreprise, ses clients et ses fournisseurs. La chorégraphie montre la séquence des échanges sans le détail interne de chacun ; elle est rarement outillée."
+  },
+  {
+    "id": "bpmn-avance-12",
+    "type": "single",
+    "niveau": 2,
+    "q": "Que décrit la partie BPMN DI d'un fichier BPMN ?",
+    "choix": [
+      "La position et la taille de chaque forme, pour reconstruire le dessin dans un autre outil",
+      "Les droits d'accès aux tâches",
+      "Les données des instances en cours",
+      "La documentation en langage courant"
+    ],
+    "bonnes": [0],
+    "explication": "Un fichier BPMN contient la sémantique (éléments, flux, conditions) et le dessin, décrit par BPMN DI (Diagram Interchange)."
+  },
+  {
+    "id": "bpmn-avance-13",
+    "type": "single",
+    "niveau": 2,
+    "q": "Quelle classe de conformité de BPMN correspond au travail d'un analyste qui modélise exceptions, délais et messages ?",
+    "choix": ["Analytique", "Descriptive", "Exécutable courante", "Chorégraphique"],
+    "bonnes": [0],
+    "explication": "Descriptive : quelques éléments pour la documentation. Analytique : événements de bordure, principaux déclencheurs, sous-processus. Exécutable courante : ce qu'il faut à un moteur."
+  }
+]

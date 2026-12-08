@@ -1,0 +1,164 @@
+<p>Choisir un outil de workflow engage une organisation pour dix ans : les processus qu'on y construit, les compétences qu'on forme, les intégrations qu'on développe ne se déplacent pas facilement. Ce chapitre rassemble la démarche, les critères et les pièges, en s'appuyant sur tout ce qui précède.</p>
+
+<h2>Partir du besoin, pas de l'outil</h2>
+
+<p>« Un outil de workflow » peut désigner des besoins très différents. La première étape est de les recenser et de les ranger. Dans le tableau, <strong>BPMN</strong> signifie <em>Business Process Model and Notation</em> (modèle et notation des processus métier), <strong>CMMN</strong> <em>Case Management Model and Notation</em> (modèle et notation de la gestion de cas).</p>
+
+<table>
+  <thead><tr><th>Type de besoin</th><th>Exemple</th><th>Famille d'outils naturelle</th></tr></thead>
+  <tbody>
+    <tr><th>Circuits de validation et demandes</th><td>Demandes d'accès, notes de frais, validations de documents</td><td>Moteur de processus avec formulaires, suite low-code</td></tr>
+    <tr><th>Traitement de bout en bout sans intervention</th><td>Traitement automatique d'opérations, de commandes, d'ordres</td><td>Moteur de processus performant, exécution durable</td></tr>
+    <tr><th>Orchestration de systèmes</th><td>Ouverture de compte traversant dix applications</td><td>Moteur BPMN, exécution durable</td></tr>
+    <tr><th>Gestion de cas</th><td>Enquêtes, réclamations complexes, dossiers d'exception</td><td>Moteur avec CMMN ou sous-processus ad hoc, suite de gestion de cas</td></tr>
+    <tr><th>Pipelines de données</th><td>Chargements et calculs planifiés</td><td>Orchestrateur de données</td></tr>
+    <tr><th>Automatisations locales</th><td>Notifications, copies entre outils bureautiques</td><td>Automatisation sans code, gouvernée</td></tr>
+  </tbody>
+</table>
+
+<p>Le traitement de bout en bout sans intervention manuelle porte un nom consacré, notamment en finance : <strong>STP</strong> (<em>Straight-Through Processing</em>). Son taux, la part des dossiers traités sans aucune main humaine, est un indicateur clé.</p>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Vouloir un seul outil pour tous ces besoins. Aucun produit n'excelle partout. Une cible réaliste combine souvent un moteur de processus pour le cœur, un orchestrateur de données pour les traitements de masse, et une automatisation sans code encadrée pour le local, reliés par des événements et des conventions communes.</p>
+</aside>
+
+<h2>Qualifier chaque besoin</h2>
+
+<ul>
+  <li><strong>Qui modélise, qui modifie ?</strong> Le métier doit-il lire, voire changer, les processus et les règles ? À quelle fréquence ?</li>
+  <li><strong>Des humains ?</strong> Combien d'utilisateurs, quelles tâches, quelles interfaces existantes faut-il garder ?</li>
+  <li><strong>Quelles durées ?</strong> Des secondes, des jours, des mois ?</li>
+  <li><strong>Quels volumes ?</strong> Instances par jour, pics de fin de mois ou d'ouverture des marchés.</li>
+  <li><strong>Quel paysage d'intégration ?</strong> Interfaces de programmation ou <strong>API</strong> (<em>Application Programming Interfaces</em>), bus d'événements, applications anciennes sans interface.</li>
+  <li><strong>Quelles contraintes ?</strong> Audit, réglementation, conservation des traces, hébergement, localisation des données.</li>
+  <li><strong>Quelles compétences ?</strong> Celles qu'on a, celles qu'on trouve sur le marché.</li>
+</ul>
+
+<h2>La grille de critères</h2>
+
+<table>
+  <thead><tr><th>Critère</th><th>Ce qu'il faut vérifier</th></tr></thead>
+  <tbody>
+    <tr><th>Normes</th><td>Classe de conformité BPMN réellement exécutée, patrons de workflow couverts, niveau DMN (<em>Decision Model and Notation</em>, modèle et notation des décisions) et résultats au <strong>TCK</strong> (<em>Technology Compatibility Kit</em>, kit de compatibilité technique), import et export effectifs des modèles</td></tr>
+    <tr><th>Exécution</th><td>Débit, latence, haute disponibilité, reprise après panne, isolation entre entités</td></tr>
+    <tr><th>Développeurs</th><td>Kits de développement, tests automatisés de processus, environnement local, intégration et déploiement continus</td></tr>
+    <tr><th>Métier</th><td>Modélisateur collaboratif, listes de tâches, formulaires, tableaux de bord compréhensibles</td></tr>
+    <tr><th>Intégration</th><td>Connecteurs, interfaces de programmation, événements, robots, agents d'<strong>IA</strong> (intelligence artificielle) par <strong>MCP</strong> (<em>Model Context Protocol</em>) et <strong>A2A</strong> (<em>Agent2Agent</em>)</td></tr>
+    <tr><th>Exploitation</th><td>Supervision, traitement des incidents, migration des instances en cours, montées de version, sauvegardes</td></tr>
+    <tr><th>Sécurité</th><td>Authentification unique ou <strong>SSO</strong> (<em>Single Sign-On</em>), droits par rôle ou <strong>RBAC</strong> (<em>Role-Based Access Control</em>), séparation des tâches, journal d'audit, chiffrement, gestion des secrets</td></tr>
+    <tr><th>Déploiement</th><td>Service géré ou installation chez soi, localisation et souveraineté des données</td></tr>
+    <tr><th>Licence et coûts</th><td>Droits d'usage en production, unité de facturation (instance, utilisateur, cœur de processeur), <strong>TCO</strong> (<em>Total Cost of Ownership</em>, coût total de possession), coût de sortie</td></tr>
+    <tr><th>Éditeur</th><td>Solidité financière, feuille de route, communauté, partenaires, marché des compétences</td></tr>
+  </tbody>
+</table>
+
+<h2>Construire ou acheter</h2>
+
+<p>Écrire son propre moteur paraît simple : une machine à états et une table en base. Puis viennent la persistance aux états d'attente, les minuteries, les reprises, la corrélation des messages, les versions et la migration des instances, l'historique, la concurrence, les tâches humaines, la supervision, l'audit. Des années de travail, pour refaire moins bien ce qui existe. Construire son moteur ne se justifie que pour un besoin technique très étroit.</p>
+
+<p>Trois voies réalistes :</p>
+
+<ul>
+  <li><strong>Acheter une suite</strong> : rapide, complète, mais forte dépendance à l'éditeur et coût élevé.</li>
+  <li><strong>Assembler une plateforme</strong> : un moteur du marché, libre ou commercial, enrichi par une équipe interne de connecteurs, de conventions, de gabarits et d'interfaces. C'est le modèle de la plupart des grandes organisations techniques.</li>
+  <li><strong>Mixer</strong> : une suite pour les circuits simples et nombreux, un moteur plus technique pour l'orchestration critique.</li>
+</ul>
+
+<h2>Licences : les leçons récentes</h2>
+
+<ul>
+  <li><strong>Une licence peut changer.</strong> Camunda a arrêté son édition communautaire 7 en octobre 2025, et réservé à une licence commerciale l'usage en production de sa version 8 installée chez soi depuis octobre 2024.</li>
+  <li><strong>« Code source disponible » n'est pas « libre ».</strong> Seules les licences approuvées par l'<strong>OSI</strong> (<em>Open Source Initiative</em>) garantissent le droit d'utiliser, de modifier et de redistribuer, y compris en production. Les licences « à source disponible » restreignent souvent l'usage commercial.</li>
+  <li><strong>Une gouvernance neutre protège.</strong> Un projet hébergé par une fondation, comme Fluxnova à la FINOS (<em>Fintech Open Source Foundation</em>) ou Apache <strong>KIE</strong> (<em>Knowledge Is Everything</em>) à la fondation Apache, ne peut pas changer de licence sur décision d'un seul éditeur.</li>
+  <li><strong>Prévoir la sortie dès l'entrée.</strong> Peut-on exporter les modèles en BPMN standard, l'historique dans un format lisible, les décisions en DMN ? Combien coûterait une migration ?</li>
+</ul>
+
+<h2>Une architecture cible</h2>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 246" role="img" aria-label="Architecture cible en quatre colonnes : concevoir, avec la modélisation et la gestion de versions ; exécuter, avec le moteur de processus et le service de décision ; interagir, avec les listes de tâches et les API pour applications et agents ; intégrer, avec les connecteurs, événements, robots et agents. En dessous, une bande Observer, supervision, historique et process mining, renvoie vers la conception pour améliorer.">
+    <text class="tacc m" x="97" y="20">Concevoir</text>
+    <text class="tacc m" x="282" y="20">Exécuter</text>
+    <text class="tacc m" x="467" y="20">Interagir</text>
+    <text class="tacc m" x="652" y="20">Intégrer</text>
+    <rect class="b" x="10" y="32" width="175" height="114" rx="10"/>
+    <text class="t m" x="97" y="78">Modéliser</text>
+    <text class="ts m" x="97" y="96">BPMN, DMN</text>
+    <text class="ts m" x="97" y="112">gestion de versions, revue</text>
+    <rect class="ba" x="195" y="32" width="175" height="52" rx="10"/>
+    <text class="t m" x="282" y="63">Moteur de processus</text>
+    <rect class="ba" x="195" y="94" width="175" height="52" rx="10"/>
+    <text class="t m" x="282" y="125">Service de décision</text>
+    <rect class="b" x="380" y="32" width="175" height="52" rx="10"/>
+    <text class="t m" x="467" y="55">Tâches, formulaires</text>
+    <text class="ts m" x="467" y="73">portails métier</text>
+    <rect class="b" x="380" y="94" width="175" height="52" rx="10"/>
+    <text class="t m" x="467" y="117">API, outils MCP</text>
+    <text class="ts m" x="467" y="135">applications et agents</text>
+    <rect class="b" x="565" y="32" width="175" height="52" rx="10"/>
+    <text class="t m" x="652" y="55">Connecteurs</text>
+    <text class="ts m" x="652" y="73">services, événements</text>
+    <rect class="b" x="565" y="94" width="175" height="52" rx="10"/>
+    <text class="t m" x="652" y="117">Robots, agents d'IA</text>
+    <text class="ts m" x="652" y="135">sous contrôle du moteur</text>
+    <rect class="ba" x="10" y="182" width="730" height="40" rx="10"/>
+    <text class="t m" x="375" y="207">Observer : supervision, historique, indicateurs, process mining</text>
+    <path class="f" d="M282 146v28"/>
+    <path class="fp" d="M282 182l-4.5-8h9z"/>
+    <path class="facc" d="M60 182v-28"/>
+    <path class="fpacc" d="M60 147l-4.5 8h9z"/>
+    <text class="tacc" x="70" y="170">améliorer</text>
+  </svg>
+  </div>
+  <figcaption>Une cible type. Chaque colonne peut venir d'un produit différent, à condition de normes et de conventions communes.</figcaption>
+</figure>
+
+<h2>Gouverner</h2>
+
+<ul>
+  <li><strong>Des propriétaires de processus</strong>, côté métier, responsables du résultat de bout en bout.</li>
+  <li><strong>Un centre d'excellence</strong> (<em>Center of Excellence</em>) : conventions de modélisation, catalogue de sous-processus et de connecteurs réutilisables, revue des modèles, formation, accompagnement des équipes.</li>
+  <li><strong>Un cycle de livraison</strong> : les modèles se versionnent, se relisent, se testent et se déploient comme du code.</li>
+  <li><strong>Des indicateurs de valeur</strong> : délai de bout en bout, coût par dossier, taux de STP, reprises et erreurs, respect des <strong>SLA</strong> (<em>Service Level Agreements</em>, accords de niveau de service), et délai pour changer une règle en production.</li>
+</ul>
+
+<h2>La preuve de concept</h2>
+
+<p>Une démonstration d'éditeur montre son meilleur processus, pas le vôtre. Une preuve de concept utile, menée sur deux ou trois outils en parallèle :</p>
+
+<ul>
+  <li>prend <strong>un ou deux vrais processus</strong> : l'un très humain, l'autre très automatisé ;</li>
+  <li>inclut <strong>une vraie intégration</strong> et <strong>une vraie exception</strong> : un délai dépassé, une compensation ;</li>
+  <li>teste <strong>le changement</strong> : modifier une règle, déployer une nouvelle version pendant que des instances tournent ;</li>
+  <li>teste <strong>la panne</strong> : arrêter un nœud, faire échouer un service, résoudre l'incident ;</li>
+  <li>fait <strong>modéliser le métier</strong> lui-même, et mesure ce qu'il comprend des tableaux de bord ;</li>
+  <li>évalue <strong>le support</strong> de l'éditeur et la qualité de sa documentation.</li>
+</ul>
+
+<h2>Dix questions avant de lancer</h2>
+
+<ol>
+  <li>Quels processus, de quel type, avec quels volumes et quelles durées ?</li>
+  <li>Qui doit lire et modifier les processus et les règles ?</li>
+  <li>Quelle part du travail est structurée, quelle part relève du cas ?</li>
+  <li>Quelles normes l'outil exécute-t-il réellement, et à quel niveau ?</li>
+  <li>Comment gère-t-il les versions et la migration des instances en cours ?</li>
+  <li>Comment s'intègre-t-il au paysage existant : interfaces, événements, applications anciennes ?</li>
+  <li>Que permet la licence en production, et que coûtera-t-elle dans cinq ans ?</li>
+  <li>Comment en sortir : modèles, historique, décisions exportables ?</li>
+  <li>Comment accueillera-t-il les agents d'IA, avec quels garde-fous et quelle trace ?</li>
+  <li>Qui porte la plateforme, avec quelle équipe, quelles conventions et quels indicateurs de valeur ?</li>
+</ol>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Recenser et ranger les besoins avant de regarder les outils ; aucun outil n'excelle partout.</li>
+    <li>Une grille de critères : normes, exécution, développeurs, métier, intégration, exploitation, sécurité, déploiement, licence, éditeur.</li>
+    <li>Ne pas écrire son moteur ; acheter une suite, assembler une plateforme, ou mixer.</li>
+    <li>Une licence peut changer : préférer une gouvernance neutre et prévoir la sortie dès l'entrée.</li>
+    <li>Une preuve de concept sur vos processus, avec changement, panne et exception ; puis une gouvernance et des indicateurs de valeur.</li>
+  </ul>
+</aside>

@@ -1,0 +1,144 @@
+<p>L'<strong>IA</strong> (intelligence artificielle, en anglais <strong>AI</strong>, <em>Artificial Intelligence</em>) transforme les outils de workflow plus vite que tout autre sujet depuis l'arrivée de <strong>BPMN</strong> 2.0 (<em>Business Process Model and Notation</em>, modèle et notation des processus métier). Elle entre dans les processus par trois portes successives : comme une tâche parmi d'autres, comme une aide pour concevoir les modèles, puis comme un participant qui choisit lui-même ses actions. Ce chapitre fait le point fin 2026 et esquisse ce qui se dessine.</p>
+
+<h2>Première porte : l'IA comme tâche</h2>
+
+<p>Le processus reste dessiné d'avance ; une tâche est confiée à un modèle :</p>
+
+<ul>
+  <li><strong>Classer</strong> une demande entrante pour la router vers la bonne équipe.</li>
+  <li><strong>Extraire</strong> les données d'un document : facture, pièce d'identité, contrat. On parle d'<strong>IDP</strong> (<em>Intelligent Document Processing</em>, traitement intelligent des documents), successeur de l'<strong>OCR</strong> (<em>Optical Character Recognition</em>, reconnaissance optique de caractères).</li>
+  <li><strong>Résumer</strong> un dossier pour le gestionnaire, <strong>rédiger</strong> un projet de réponse.</li>
+  <li><strong>Évaluer</strong> un risque, avec un score qui alimente une table de décision.</li>
+</ul>
+
+<p>Le motif de conception est toujours le même : le modèle renvoie un résultat <em>et</em> un niveau de confiance ; au-dessus d'un seuil, le processus continue ; en dessous, une tâche humaine vérifie. Le chemin reste déterministe, l'IA remplit une case.</p>
+
+<h2>Deuxième porte : l'IA pour concevoir</h2>
+
+<p>Les modélisateurs intègrent désormais des assistants fondés sur des <strong>LLM</strong> (<em>Large Language Models</em>, grands modèles de langage) :</p>
+
+<ul>
+  <li>produire un premier diagramme à partir d'une description en langage courant ou de la transcription d'un atelier ;</li>
+  <li>proposer une table de décision à partir d'un texte de politique ;</li>
+  <li>expliquer un modèle existant en langage courant, repérer des erreurs de style ou de logique ;</li>
+  <li>générer la documentation et des cas de test ;</li>
+  <li>interpréter les résultats du process mining et suggérer des améliorations.</li>
+</ul>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>Un modèle généré est presque toujours valide sur la forme et souvent faux sur le fond : une validation oubliée, une exception inventée, un événement de fin manquant. Il se relit comme le travail d'un stagiaire brillant mais qui ne connaît pas la maison. Le gain est réel sur la page blanche ; la responsabilité du contenu ne change pas.</p>
+</aside>
+
+<h2>Troisième porte : l'agent comme participant</h2>
+
+<p>Un <dfn>agent</dfn> est un modèle de langage placé dans une boucle : il choisit une action, l'exécute par un outil, observe le résultat, recommence. Dans un workflow, il peut tenir un rôle comme un humain ou un service. On parle d'<dfn>orchestration agentique</dfn>.</p>
+
+<p>Tout l'enjeu est de doser la liberté. À un bout, l'orchestration <strong>déterministe</strong> : le chemin est écrit, prévisible, auditable. À l'autre, l'orchestration <strong>dynamique</strong> : l'agent décide de tout. Les architectures qui fonctionnent combinent les deux : <strong>le processus fixe le cadre, l'agent choisit à l'intérieur</strong>.</p>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 220" role="img" aria-label="Une réclamation reçue entre dans un sous-processus ad hoc confié à un agent, qui choisit parmi trois outils : lire le contrat, consulter l'historique, proposer un geste. Une passerelle teste si le geste dépasse 200 euros : si oui, un humain valide ; dans tous les cas, on répond ensuite au client.">
+    <circle class="b" cx="34" cy="104" r="14"/>
+    <path class="f" d="M48 104h24"/>
+    <path class="fp" d="M80 104l-8-4.5v9z"/>
+    <rect class="ba" x="80" y="22" width="280" height="164" rx="12"/>
+    <text class="t m" x="220" y="44">Agent : instruire la réclamation</text>
+    <rect class="b" x="100" y="56" width="240" height="30" rx="7"/>
+    <rect class="b" x="100" y="94" width="240" height="30" rx="7"/>
+    <rect class="b" x="100" y="132" width="240" height="30" rx="7"/>
+    <text class="ts m" x="220" y="76">Lire le contrat</text>
+    <text class="ts m" x="220" y="114">Consulter l'historique du client</text>
+    <text class="ts m" x="220" y="152">Proposer un geste commercial</text>
+    <text class="t m" x="220" y="181">~</text>
+    <path class="f" d="M360 104h24"/>
+    <path class="fp" d="M390 104l-8-4.5v9z"/>
+    <path class="b" d="M410 84l20 20-20 20-20-20z"/>
+    <path class="f" d="M403 97l14 14M417 97l-14 14"/>
+    <text class="ts m" x="410" y="76">Geste &gt; 200 € ?</text>
+    <path class="f" d="M430 104h62"/>
+    <path class="fp" d="M500 104l-8-4.5v9z"/>
+    <text class="tacc m" x="462" y="97">non</text>
+    <rect class="b" x="500" y="81" width="140" height="46" rx="8"/>
+    <text class="t m" x="570" y="109">Répondre</text>
+    <path class="f" d="M640 104h30"/>
+    <path class="fp" d="M676 104l-8-4.5v9z"/>
+    <circle class="b" cx="690" cy="104" r="14" style="stroke-width:3.5"/>
+    <text class="ts m" x="690" y="138">Réponse envoyée</text>
+    <path class="f" d="M410 124v49h22"/>
+    <path class="fp" d="M440 173l-8-4.5v9z"/>
+    <text class="tacc" x="416" y="150">oui</text>
+    <rect class="ba" x="440" y="150" width="140" height="46" rx="8"/>
+    <text class="t m" x="510" y="171">Valider</text>
+    <text class="ts m" x="510" y="187">tâche humaine</text>
+    <path class="f" d="M560 150v-15"/>
+    <path class="fp" d="M560 128l-4.5 8h9z"/>
+  </svg>
+  </div>
+  <figcaption>Le processus fixe le début, les issues et les contrôles ; l'agent choisit librement dans sa boîte à outils, le sous-processus ad hoc marqué d'un tilde ; au-delà d'un seuil, un humain valide.</figcaption>
+</figure>
+
+<h2>Ce que font les plateformes</h2>
+
+<ul>
+  <li><strong>Camunda</strong> a fait de l'orchestration agentique son axe principal. Depuis la version 8.8 (octobre 2025), un connecteur d'agent utilise le sous-processus ad hoc de BPMN comme boîte à outils : chaque activité qu'il contient devient un outil que le modèle peut appeler. La version 8.9 (avril 2026) intègre un serveur <strong>MCP</strong> (<em>Model Context Protocol</em>, protocole de contexte de modèle), qui permet à des agents extérieurs d'appeler les processus comme des outils, et des connecteurs <strong>A2A</strong> (<em>Agent2Agent</em>, protocole de communication entre agents). La version 8.10 (octobre 2026) montre en temps réel l'état des agents, leurs appels d'outils et leur conversation, et permet de tester leur comportement non déterministe.</li>
+  <li><strong>UiPath</strong>, venu de la RPA (<em>Robotic Process Automation</em>, automatisation robotisée des processus), propose avec Maestro une orchestration d'agents, de robots et de personnes, avec trois canevas : BPMN, cas et flux, plus des tables DMN (<em>Decision Model and Notation</em>, modèle et notation des décisions).</li>
+  <li><strong>Les plateformes d'exécution durable</strong>, Temporal en tête, se présentent comme l'infrastructure fiable des agents : un agent est un processus long, coûteux, qui doit survivre aux pannes.</li>
+  <li><strong>Les analystes</strong> ont suivi : Gartner a créé en 2025 la catégorie des <strong>BOAT</strong> (<em>Business Orchestration and Automation Technologies</em>, technologies d'orchestration et d'automatisation métier), qui réunit <strong>BPM</strong> (<em>Business Process Management</em>, gestion des processus métier), automatisation, intégration et agents.</li>
+</ul>
+
+<p>Deux sens d'intégration coexistent. Le processus appelle l'agent, comme une tâche. Et, de plus en plus, l'agent appelle le processus : « ouvrir un dossier », « connaître le statut de la commande » deviennent des outils fiables, tracés et soumis aux droits d'accès, qu'un agent conversationnel peut utiliser. Le workflow devient alors la couche d'actions sûres des agents.</p>
+
+<h2>Pourquoi le workflow compte davantage avec les agents</h2>
+
+<ul>
+  <li><strong>La trace</strong> : chaque décision, chaque appel d'outil, chaque validation est enregistré dans l'historique de l'instance.</li>
+  <li><strong>L'humain dans la boucle</strong>, ou <strong>HITL</strong> (<em>Human-in-the-Loop</em>) : une validation est une tâche humaine ordinaire, avec son échéance, son attribution et son escalade.</li>
+  <li><strong>Les délais et les budgets</strong> : une minuterie de bordure arrête un agent qui tourne en rond.</li>
+  <li><strong>La compensation</strong> : les actions d'un agent peuvent être défaites par des gestionnaires prévus.</li>
+  <li><strong>Les parties obligatoires</strong> : contrôles réglementaires, quatre yeux, étapes que la loi impose, restent dans le chemin déterministe.</li>
+</ul>
+
+<h2>Les risques</h2>
+
+<ul>
+  <li><strong>Le non-déterminisme</strong> : deux instances identiques peuvent suivre deux chemins différents. Il faut des jeux de scénarios et une évaluation continue, pas seulement des tests unitaires.</li>
+  <li><strong>L'injection de prompt</strong> : un document traité par le workflow peut contenir des instructions qui détournent l'agent. Les outils de l'agent doivent avoir les droits les plus étroits possibles.</li>
+  <li><strong>Le coût et la latence</strong> : un agent consomme beaucoup plus qu'une tâche classique, et de façon variable.</li>
+  <li><strong>L'explicabilité</strong> : justifier une décision prise par un agent est plus difficile qu'avec une table de décision.</li>
+  <li><strong>La désillusion</strong> : Gartner prévoyait en juin 2025 que plus de 40 % des projets d'IA agentique seraient abandonnés d'ici fin 2027, faute de valeur démontrée, de maîtrise des coûts ou des risques.</li>
+</ul>
+
+<h2>Ce que dit le droit</h2>
+
+<ul>
+  <li><strong>Le RGPD</strong> (règlement général sur la protection des données) donne à toute personne le droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé qui l'affecte de manière significative (article 22). Un refus de crédit ou de dossier entièrement automatisé doit prévoir une intervention humaine et la possibilité de contester.</li>
+  <li><strong>Le règlement européen sur l'IA</strong>, plus connu sous le nom d'<strong>AI Act</strong> (<em>Artificial Intelligence Act</em>), classe à haut risque certains usages fréquents dans les workflows : évaluer la solvabilité des personnes, tarifer l'assurance vie et santé, recruter, et surtout <em>attribuer des tâches</em> aux salariés ou évaluer leur travail. Un outil qui route le travail par IA entre des personnes peut tomber dans cette catégorie. Les obligations du haut risque, d'abord prévues pour août 2026, ont été repoussées à fin 2027 et 2028 par le texte de simplification dit « omnibus numérique ».</li>
+</ul>
+
+<h2>Ce qui se dessine</h2>
+
+<ul>
+  <li><strong>La convergence.</strong> Modélisation, moteur, automatisation robotisée, intégration, process mining et agents se regroupent en plateformes d'orchestration uniques.</li>
+  <li><strong>Le modèle comme garde-fou et comme contexte.</strong> Le processus dessiné encadre ce que les agents ont le droit de faire, et leur explique comment l'entreprise fonctionne.</li>
+  <li><strong>La modélisation conversationnelle.</strong> On décrit le changement en langage courant, l'outil propose le modèle modifié, un humain valide.</li>
+  <li><strong>Des normes stables, des protocoles nouveaux.</strong> BPMN ne bouge pas, et aucune version 3 n'est annoncée ; DMN continue d'évoluer (version 1.7 en préparation) ; SDMN (<em>Shared Data Model and Notation</em>, modèle et notation de données partagées) unifie les données des modèles. Les vraies nouveautés sont MCP et A2A, en passe de devenir la prise standard entre agents, outils et processus.</li>
+  <li><strong>Le retour du cas.</strong> Le travail non structuré, longtemps laissé de côté, devient automatisable par des agents encadrés.</li>
+  <li><strong>Le déplacement du rôle humain.</strong> Moins d'exécution, plus de supervision des exceptions et de décision sur les cas difficiles : de l'humain « dans » la boucle à l'humain « au-dessus » de la boucle.</li>
+</ul>
+
+<aside class="note question">
+  <p class="etiquette">Le réflexe</p>
+  <p>Devant tout projet mêlant workflow et agents, une question tranche la conception : quelle part du chemin doit être garantie, et quelle part peut être laissée au jugement d'un agent ? La première se dessine, la seconde se borne.</p>
+</aside>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Trois portes : l'IA comme tâche, comme aide à la conception, comme participant.</li>
+    <li>Un résultat d'IA vient avec un niveau de confiance ; sous le seuil, un humain vérifie.</li>
+    <li>Le processus fixe le cadre, l'agent choisit à l'intérieur : sous-processus ad hoc comme boîte à outils, validation humaine au-delà d'un seuil.</li>
+    <li>Le workflow apporte aux agents la trace, la validation humaine, les délais, la compensation ; et les processus deviennent des outils pour les agents, par MCP.</li>
+    <li>RGPD (article 22) et AI Act encadrent les décisions automatisées et l'attribution de tâches aux salariés.</li>
+  </ul>
+</aside>

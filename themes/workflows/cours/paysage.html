@@ -1,0 +1,126 @@
+<p>Toute organisation fait circuler du travail : une demande arrive, quelqu'un la vérifie, un système la traite, une autre personne valide, un client est prévenu. Ce cheminement existe toujours. La seule question est de savoir s'il est <strong>explicite</strong>, décrit et outillé, ou <strong>implicite</strong>, dispersé dans des courriels, des tableurs, des habitudes et du code. Les outils de workflow servent à le rendre explicite, puis à l'exécuter, le mesurer et l'améliorer.</p>
+
+<h2>Quatre mots à distinguer</h2>
+
+<table>
+  <thead><tr><th>Mot</th><th>Ce qu'il désigne</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><th>Processus</th><td>Un enchaînement d'activités qui produit un résultat pour un client, interne ou externe. Il se décrit à l'avance.</td><td>Ouvrir un compte client</td></tr>
+    <tr><th>Workflow</th><td>La partie d'un processus qu'un logiciel fait circuler : qui fait quoi, dans quel ordre, avec quelles données. Le mot désigne aussi, plus largement, tout enchaînement automatisé.</td><td>Router la demande vers le bon valideur, relancer au bout de deux jours</td></tr>
+    <tr><th>Cas</th><td>Un dossier dont le traitement dépend de ce qu'on découvre en chemin. L'ordre des activités ne peut pas être fixé d'avance.</td><td>Instruire un sinistre, traiter une réclamation complexe</td></tr>
+    <tr><th>Décision</th><td>Le choix d'une valeur à partir de données et de règles. Elle se répète et doit être cohérente.</td><td>Accorder ou refuser, choisir un tarif, fixer un niveau de risque</td></tr>
+  </tbody>
+</table>
+
+<p>Ces quatre notions ont chacune leur norme : les processus et workflows avec <strong>BPMN</strong> (<em>Business Process Model and Notation</em>, modèle et notation des processus métier), les cas avec <strong>CMMN</strong> (<em>Case Management Model and Notation</em>, modèle et notation de la gestion de cas), les décisions avec <strong>DMN</strong> (<em>Decision Model and Notation</em>, modèle et notation des décisions).</p>
+
+<h2>Le cycle de vie du BPM</h2>
+
+<p>Le <strong>BPM</strong> (<em>Business Process Management</em>, gestion des processus métier) est la discipline qui traite les processus comme un actif : on les décrit, on les outille, on les mesure, on les améliore. Elle tourne en boucle.</p>
+
+<figure class="schema">
+  <div class="cadre">
+  <svg viewBox="0 0 750 170" role="img" aria-label="Cycle du BPM en cinq étapes : identifier, modéliser, mettre en œuvre, superviser, améliorer, puis retour à l'identification.">
+    <rect class="b" x="10" y="20" width="130" height="74" rx="10"/>
+    <rect class="ba" x="160" y="20" width="130" height="74" rx="10"/>
+    <rect class="b" x="310" y="20" width="130" height="74" rx="10"/>
+    <rect class="b" x="460" y="20" width="130" height="74" rx="10"/>
+    <rect class="b" x="610" y="20" width="130" height="74" rx="10"/>
+    <path class="f" d="M141 57h12M291 57h12M441 57h12M591 57h12"/>
+    <path class="fp" d="M159 57l-7-4v8zM309 57l-7-4v8zM459 57l-7-4v8zM609 57l-7-4v8z"/>
+    <text class="t m" x="75" y="48">Identifier</text>
+    <text class="ts m" x="75" y="68">quels processus,</text>
+    <text class="ts m" x="75" y="83">quels enjeux</text>
+    <text class="t m" x="225" y="48">Modéliser</text>
+    <text class="ts m" x="225" y="68">BPMN, DMN,</text>
+    <text class="ts m" x="225" y="83">CMMN</text>
+    <text class="t m" x="375" y="48">Mettre en œuvre</text>
+    <text class="ts m" x="375" y="68">moteur, intégrations,</text>
+    <text class="ts m" x="375" y="83">écrans</text>
+    <text class="t m" x="525" y="48">Superviser</text>
+    <text class="ts m" x="525" y="68">délais, volumes,</text>
+    <text class="ts m" x="525" y="83">incidents</text>
+    <text class="t m" x="675" y="48">Améliorer</text>
+    <text class="ts m" x="675" y="68">analyse, process</text>
+    <text class="ts m" x="675" y="83">mining</text>
+    <path class="facc" d="M675 96v30H75v-22"/>
+    <path class="fpacc" d="M75 97l-4.5 8h9z"/>
+    <text class="ts m" x="375" y="150">la mesure du processus réel alimente la version suivante du modèle</text>
+  </svg>
+  </div>
+  <figcaption>Le cycle du BPM. Un outil de workflow couvre au minimum la mise en œuvre et la supervision ; les meilleurs referment la boucle.</figcaption>
+</figure>
+
+<p>Le logiciel qui couvre ce cycle s'appelle un <strong>BPMS</strong> (<em>Business Process Management System</em> ou <em>Suite</em>, système de gestion des processus métier). Son cœur est un <dfn>moteur de processus</dfn> : il lit un modèle, crée une instance à chaque nouvelle demande, et la fait avancer étape par étape en gardant son état.</p>
+
+<h2>La famille de l'OMG</h2>
+
+<p>Les trois normes sont publiées par l'<strong>OMG</strong> (<em>Object Management Group</em>), un consortium sans but lucratif qui gère aussi <strong>UML</strong> (<em>Unified Modeling Language</em>, langage de modélisation unifié). On les surnomme parfois la « triple couronne ».</p>
+
+<table>
+  <thead><tr><th>Norme</th><th>Répond à</th><th>Versions</th><th>Adoption</th></tr></thead>
+  <tbody>
+    <tr><th>BPMN</th><td>Dans quel ordre fait-on quoi, et qui le fait ?</td><td>1.0 en 2004, 2.0 en 2011, 2.0.2 en janvier 2014, toujours en vigueur. Reprise par l'<strong>ISO</strong> (<em>International Organization for Standardization</em>, Organisation internationale de normalisation) sous le numéro 19510</td><td>Très large : le standard de fait du dessin de processus</td></tr>
+    <tr><th>DMN</th><td>Comment décide-t-on ?</td><td>1.0 en 2015, puis une version tous les un à deux ans : 1.5 en 2024, 1.6 en septembre 2026, 1.7 en préparation</td><td>Bonne, en progression, portée par les moteurs de règles</td></tr>
+    <tr><th>CMMN</th><td>Que peut-on faire sur ce dossier, et à quelles conditions ?</td><td>1.0 en 2014, 1.1 en décembre 2016, sans évolution depuis</td><td>Faible : quelques éditeurs seulement</td></tr>
+  </tbody>
+</table>
+
+<p>L'ISO a publié BPMN 2.0.1 en 2013, conjointement avec l'<strong>IEC</strong> (<em>International Electrotechnical Commission</em>, Commission électrotechnique internationale) : c'est la norme <strong>ISO/IEC 19510:2013</strong>. Les trois normes sont pensées pour fonctionner ensemble : une tâche BPMN peut appeler une décision DMN ou lancer un cas CMMN. En juin 2026, l'OMG a ajouté une quatrième pièce, <strong>SDMN</strong> (<em>Shared Data Model and Notation</em>, modèle et notation de données partagées) : elle décrit une seule fois les données métier que ces modèles se partagent, au lieu de les redéfinir dans chacun.</p>
+
+<aside class="note terrain">
+  <p class="etiquette">Sur le terrain</p>
+  <p>BPMN n'a pas changé depuis 2014, et c'est plutôt une force : un diagramme dessiné il y a dix ans se lit et s'importe encore aujourd'hui. Les évolutions passent par les outils, les extensions propres à chaque éditeur, et les normes voisines comme DMN.</p>
+</aside>
+
+<h2>Ce qui a précédé</h2>
+
+<p>BPMN a absorbé ou remplacé plusieurs approches qu'on croise encore dans les entreprises :</p>
+
+<ul>
+  <li><strong>Les chaînes de processus événementielles</strong>, ou <strong>EPC</strong> (<em>Event-driven Process Chain</em>), popularisées par la méthode <strong>ARIS</strong> (<em>Architecture of Integrated Information Systems</em>, architecture des systèmes d'information intégrés) et les projets d'<strong>ERP</strong> (<em>Enterprise Resource Planning</em>, progiciel de gestion intégré) des années 1990. Beaucoup de référentiels de processus en sont encore remplis.</li>
+  <li><strong>Les diagrammes d'activité UML</strong>, venus du génie logiciel, précis mais peu parlants pour le métier.</li>
+  <li><strong>XPDL</strong> (<em>XML Process Definition Language</em>, langage de définition de processus en XML), le format d'échange de la <strong>WfMC</strong> (<em>Workflow Management Coalition</em>), qui a fédéré les premiers éditeurs de workflow. <strong>XML</strong> signifie <em>Extensible Markup Language</em>, langage de balisage extensible.</li>
+  <li><strong>BPEL</strong> (<em>Business Process Execution Language</em>, langage d'exécution des processus métier), un langage d'orchestration de services web des années 2000, exécutable mais sans notation graphique. BPMN 2.0 l'a rendu largement obsolète en ajoutant une sémantique d'exécution au dessin.</li>
+</ul>
+
+<h2>Ce qu'une norme apporte vraiment</h2>
+
+<ul>
+  <li><strong>Un langage commun.</strong> Le métier, l'analyste et le développeur lisent le même diagramme. C'est le bénéfice principal, et il ne demande aucun logiciel.</li>
+  <li><strong>Un format d'échange.</strong> Un fichier BPMN est un fichier XML normalisé. On peut changer d'outil de modélisation sans tout redessiner.</li>
+  <li><strong>Une sémantique d'exécution.</strong> BPMN 2.0 définit précisément ce que fait chaque symbole quand un moteur l'exécute. Le diagramme peut devenir le programme.</li>
+  <li><strong>Un marché de compétences.</strong> On recrute et on forme sur une notation connue, pas sur un formalisme maison.</li>
+</ul>
+
+<aside class="note piege">
+  <p class="etiquette">Le piège</p>
+  <p>« Compatible BPMN » ne veut pas dire « portable ». La norme fixe la notation et une partie de l'exécution, mais chaque moteur ajoute ses extensions pour brancher le code, les formulaires et les connecteurs. Un modèle exécutable se transporte rarement d'un moteur à l'autre sans retouche. Le dessin, lui, se transporte bien.</p>
+</aside>
+
+<h2>Les grandes familles d'outils</h2>
+
+<p>Le mot « workflow » recouvre des outils très différents, que la suite du thème détaille :</p>
+
+<ul>
+  <li><strong>Les modélisateurs et référentiels de processus</strong> : dessiner, documenter, publier la cartographie.</li>
+  <li><strong>Les moteurs BPM</strong> : exécuter des modèles BPMN, DMN, parfois CMMN.</li>
+  <li><strong>Les suites low-code</strong> : construire vite des applications de workflow avec écrans et formulaires, au prix d'une dépendance à l'éditeur.</li>
+  <li><strong>Les moteurs de workflow en code</strong> : décrire l'enchaînement dans un langage de programmation, sans diagramme.</li>
+  <li><strong>Les orchestrateurs de données</strong> : enchaîner des traitements de données planifiés.</li>
+  <li><strong>L'automatisation robotisée</strong> et l'intégration : relier des applications, imiter un utilisateur.</li>
+  <li><strong>Le process mining</strong> : reconstituer le processus réel à partir des traces des systèmes.</li>
+</ul>
+
+<p>Depuis 2025, les analystes regroupent une partie de ces familles sous un même nom : Gartner a publié en octobre 2025 un premier classement des <strong>BOAT</strong> (<em>Business Orchestration and Automation Technologies</em>, technologies d'orchestration et d'automatisation métier). Le signe d'une convergence : les éditeurs veulent couvrir tout le cycle, de la modélisation à l'automatisation, IA (intelligence artificielle) comprise.</p>
+
+<aside class="note retenir">
+  <p class="etiquette">À retenir</p>
+  <ul>
+    <li>Processus, cas et décision sont trois objets différents, chacun avec sa norme : BPMN, CMMN, DMN.</li>
+    <li>Le BPM est une boucle : identifier, modéliser, mettre en œuvre, superviser, améliorer.</li>
+    <li>BPMN 2.0.2 date de 2014 et reste la référence ; DMN évolue régulièrement (1.6 en septembre 2026) ; CMMN est figée depuis 2016.</li>
+    <li>Une norme apporte d'abord un langage commun, puis un format d'échange et une sémantique d'exécution.</li>
+    <li>Un modèle exécutable reste lié à son moteur : la portabilité vaut pour le dessin, beaucoup moins pour l'exécution.</li>
+  </ul>
+</aside>
